@@ -1,5 +1,54 @@
 ---
 ---
+@inproceedings{jiang-2026-heterogeneous,
+    abbr={CVPR2026},
+    title = "Heterogeneous Decentralized Diffusion Models",
+    author = "Jiang, Zhiying  and
+      Seraj, Raihan  and
+      Villagra, Marcos  and
+      Roy, Bidhan",
+    booktitle = "Proceedings of the IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    month = jun,
+    year = "2026",
+    pages = "2391--2400",
+    arxiv = {2603.06741},
+    html = {https://openaccess.thecvf.com/content/CVPR2026/html/Jiang_Heterogeneous_Decentralized_Diffusion_Models_CVPR_2026_paper.html},
+    pdf = {https://openaccess.thecvf.com/content/CVPR2026/papers/Jiang_Heterogeneous_Decentralized_Diffusion_Models_CVPR_2026_paper.pdf},
+    supp = {https://openaccess.thecvf.com/content/CVPR2026/supplemental/Jiang_Heterogeneous_Decentralized_Diffusion_CVPR_2026_supplemental.pdf},
+    abstract = "Training frontier-scale diffusion models often requires substantial computational resources concentrated in tightly-coupled clusters, limiting participation to well-resourced institutions. While Decentralized Diffusion Models (DDM) enable training multiple experts in isolation, existing approaches require 1176 GPU-days and homogeneous training objectives across all experts. We present an efficient framework that dramatically reduces resource requirements while supporting heterogeneous training objectives. Our approach combines three key contributions: (1) a heterogeneous decentralized training paradigm that allows experts to use different objectives (DDPM and Flow Matching), unified at inference time without any retraining; (2) pretrained checkpoint conversion from ImageNet-DDPM to Flow Matching objectives, accelerating convergence and enabling initialization without objective-specific pretraining; and (3) PixArt-$\alpha$'s efficient AdaLN-Single architecture, reducing parameters while maintaining quality. Experiments on LAION-Aesthetics show that, relative to the training scale reported for prior DDM work, our approach reduces the compute by 16$\times$ and data by 14$\times$. Under aligned inference settings, our heterogeneous configuration achieves better FID and higher intra-prompt diversity than the homogeneous baseline. By eliminating synchronization requirements and enabling mixed DDPM/FM objectives, our framework makes decentralized generative model training accessible to contributors with single GPUs requiring only 24--48GB VRAM.",
+    selected={true},
+}
+
+@article{jiang-2025-paris,
+    abbr={Tech Report},
+    title = "Paris: A Decentralized Trained Open-Weight Diffusion Model",
+    author = "Jiang, Zhiying  and
+      Seraj, Raihan  and
+      Villagra, Marcos  and
+      Roy, Bidhan",
+    journal = "arXiv preprint arXiv:2510.03434",
+    month = oct,
+    year = "2025",
+    arxiv = {2510.03434},
+    abstract = "We present Paris, the first publicly released diffusion model pre-trained entirely through decentralized computation. Paris demonstrates that high-quality text-to-image generation can be achieved without centrally coordinated infrastructure. Paris is open for research and commercial use. Paris required implementing our Distributed Diffusion Training framework from scratch. The model consists of 8 expert diffusion models (129M-605M parameters each) trained in complete isolation with no gradient, parameter, or intermediate activation synchronization. Rather than requiring synchronized gradient updates across thousands of GPUs, we partition data into semantically coherent clusters where each expert independently optimizes its subset while collectively approximating the full distribution. A lightweight transformer router dynamically selects appropriate experts at inference, achieving generation quality comparable to centrally coordinated baselines. Eliminating synchronization enables training on heterogeneous hardware without specialized interconnects. Empirical validation confirms that Paris's decentralized training maintains generation quality while removing the dedicated GPU cluster requirement for large-scale diffusion models. Paris achieves this using 14$\times$ less training data and 16$\times$ less compute than the prior decentralized baseline.",
+    selected={true},
+}
+
+@article{rouzbayani-2026-paris2,
+    abbr={Tech Report},
+    title = "Paris 2.0: A Decentralized Diffusion Model for Video Generation",
+    author = "Rouzbayani, Ali  and
+      Roy, Bidhan  and
+      Villagra, Marcos  and
+      Jiang, Zhiying",
+    journal = "arXiv preprint arXiv:2605.26064",
+    month = may,
+    year = "2026",
+    arxiv = {2605.26064},
+    abstract = "We present Paris 2.0, the first video generation model pre-trained through decentralized computation. Its training recipe builds upon Paris 1.0 (arXiv:2510.03434), the first ever open-weight Decentralized Diffusion Model (DDM), which showed that image generation can be trained without a monolithic GPU cluster. However, temporally coherent video generation had remained an open problem under decentralized training, and Paris 2.0 closes it. In low-resolution text-to-video training, against a monolithic model trained on the same data under a matched total compute budget, Paris 2.0 cuts Frechet Video Distance (FVD) from 561.04 to 279.01, a ~2.0x improvement, and lifts CLIP text-video similarity and aesthetic score.",
+    selected={false},
+}
+
 @inproceedings{jiang-etal-2023-low,
     abbr={ACL2023},
     title = "{``}Low-Resource{''} Text Classification: A Parameter-Free Classification Method with Compressors",
