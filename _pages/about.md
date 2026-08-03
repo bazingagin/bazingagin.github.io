@@ -15,14 +15,17 @@ selected_papers: true # includes a list of papers marked as "selected={true}"
 social: true  # includes social icons at the bottom of the page
 ---
 <br>
-Hi, I’m Gin, a researcher with a passion for understanding and improving both machine learning and human learning. 
+Hi, I’m Gin, a researcher and builder interested in how representations shape both machine learning and human learning.
 
-I’m the co-founder of [AFAIK.io](https://afaik.io) (NextAI 2024 cohort). AFAIK is a personalized learning platform that aims at addressing inequalities in access to higher education. Our platform enables anyone to systematically learn anything in-depth at their own level without concerns about hallucinations or misinformation.
+I currently work on decentralized AI at Bagel Labs, where I lead Project Paris and the development of a decentralized diffusion framework. Our goal is to train generative models through independently trained experts on distributed, heterogeneous, and consumer-grade hardware. We began with text-to-image generation, expanded to text-to-video, and are now exploring action-conditioned world models for robotics and games.
 
-Before founding AFAIK, I earned my PhD from the University of Waterloo, where I completed my degree in about 3.5 years under the mentorship of [Professor Jimmy Lin](https://cs.uwaterloo.ca/~jimmylin/) and in collaboration with [Professor Ming Li](https://cs.uwaterloo.ca/~mli/). Prior to that, I spent four years at Rensselaer Polytechnic Institute, conducting research at Blender under the guidance of [Professor Heng Ji](https://cs.illinois.edu/about/people/faculty/hengji).
+Previously, I co-founded [AFAIK.io](https://afaik.io), a personalized learning platform from the NextAI 2024 cohort. We built knowledge graphs and adaptive learning tools to make systematic, reliable learning more accessible.
 
-My research focuses on the interpretability and generalizability of machine learning models, with a strong interest in the intersection of information theory and learning. I’m deeply inspired by the idea that compression lies at the heart of both human and machine learning, guiding my exploration of fundamental, theory-driven approaches.
+I earned my PhD in Computer Science from the University of Waterloo. My thesis, *Less is More: Restricted Representations for Better Interpretability and Generalizability*, explored how constrained representations can improve generalization and interpretability.
 
-Beyond machine learning, I love neuroscience, physics, and food science.
+Across my work, I keep returning to one idea: good representations remove accidental complexity while preserving the structure needed to reason, generalize, and create.
+
+Outside machine learning, I’m interested in neuroscience, physics, architecture, film, violin, and food science.
+
 
 
