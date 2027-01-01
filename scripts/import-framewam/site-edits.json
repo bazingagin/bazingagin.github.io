@@ -27,5 +27,10 @@
     "why": "The owner asked for the stability plots of framewam-stability-plots-editable.zip where the post describes the crash (2027-01-01). The picture is that zip's plot2_crash_zoom_78k_84k.svg, recoloured with scripts/import-framewam/restyle_plot.py; the caption uses the plot's own labels.",
     "insert": "<div class=\"fw\">\n<figure>\n  <img class=\"illus-img\" src=\"/assets/framewam/site/stability_crash_zoom_78k_84k.svg\" alt=\"Two-panel chart zoomed to training steps 78k to 84k: gradient norm on a log scale and training loss, for the run with no protection and the run with bias-free RoPE and QK-Clip\" />\n  <figcaption><strong>Crash zoom (steps 78k–84k):</strong> (Left) The gradient norm doubles every ~150 steps; guard skips start at 83.5k and the run hard-stops at 83.7k with 200/200 updates skipped. (Right) The training loss barely ticks up (0.017 → 0.025) during the entire 75× gradient surge.</figcaption>\n</figure>\n</div>",
     "before": "Probing the raw attention logits inside those unprotected runs"
+  },
+  {
+    "why": "The owner's acknowledgement, in their words (2027-01-01). It closes the post's text, just above Footnotes and Reference: those two sections are folded away below the dial's last setting, so a line after them would be hidden from most readers.",
+    "insert": "<p><strong>Acknowledgements:</strong> Thanks to @mdvillagra24 for collecting the gameplay data, and to Bagel Labs for the compute used to run these experiments.</p>",
+    "before": "## Footnotes"
   }
 ]

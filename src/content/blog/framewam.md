@@ -708,6 +708,8 @@ author: "Gin"
   <li><strong>Data alignment and conditioning choices matter as much as backbone architecture.</strong> Matching spatial scale across data sources, preserving clean Stay/null action semantics, and keeping normalization scales intact moved closed-loop quality far more than clever auxiliary losses.</li>
 </ol>
 
+<p><strong>Acknowledgements:</strong> Thanks to @mdvillagra24 for collecting the gameplay data, and to Bagel Labs for the compute used to run these experiments.</p>
+
 ## Footnotes
 
 <div class="fw">
