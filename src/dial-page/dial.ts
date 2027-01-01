@@ -1,12 +1,11 @@
 // The dial itself: one native range input. Its value lives in <html data-level>
 // (which the stylesheet reads) and in the URL hash (so a setting can be linked).
-import { LEVELS, MAX_LEVEL, clampLevel, describeLevel, levelAfterHashChange, levelHash, parseLevelHash } from '../lib/dial/levels';
+import { MAX_LEVEL, clampLevel, describeLevel, levelAfterHashChange, levelHash, parseLevelHash } from '../lib/dial/levels';
 import { isOnScreenAt } from './collect';
 
 export interface DialParts {
   readonly root: HTMLElement;
   readonly input: HTMLInputElement;
-  readonly keeps: HTMLElement;
   /** The marks under the dial: plain links to each level's hash. */
   readonly stops: readonly HTMLAnchorElement[];
 }
@@ -36,8 +35,6 @@ function paint(parts: DialParts, level: number): void {
   parts.root.dataset.level = String(level);
   parts.input.value = String(level);
   parts.input.setAttribute('aria-valuetext', describeLevel(level));
-  // Each page says in its own words what a level keeps (on the stops, see Panel.astro).
-  parts.keeps.textContent = parts.stops[level]?.dataset.keeps ?? LEVELS[level].keeps;
   parts.stops.forEach((stop, index) => {
     if (index === level) stop.setAttribute('aria-current', 'true');
     else stop.removeAttribute('aria-current');

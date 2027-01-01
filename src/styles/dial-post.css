@@ -6,9 +6,8 @@
    because every part sits in a gate (margins do not collapse across a gate the way
    they do in the plain post). */
 
-/* The usual post page is 46rem wide; so is this one, beside the dial. */
-.dl-page:has(.dl-post) { grid-template-columns: minmax(0, 46rem) 15rem; }
-html:not(.js) .dl-page:has(.dl-post) { grid-template-columns: minmax(0, 46rem); }
+/* The usual post page is 46rem wide; so is this one, and the dial's ruler under it. */
+.dialpage:has(.dl-post) { --dl-col: 46rem; }
 
 /* ---------- header ---------- */
 /* Title, date and byline, contents, then a rule: as on the post's usual page. */
@@ -64,8 +63,3 @@ html:not(.js) .dl-page:has(.dl-post) { grid-template-columns: minmax(0, 46rem); 
    in "Learning and Compression") would make the whole page scroll sideways, as it does
    on the post's usual page; here its paragraph scrolls instead. */
 .dl-post .prose p:has(> .katex) { overflow-x: auto; overflow-y: hidden; }
-
-/* ---------- small screens ---------- */
-@media (max-width: 1020px) {
-  .dl-page:has(.dl-post) { max-width: 48.5rem; }
-}

@@ -1,5 +1,5 @@
 // "Compression dial" page. The content is already in the HTML; this wires the one
-// control to it and keeps the URL, the margin numbers and the x-ray in step.
+// control to it and keeps the URL, the numbers beside it and the x-ray in step.
 import { DEFAULT_LEVEL, LEVELS, MAX_LEVEL, levelHash, pathBetween } from '../lib/dial/levels';
 import { formatBytesShort, utf8Length } from '../lib/dial/stats';
 import { wireEmail } from '../os/email';
@@ -55,9 +55,6 @@ function wireMargin(content: HTMLElement): (level: number) => void {
     gzip: byId('dl-gzip', HTMLElement),
     ratio: byId('dl-ratio', HTMLElement),
     ncd: byId('dl-ncd', HTMLElement),
-    bar: byId('dl-bar', HTMLElement),
-    fill: byId('dl-bar-fill', HTMLElement),
-    note: byId('dl-saving', HTMLElement),
   });
   const xray = createXray({
     box: byId('dl-xray-box', HTMLElement),
@@ -135,7 +132,6 @@ export function startDialPage(): void {
     {
       root,
       input,
-      keeps: byId('dl-level-keeps', HTMLElement),
       stops: [...document.querySelectorAll<HTMLAnchorElement>('[data-stop]')],
     },
     { before: beforeChange, after: bringUpToDate, reveal: place.bringToTop },

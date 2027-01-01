@@ -1,8 +1,8 @@
-// The numbers in the margin: bytes of the text on screen, the same text gzipped by
+// The numbers on the dial's bar: bytes of the text on screen, the same text gzipped by
 // the browser, their ratio, and how far the shown text is from the lossless page
 // (normalized compression distance, the metric from the gzip + kNN paper).
 import { gzipSize } from '../lib/dial/gzip';
-import { compressionStats, describeSaving, fitsGzipWindow, formatBytes, formatRatio, meterFill, utf8Length, type CompressionStats } from '../lib/dial/stats';
+import { compressionStats, describeSaving, fitsGzipWindow, formatBytes, formatRatio, utf8Length, type CompressionStats } from '../lib/dial/stats';
 import { measureNcd } from '../lib/shell/ncd';
 
 export interface MeterParts {
@@ -10,9 +10,6 @@ export interface MeterParts {
   readonly gzip: HTMLElement;
   readonly ratio: HTMLElement;
   readonly ncd: HTMLElement;
-  readonly bar: HTMLElement;
-  readonly fill: HTMLElement;
-  readonly note: HTMLElement;
 }
 
 interface Reading {
@@ -43,20 +40,20 @@ function render(parts: MeterParts, reading: Reading): void {
   parts.ratio.textContent = formatRatio(stats.ratio);
   parts.ncd.textContent = reading.distance === null ? NO_VALUE : reading.distance.toFixed(DISTANCE_DECIMALS);
   parts.ncd.title = reading.distance === null ? TOO_LONG_FOR_NCD : '';
-  parts.fill.style.setProperty('--fill', String(meterFill(stats.ratio)));
-  parts.bar.toggleAttribute('data-over', stats.gzipBytes > stats.rawBytes);
-  parts.note.textContent = describeSaving(stats);
+  // The ratio in words ("gzip saves 45%") is the tooltip of the two cells it is about.
+  parts.gzip.title = describeSaving(stats);
+  parts.ratio.title = describeSaving(stats);
 }
 
 /** gzip could not run (no CompressionStream, or it failed): show what is still known, and say why. */
 function renderFailure(parts: MeterParts, shown: string, cause: unknown): void {
   parts.raw.textContent = formatBytes(utf8Length(shown));
+  // The empty cells say why when pointed at: the reason must not get lost.
+  const reason = `gzip unavailable: ${cause instanceof Error ? cause.message : String(cause)}`;
   [parts.gzip, parts.ratio, parts.ncd].forEach((cell) => {
     cell.textContent = NO_VALUE;
+    cell.title = reason;
   });
-  parts.fill.style.setProperty('--fill', '0');
-  parts.bar.removeAttribute('data-over');
-  parts.note.textContent = `gzip unavailable: ${cause instanceof Error ? cause.message : String(cause)}`;
 }
 
 export function createMeter(parts: MeterParts): Meter {

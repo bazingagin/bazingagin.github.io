@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { GZIP_WINDOW_BYTES, compressionStats, describeSaving, fitsGzipWindow, formatBytes, formatBytesShort, formatRatio, meterFill, utf8Length } from './stats';
+import { GZIP_WINDOW_BYTES, compressionStats, describeSaving, fitsGzipWindow, formatBytes, formatBytesShort, formatRatio, utf8Length } from './stats';
 
 describe('utf8Length', () => {
   it('counts bytes, not characters', () => {
@@ -79,13 +79,5 @@ describe('fitsGzipWindow', () => {
   it('is false once the text is as long as the window', () => {
     expect(fitsGzipWindow(GZIP_WINDOW_BYTES)).toBe(false);
     expect(fitsGzipWindow(50000)).toBe(false);
-  });
-});
-
-describe('meterFill', () => {
-  it('is the ratio, held between 0 and 1', () => {
-    expect(meterFill(0.5)).toBe(0.5);
-    expect(meterFill(1.6)).toBe(1);
-    expect(meterFill(null)).toBe(0);
   });
 });

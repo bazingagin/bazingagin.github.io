@@ -82,7 +82,7 @@ Check it without a full build: `pnpm check:post src/content/blog/my-post.md`.
   and the stylesheet opens the matching ones, so without JavaScript a page is simply its
   lossless version.
 - `src/dial-page/` — the page's parts (`components/`) and its script: the dial itself
-  (`dial.ts`), the numbers in the margin (`meter.ts`: bytes shown, real gzip size, ratio),
+  (`dial.ts`), the numbers on its bar (`meter.ts`: bytes shown, real gzip size, ratio),
   the x-ray of repeated text (`xray.ts`), opening a row by clicking it (`step-in.ts`),
   keeping the reader's place while the page changes (`hold.ts`), and the starlings under
   the name (`flock.ts`, `flock-note.ts`, `flock-tune.ts`).

@@ -60,9 +60,3 @@ export function describeSaving(stats: CompressionStats): string {
 export function fitsGzipWindow(bytes: number): boolean {
   return bytes < GZIP_WINDOW_BYTES;
 }
-
-/** How much of the meter bar to fill: the ratio, held between 0 and 1. */
-export function meterFill(ratio: number | null): number {
-  if (ratio === null) return 0;
-  return Math.min(1, Math.max(0, ratio));
-}
