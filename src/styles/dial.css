@@ -80,7 +80,9 @@ html:not(.js) .dl-page { grid-template-columns: minmax(0, 40rem); }
   align-items: start;
   padding: 4.5rem 2rem 6rem;
 }
-.dl-content { grid-column: 1; grid-row: 1; min-width: 0; }
+/* A word too long for the column (an address inside an abstract, on a phone) breaks
+   instead of pushing the page wider than the screen. */
+.dl-content { grid-column: 1; grid-row: 1; min-width: 0; overflow-wrap: break-word; }
 .dl-theme {
   position: absolute; top: 0.9rem; right: 1.1rem; z-index: 2;
   padding: 0.3rem; border: 0; background: none; cursor: pointer; font-size: 1.1rem; line-height: 1;
