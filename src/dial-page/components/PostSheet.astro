@@ -19,6 +19,7 @@ import { plural } from '../../lib/dial/labels';
 import { LEVEL, levelLookup } from '../../lib/dial/levels';
 import { ownPostLinks } from '../../lib/dial/paths';
 import { countEntries, freeIds, freedId, isApparatus, liftTldr, splitPost, unknownKeys, unlink } from '../../lib/dial/post-parts';
+import { groupToc } from '../../lib/dial/toc';
 import { inlineToHtml } from '../../lib/inline-md';
 import '../../styles/prose.css';
 import Gate from './Gate.astro';
@@ -52,7 +53,8 @@ const draftTldr = draft?.tldr ?? null;
 const byline = [data.author, data.affiliation].filter(Boolean).join(' · ');
 const tags = data.tags.map((tag) => `#${tag}`).join(' ');
 const { headings } = await render(post.entry);
-const toc = buildToc(post.entry.body ?? '', headings).map((item) => ({ ...item, slug: freedId(item.slug, dialHashes) }));
+// The contents list: each section with its sub-sections under it.
+const toc = groupToc(buildToc(post.entry.body ?? '', headings).map((item) => ({ ...item, slug: freedId(item.slug, dialHashes) })));
 
 const parts = sections.map((section) => {
   const apparatus = isApparatus(section.title);
@@ -83,14 +85,25 @@ const parts = sections.map((section) => {
         {tags && <span> · {tags}</span>}
       </p>
       {toc.length > 0 && (
-        <details class="post-toc" open>
-          <summary>contents</summary>
-          <ul>
-            {toc.map((item) => (
-              <li class={`toc-${item.depth}`}><a href={`#${item.slug}`}>{item.text}</a></li>
-            ))}
-          </ul>
-        </details>
+        <nav class="dl-toc" aria-label="Contents">
+          <details open>
+            <summary>Contents</summary>
+            <ol class="dl-toc-list">
+              {toc.map((section) => (
+                <li>
+                  <a href={`#${section.slug}`}>{section.text}</a>
+                  {section.parts.length > 0 && (
+                    <ol>
+                      {section.parts.map((part) => (
+                        <li><a href={`#${part.slug}`}>{part.text}</a></li>
+                      ))}
+                    </ol>
+                  )}
+                </li>
+              ))}
+            </ol>
+          </details>
+        </nav>
       )}
     </Gate>
   </div>

@@ -2,7 +2,7 @@
    The post is laid out as it is everywhere else on the site: its blocks are styled by
    prose.css (the reading face, the code blocks, the figures), and its header uses the
    same classes as the usual post page. What is the dial's own here: the titles are set
-   in the typewriter face, the contents list is larger, and the gaps are adjusted
+   in the typewriter face, the contents list has its own design, and the gaps are adjusted
    because every part sits in a gate (margins do not collapse across a gate the way
    they do in the plain post). */
 
@@ -20,12 +20,27 @@ html:not(.js) .dl-page:has(.dl-post) { grid-template-columns: minmax(0, 46rem); 
 .js[data-level='0'] .dl-post-top { border-color: transparent; }
 .dl-post .dl-head { display: block; padding-bottom: 0.5rem; }
 .dl-post .dl-name { --dl-name-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -0.02em; }
-.dl-post .post-meta, .dl-post .post-toc { font-family: var(--font); }
-/* The contents list is the one thing here that is larger than on the usual post page:
-   the owner's rule is that it may not be smaller than the post's text (1.06rem in
-   prose.css). Nothing else on the page changes size. */
-.dl-post .post-toc { font-size: 1.06rem; line-height: 1.5; }
-.dl-post .post-toc .toc-3 { padding-left: 1.5rem; }
+.dl-post .post-meta { font-family: var(--font); }
+
+/* ---------- contents ---------- */
+/* The contents list, set like the text it leads into: the reading face at the text's
+   own size (the owner's rule: never smaller than the post's text), in ink instead of
+   link blue, sections in full ink and their sub-sections quieter and indented. A rule
+   down the side sets it apart from the date line above and the post below. */
+.dl-toc { margin: 1.1rem 0 0; font-family: var(--font-read); font-size: 1.06rem; line-height: 1.45; }
+.dl-toc summary { width: fit-content; cursor: pointer; list-style: none; font-family: var(--font-display); font-weight: 700; }
+.dl-toc summary::-webkit-details-marker { display: none; }
+/* The same mark the rest of the page uses for "there is more here". */
+.dl-toc summary::after { content: '−'; content: '−' / ''; margin-left: 0.5em; font-family: var(--font); font-weight: 400; color: var(--ink-dim); }
+.dl-toc details:not([open]) summary::after { content: '+'; content: '+' / ''; }
+.dl-toc ol { list-style: none; margin: 0; padding: 0; }
+.dl-toc .dl-toc-list { margin-top: 0.6rem; padding-left: 1rem; border-left: 2px solid var(--line-soft); }
+.dl-toc-list > li + li { margin-top: 0.45rem; }
+.dl-toc-list ol { margin-top: 0.15rem; padding-left: 1.25rem; }
+.dl-toc-list ol li + li { margin-top: 0.1rem; }
+.dl-toc a { color: var(--ink); text-decoration: none; }
+.dl-toc-list ol a { color: var(--ink-dim); }
+.dl-toc a:hover { color: var(--link); text-decoration: underline; }
 
 /* ---------- titles ---------- */
 /* Section titles look as they do in the post (size, colour, space around them), in the
