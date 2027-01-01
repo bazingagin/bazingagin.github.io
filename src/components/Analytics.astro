@@ -1,0 +1,23 @@
+---
+// The Google Analytics 4 tag, for a page's <head>. It is only written into the built
+// site (not on the local development server, so working on the site is not counted),
+// and only when a measurement ID is configured in src/data/analytics.ts.
+import { GA4_MEASUREMENT_ID } from '../data/analytics';
+import { measurementId } from '../lib/analytics';
+
+const id = measurementId(GA4_MEASUREMENT_ID);
+const published = import.meta.env.PROD;
+---
+{id && published && (
+  <Fragment>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
+    <script is:inline define:vars={{ id }}>
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () {
+        window.dataLayer.push(arguments);
+      };
+      window.gtag('js', new Date());
+      window.gtag('config', id);
+    </script>
+  </Fragment>
+)}

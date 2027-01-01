@@ -4,6 +4,7 @@
 // The page's own content goes in the default slot and is what the dial compresses.
 import '@fontsource/courier-prime/400-italic.css';
 import '@fontsource/courier-prime/700-italic.css';
+import Analytics from '../../components/Analytics.astro';
 import Head from '../../components/Head.astro';
 import { site } from '../../data/site';
 import { DEFAULT_LEVEL, MAX_LEVEL, levelLookup } from '../../lib/dial/levels';
@@ -29,6 +30,7 @@ const topLevel = MAX_LEVEL;
 <html lang="en">
   <head>
     <Head title={title} description={description} />
+    <Analytics />
     {/*
       Sets the dial level before first paint, so the page never flashes the wrong
       amount of text. `hashLevels` is levelLookup() from src/lib/dial/levels.ts, the
