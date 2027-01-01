@@ -166,7 +166,16 @@
     "to": "## References"
   },
   {
-    "why": "Final check with the owner (2027-01-01): footnote marks first appeared as 3, 1, 2 (the note on scope opens the post). They are numbered as they appear; this rule keeps doing so if blocks move. It stays after every entry that moves or adds a block.",
+    "why": "The owner's new note in place of the disclaimer (2027-01-01), in their words (their second version). It has no footnote mark: the owner wants it to stand by itself. Two words were then changed with the owner: \"failure modes\" for \"bugs\" (the robotics papers cited show the same sensitivities, not the same bugs) and \"robotics WAMs\", as the rest of the post says.",
+    "from": "<div class=\"fw\">\n<div class=\"scope-note\">\n  <strong>Disclaimer:</strong> FrameWAM is a short-term toy research project for learning how World Action Models behave under the hood. The point of this post is not to claim a solved simulator, but to document pitfalls that keep showing up in practice — including in real robotics world models — while keeping the scope in mind (small scale, 2D pixel space)<a class=\"fn-ref\" href=\"#fn-3\">[3]</a>.\n</div>\n</div>",
+    "to": "<div class=\"fw\">\n<div class=\"scope-note\">\n  <strong>A quick note on scope:</strong> FrameWAM isn't trying to be a solved Zelda simulator — it's a small 2D pixel testbed built to make World Action Model failure modes easy to see and debug. Many of the same failure modes show up in robotics WAMs too, though the exact numbers and recipes naturally depend on the domain.\n</div>\n</div>"
+  },
+  {
+    "why": "The footnote on scope was only reached from the disclaimer, which no longer points at it (2027-01-01); the new note covers it (\"the exact numbers and recipes naturally depend on the domain\"). Left in, it would be a footnote nothing leads to.",
+    "cut": "<li id=\"fn-3\">Because FrameWAM operates on small 2D pixel grids (128x112) and discrete SNES actions, exact speed ratios and optimal spatial-temporal patch sizes will differ on high-resolution 3D robotics camera streams; treat the failure mechanisms as diagnostic checks rather than universal hyperparameter recipes.</li>"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): footnote marks are numbered as they first appear, and this rule keeps doing so if blocks move or a footnote goes. It stays after every entry that moves, adds or removes a block.",
     "renumber": "fn-"
   },
   {
