@@ -24,7 +24,9 @@ const canonical = new URL(path, site.url).href;
 <meta name="description" content={description} />
 <meta name="author" content={site.name} />
 <link rel="canonical" href={canonical} />
-<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+{/* No site icon for now (the owner found the old one generic). An empty icon makes the
+    browser show its own default without asking the server for /favicon.ico. */}
+<link rel="icon" href="data:," />
 <meta property="og:title" content={title} />
 <meta property="og:description" content={description} />
 <meta property="og:type" content="website" />
