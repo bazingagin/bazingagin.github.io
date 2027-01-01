@@ -1,0 +1,90 @@
+---
+// What every page on the dial shares: the <head> with the start-up script that sets
+// the level before first paint, the dial in the margin, and the script that runs it.
+// The page's own content goes in the default slot and is what the dial compresses.
+import '@fontsource/courier-prime/400-italic.css';
+import '@fontsource/courier-prime/700-italic.css';
+import Head from '../../components/Head.astro';
+import { site } from '../../data/site';
+import { DEFAULT_LEVEL, MAX_LEVEL, levelLookup } from '../../lib/dial/levels';
+import '../../styles/dial.css';
+import Panel from './Panel.astro';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** What the dial compresses, for its spoken name: "site" or "post". */
+  subject?: string;
+  /** What each level keeps, in a few words (default: the site's own list). */
+  keeps?: readonly string[];
+}
+const { title, description, subject, keeps } = Astro.props;
+
+// Handed to the inline start-up script below.
+const hashLevels = levelLookup();
+const restLevel = DEFAULT_LEVEL;
+const topLevel = MAX_LEVEL;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={title} description={description} />
+    {/*
+      Sets the dial level before first paint, so the page never flashes the wrong
+      amount of text. `hashLevels` is levelLookup() from src/lib/dial/levels.ts, the
+      same table parseLevelHash uses.
+      - a hash that names a level: that level
+      - any other hash (#paper-…, #contact): a link to a place on the page, so show
+        everything and let the browser scroll to it
+      - no hash: start at one line and let the main script open the dial to its
+        resting level (or start there, with reduced motion)
+      If the main script cannot be loaded, drop the "js" class: the stylesheet then
+      shows the lossless page instead of a dial that does nothing.
+    */}
+    <script is:inline define:vars={{ hashLevels, restLevel, topLevel }}>
+      (function () {
+        var root = document.documentElement;
+        var raw = location.hash.slice(1).toLowerCase();
+        var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+        if (Object.prototype.hasOwnProperty.call(hashLevels, raw)) root.dataset.level = String(hashLevels[raw]);
+        else if (raw !== '') root.dataset.level = String(topLevel);
+        else if (calm) root.dataset.level = String(restLevel);
+        else {
+          root.dataset.level = '0';
+          root.dataset.intro = '';
+        }
+        window.addEventListener(
+          'error',
+          function (event) {
+            if (event.target && event.target.tagName === 'SCRIPT') root.classList.remove('js');
+          },
+          true,
+        );
+      })();
+    </script>
+  </head>
+  <body class="dialpage" data-email-user={site.email.user} data-email-domain={site.email.domain}>
+    <slot name="crumb" />
+    <button class="dl-theme" id="dl-theme" type="button" aria-label="Switch light or dark theme">◐</button>
+
+    <div class="dl-page">
+      {/* The dial comes first in the document so the keyboard reaches it before the content. */}
+      <Panel subject={subject} keeps={keeps} />
+
+      <main class="dl-content" id="dl-content">
+        <slot />
+      </main>
+    </div>
+
+    <script>
+      import { startDialPage } from '../main';
+      try {
+        startDialPage();
+      } catch (cause) {
+        // Without the script the stylesheet shows everything: better than a dead dial.
+        document.documentElement.classList.remove('js');
+        throw cause;
+      }
+    </script>
+  </body>
+</html>

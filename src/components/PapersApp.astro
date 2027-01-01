@@ -1,0 +1,20 @@
+---
+import { paperGroups, papers, selectedCount } from '../data/content';
+import PaperItem from './PaperItem.astro';
+---
+<div class="papers" data-papers>
+  <div class="toolbar">
+    <div class="seg" role="group" aria-label="Which papers to show">
+      <button type="button" data-filter="all" aria-pressed="true">all<span>{papers.length}</span></button>
+      <button type="button" data-filter="selected" aria-pressed="false">selected<span>{selectedCount}</span></button>
+    </div>
+    <input class="search" type="search" placeholder="filter: title, author, venue, year…" aria-label="Filter papers" data-paper-search />
+  </div>
+  {paperGroups.map((group) => (
+    <section class="year-group">
+      <h2 class="year">{group.year}</h2>
+      {group.papers.map((paper) => <PaperItem paper={paper} />)}
+    </section>
+  ))}
+  <p class="empty" data-empty hidden>no papers match that filter.</p>
+</div>

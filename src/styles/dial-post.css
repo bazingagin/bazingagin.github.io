@@ -1,0 +1,56 @@
+/* /blog/<year>/<name>/ — a blog post on the compression dial. Adds to dial.css.
+   The post is laid out as it is everywhere else on the site: its blocks are styled by
+   prose.css (the reading face, the code blocks, the figures), and its header uses the
+   same classes as the usual post page. What is the dial's own here: the titles are set
+   in the typewriter face, the contents list is larger, and the gaps are adjusted
+   because every part sits in a gate (margins do not collapse across a gate the way
+   they do in the plain post). */
+
+/* The usual post page is 46rem wide; so is this one, beside the dial. */
+.dl-page:has(.dl-post) { grid-template-columns: minmax(0, 46rem) 15rem; }
+html:not(.js) .dl-page:has(.dl-post) { grid-template-columns: minmax(0, 46rem); }
+
+/* ---------- header ---------- */
+/* Title, date and byline, contents, then a rule: as on the post's usual page. */
+.dl-post-top {
+  margin-bottom: 1.6rem; padding-bottom: 1rem; border-bottom: var(--border-w) solid var(--ink);
+  transition: border-color var(--dl-time) ease;
+}
+/* One line is only the title: no rule under it. */
+.js[data-level='0'] .dl-post-top { border-color: transparent; }
+.dl-post .dl-head { display: block; padding-bottom: 0.5rem; }
+.dl-post .dl-name { --dl-name-size: clamp(1.7rem, 4vw, 2.3rem); letter-spacing: -0.02em; }
+.dl-post .post-meta, .dl-post .post-toc { font-family: var(--font); }
+/* The contents list is the one thing here that is larger than on the usual post page:
+   the owner's rule is that it may not be smaller than the post's text (1.06rem in
+   prose.css). Nothing else on the page changes size. */
+.dl-post .post-toc { font-size: 1.06rem; line-height: 1.5; }
+.dl-post .post-toc .toc-3 { padding-left: 1.5rem; }
+
+/* ---------- titles ---------- */
+/* Section titles look as they do in the post (size, colour, space around them), in the
+   typewriter face. The space above is what the post's own heading has, less the gap
+   the block before it already leaves. */
+.dl-psec-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--dl-s4); margin: 1.3rem 0 0.8rem; }
+.dl-psec { scroll-margin-top: var(--dl-s4); }
+.dl-psec-title {
+  position: relative; --dl-row-line: calc(1.25rem * 1.3);
+  flex: 1 1 auto; min-width: 0; margin: 0;
+  font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; line-height: 1.3; color: var(--post-h2);
+}
+.dl-psec-title a { color: inherit; text-decoration: none; }
+.dl-post .prose h3, .dl-post .prose h4 { font-family: var(--font-display); }
+/* Under a section title the post leaves its sub-heading's own gap, not both gaps. */
+.dl-post .prose > .dz-in > h3:first-child { margin-top: 1.1rem; }
+.dl-post .prose > .dz-in > h4:first-child { margin-top: 0.7rem; }
+
+/* ---------- the text ---------- */
+/* An inline formula cannot wrap. One that is wider than a phone (the 45-digit number
+   in "Learning and Compression") would make the whole page scroll sideways, as it does
+   on the post's usual page; here its paragraph scrolls instead. */
+.dl-post .prose p:has(> .katex) { overflow-x: auto; overflow-y: hidden; }
+
+/* ---------- small screens ---------- */
+@media (max-width: 1020px) {
+  .dl-page:has(.dl-post) { max-width: 48.5rem; }
+}

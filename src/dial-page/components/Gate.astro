@@ -1,0 +1,24 @@
+---
+// A block that exists only at some settings of the dial. It lists its levels in
+// `data-l`; the stylesheet opens it when <html data-level> is one of them, and the
+// height animates through the inner wrapper (grid 0fr → 1fr).
+//
+// A gate nested inside another gate must use a subset of the outer one's levels.
+import { levelsFrom } from '../../lib/dial/levels';
+
+interface Props {
+  /** First level this block is shown at. */
+  from: number;
+  /** Last level it is shown at (default: the top, i.e. it survives to lossless). */
+  to?: number;
+  as?: 'div' | 'li' | 'section';
+  class?: string;
+  id?: string;
+  /** Marks the block as a place the scroll position can hold on to. */
+  anchor?: boolean;
+}
+const { from, to, as: Tag = 'div', class: className, id, anchor = false } = Astro.props;
+---
+<Tag class:list={['dz', className]} id={id} data-l={levelsFrom(from, to)} data-anchor={anchor ? '' : undefined}>
+  <div class="dz-in"><slot /></div>
+</Tag>

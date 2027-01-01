@@ -1,3 +1,21 @@
+# build output
+dist/
+.output/
+.vercel/
+
+# dependencies
+node_modules/
+
+# astro
+.astro/
+
+# env
+.env
+.env.production
+
+# os / editor
 .DS_Store
-.jekyll-cache/
-_site/
+*.log
+
+# test coverage report
+coverage/

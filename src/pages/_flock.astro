@@ -1,0 +1,115 @@
+---
+// Design concept B — "Murmuration": no desktop, no windows. The flock is the
+// interface; sections open on a single sheet. Same content as GinOS.
+import 'katex/dist/katex.min.css';
+import AboutApp from '../components/AboutApp.astro';
+import BlogApp from '../components/BlogApp.astro';
+import ContactApp from '../components/ContactApp.astro';
+import Head from '../components/Head.astro';
+import PapersApp from '../components/PapersApp.astro';
+import ProjectsApp from '../components/ProjectsApp.astro';
+import { site } from '../data/site';
+
+const sections = [
+  { id: 'about', label: 'about', App: AboutApp },
+  { id: 'papers', label: 'papers', App: PapersApp },
+  { id: 'projects', label: 'projects', App: ProjectsApp },
+  { id: 'blog', label: 'blog', App: BlogApp },
+  { id: 'contact', label: 'contact', App: ContactApp },
+];
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={`${site.name} — murmuration`} />
+    <noscript>
+      <style>
+        .fp-sky, .fp-hud, .fp-sheet-bar { display: none !important; }
+        .fp-id, .fp-tools, .fp-nav { position: static !important; margin: 1rem 1.8rem; }
+        .fp-sheet { position: static !important; display: block !important; width: auto !important; max-width: 760px; margin: 5rem auto 2rem !important; }
+        .fp-sheet [data-app-src] { margin-bottom: 3rem; }
+        .fp-sheet [data-app-src]::before { content: attr(data-title); display: block; font-weight: 700; font-size: 1.2rem; border-bottom: 3px solid var(--ink); margin-bottom: 1rem; }
+      </style>
+    </noscript>
+  </head>
+  <body class="flockpage" data-email-user={site.email.user} data-email-domain={site.email.domain}>
+    <canvas class="fp-sky" id="fp-sky" aria-hidden="true"></canvas>
+
+    <header class="fp-id">
+      <h1>{site.shortName.toLowerCase()}</h1>
+      <p>{site.tagline}</p>
+    </header>
+    <div class="fp-tools">
+      <a href="/">prefer windows? GinOS →</a>
+      <button type="button" id="fp-theme" aria-label="Switch light or dark theme">◐</button>
+    </div>
+
+    <nav class="fp-nav" aria-label="Sections">
+      {sections.map((s) => <a href={`#${s.id}`} data-section={s.id} data-app={s.id}>{s.label}</a>)}
+      <span class="fp-hud" id="fp-hud" aria-hidden="true">3 rules · 0 leaders</span>
+    </nav>
+
+    <section class="fp-sheet" id="fp-sheet" aria-labelledby="fp-sheet-title" tabindex="-1">
+      <header class="fp-sheet-bar">
+        <span id="fp-sheet-title"></span>
+        <button type="button" id="fp-sheet-close" aria-label="Close">close ✕</button>
+      </header>
+      <div class="fp-sheet-body" id="fp-sheet-body">
+        {sections.map(({ id, App }) => (
+          <section data-app-src={id} data-title={id}><App /></section>
+        ))}
+      </div>
+    </section>
+
+    <script>
+      import { startFlockPage } from '../flock-page/main';
+      startFlockPage();
+    </script>
+
+    <style>
+      /* Only lock scrolling and hide the sheet once the script is in charge;
+         without JavaScript the page is a plain document with every section shown. */
+      :global(.js) .flockpage { overflow: hidden; }
+      :global(.js) .fp-sheet:not(.is-live) { display: none; }
+      .fp-sky { position: fixed; inset: 0; width: 100%; height: 100%; }
+      .fp-id { position: fixed; top: 1.5rem; left: 1.8rem; }
+      .fp-id h1 { margin: 0; font-size: 1.15rem; letter-spacing: -0.01em; }
+      .fp-id p { margin: 0.1rem 0 0; font-size: 0.78rem; color: var(--ink-dim); }
+      .fp-tools { position: fixed; top: 1.5rem; right: 1.8rem; display: flex; gap: 0.9rem; align-items: center; font-size: 0.76rem; }
+      .fp-tools a { color: var(--ink-dim); text-decoration: none; }
+      .fp-tools a:hover { color: var(--ink); text-decoration: underline; }
+      .fp-tools button { background: none; border: 0; cursor: pointer; font-size: 1.1rem; line-height: 1; padding: 0; }
+      .fp-nav {
+        position: fixed; left: 1.8rem; right: 1.8rem; bottom: 1.4rem;
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.3rem clamp(1rem, 3vw, 2.4rem);
+        padding-top: 0.8rem; border-top: 2px solid var(--ink);
+      }
+      .fp-nav a {
+        font-size: clamp(1.05rem, 2.3vw, 1.6rem); font-weight: 700; letter-spacing: -0.01em;
+        color: var(--ink); text-decoration: none;
+      }
+      .fp-nav a:hover, .fp-nav a[aria-current] { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 6px; text-decoration-color: var(--tile); }
+      .fp-hud { margin-left: auto; font-size: 0.72rem; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+      .fp-sheet {
+        position: fixed; top: 4.6rem; right: 1.8rem; bottom: 5.6rem; width: min(700px, calc(100vw - 3.6rem));
+        display: flex; flex-direction: column;
+        background: var(--win); border: var(--border-w) solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow);
+      }
+      .fp-sheet-bar {
+        flex: none; display: flex; justify-content: space-between; align-items: center; height: 34px; padding: 0 0.8rem;
+        background: var(--tile, var(--win-2)); color: var(--tile-fg, var(--ink));
+        border-bottom: var(--border-w) solid var(--ink); font-size: 0.8rem; font-weight: 700;
+      }
+      .fp-sheet-bar button { background: none; border: 0; cursor: pointer; font-size: 0.76rem; }
+      .fp-sheet:focus { outline: none; }
+      .fp-sheet-body { flex: 1; overflow: auto; padding: 1.2rem 1.4rem 2rem; scrollbar-width: thin; }
+      .fp-sheet-body .toolbar { top: -1.2rem; }
+      @media (max-width: 720px) {
+        .fp-tools a { display: none; }
+        .fp-nav { left: 1rem; right: 1rem; bottom: 0.9rem; }
+        .fp-hud { display: none; }
+        .fp-sheet { top: 0; right: 0; bottom: 4.4rem; width: 100%; border-width: 0 0 var(--border-w); border-radius: 0; box-shadow: none; }
+      }
+    </style>
+  </body>
+</html>

@@ -1,0 +1,72 @@
+---
+// Publications: a count, then the selected titles, then every paper with authors,
+// venue and links, then abstracts and BibTeX.
+// A title opens its paper one notch further (data-step, src/dial-page/step-in.ts);
+// once the abstract is on screen it is the link to the paper again.
+import { papers, selectedCount } from '../../data/content';
+import { plural, venueLabel, yearSpan } from '../../lib/dial/labels';
+import { LEVEL, levelHash } from '../../lib/dial/levels';
+import Gate from './Gate.astro';
+import Section from './Section.astro';
+
+const summary = [plural(papers.length, 'paper'), `${selectedCount} selected`, yearSpan(papers.map((paper) => paper.year))].join(' · ');
+const heldBack = papers.length - selectedCount;
+---
+<Section id="publications" label="publications" summary={summary}>
+  <Gate from={LEVEL.summary} class="dl-sec-body">
+    <ul class="dl-list">
+      {papers.map((paper) => {
+        const primary = paper.links[0];
+        return (
+          <Gate as="li" from={paper.selected ? LEVEL.summary : LEVEL.full} class="dl-item" id={`paper-${paper.key}`} anchor>
+            <article class="dl-entry" data-step>
+              <div class="dl-entry-head" data-step-head>
+                <h3 class="dl-title">
+                  {primary
+                    ? <a data-step-link href={primary.href} target="_blank" rel="noopener">{paper.title}</a>
+                    : <a data-step-link>{paper.title}</a>}
+                </h3>
+                <p class="dl-when">
+                  <span>{venueLabel(paper.abbr, paper.year)}</span>
+                  {paper.badges.map((badge) => <span class="dl-badge">★ {badge}</span>)}
+                </p>
+              </div>
+              <Gate from={LEVEL.full} class="dl-detail">
+                <p class="dl-authors">
+                  {paper.authors.map((author, i) => (
+                    <Fragment>
+                      {author.isMe ? <strong>{author.name}</strong> : author.name}{author.equal && <span title="equal contribution">*</span>}{i < paper.authors.length - 1 ? ', ' : ''}
+                    </Fragment>
+                  ))}
+                </p>
+                <p class="dl-venue">{paper.venue}{paper.venue ? ', ' : ''}{paper.year}</p>
+                {paper.links.length > 0 && (
+                  <ul class="dl-links">
+                    {paper.links.map((link) => <li><a href={link.href} target="_blank" rel="noopener">{link.label}</a></li>)}
+                  </ul>
+                )}
+              </Gate>
+              <Gate from={LEVEL.lossless} class="dl-detail">
+                {paper.abstract && (
+                  <div class="dl-abstract">
+                    <p class="dl-kicker">Abstract</p>
+                    <p>{paper.abstract}</p>
+                  </div>
+                )}
+                <details class="dl-bib">
+                  <summary>BibTeX</summary>
+                  <pre>{paper.bibtex}</pre>
+                </details>
+              </Gate>
+            </article>
+          </Gate>
+        );
+      })}
+    </ul>
+    {heldBack > 0 && (
+      <Gate from={LEVEL.summary} to={LEVEL.summary}>
+        <p class="dl-more">… <a href={levelHash(LEVEL.full)}>{plural(heldBack, 'more paper')} at “full text”</a></p>
+      </Gate>
+    )}
+  </Gate>
+</Section>

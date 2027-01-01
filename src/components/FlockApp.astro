@@ -1,0 +1,46 @@
+---
+// Control panel for the starlings in the background.
+import { DEFAULT_PARAMS, PARAM_LIMITS } from '../lib/flock/params';
+
+const sliders = [
+  { name: 'separation', label: 'separation' },
+  { name: 'alignment', label: 'alignment' },
+  { name: 'cohesion', label: 'cohesion' },
+  { name: 'neighbors', label: 'neighbours' },
+  { name: 'maxSpeed', label: 'speed' },
+] as const;
+---
+<div class="flock-panel" data-flock-panel>
+  <div class="panel-stats">
+    <div class="stat"><b data-stat="count">–</b><span>birds</span></div>
+    <div class="stat"><b data-stat="order">–</b><span>order</span></div>
+    <div class="stat"><b data-stat="fps">–</b><span>fps</span></div>
+  </div>
+
+  <label class="slider">
+    <span>birds</span>
+    <input type="range" min="20" max="1500" step="10" data-flock-count />
+    <output data-out="count"></output>
+  </label>
+  {sliders.map((s) => (
+    <label class="slider">
+      <span>{s.label}</span>
+      <input type="range" min={PARAM_LIMITS[s.name].min} max={PARAM_LIMITS[s.name].max} step={PARAM_LIMITS[s.name].step} value={DEFAULT_PARAMS[s.name]} data-flock-param={s.name} />
+      <output data-out={s.name}>{DEFAULT_PARAMS[s.name]}</output>
+    </label>
+  ))}
+
+  <div class="panel-actions">
+    <button class="btn" type="button" data-flock-action="scatter">scatter</button>
+    <button class="btn" type="button" data-flock-action="toggle">pause</button>
+    <button class="btn" type="button" data-flock-action="reset">reset</button>
+  </div>
+
+  <p class="panel-note">
+    Every bird follows three rules, looking only at its <b>7 nearest neighbours</b>: don’t crowd, fly the
+    same way, stay close. Nobody leads. <b>Order</b> is how aligned the flock is, from 0 (chaos) to 1 (one
+    direction).
+  </p>
+  <p class="panel-note">Move your pointer through the flock: you are the hawk.</p>
+  <p class="panel-note">After Reynolds, “Flocks, herds and schools” (1987), and Ballerini et al., PNAS (2008), who measured the seven-neighbour rule in real starlings.</p>
+</div>

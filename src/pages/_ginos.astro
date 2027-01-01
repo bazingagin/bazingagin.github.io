@@ -1,0 +1,122 @@
+---
+// GinOS: the whole site as a small desktop. All content is rendered here as plain
+// HTML sections; the client script lifts each section into a window. Without
+// JavaScript the same sections simply read as one long page.
+import 'katex/dist/katex.min.css';
+import AboutApp from '../components/AboutApp.astro';
+import BlogApp from '../components/BlogApp.astro';
+import ContactApp from '../components/ContactApp.astro';
+import FlockApp from '../components/FlockApp.astro';
+import Head from '../components/Head.astro';
+import Icon from '../components/Icon.astro';
+import PapersApp from '../components/PapersApp.astro';
+import ProjectsApp from '../components/ProjectsApp.astro';
+import SystemApp from '../components/SystemApp.astro';
+import { apps, OS_VERSION } from '../data/apps';
+import { papers } from '../data/content';
+import { getPosts } from '../data/posts';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+import { inlineToText } from '../lib/inline-md';
+import '../styles/prose.css';
+
+const posts = await getPosts();
+const { user, domain } = site.email;
+
+// Everything the terminal's filesystem and launcher need, as plain data.
+const osData = {
+  version: OS_VERSION,
+  email: { user, domain },
+  apps: apps.map(({ id, label, title, desc, width, height, reader }) => ({ id, label, title, desc, width, height, reader })),
+  posts: posts.map((p) => ({ slug: p.slug, title: p.entry.data.title, url: p.url })),
+  fs: {
+    about: [site.name, site.tagline, '', `"${site.quote}"`, '', ...site.bio.flatMap((p) => [inlineToText(p), ''])].join('\n').trim(),
+    contact: [`email    ${user} at ${domain}`, ...site.links.map((l) => `${l.id.padEnd(8)} ${l.href}`)].join('\n'),
+    papers: papers.map((p) => ({ key: p.key, bibtex: p.bibtex })),
+    projects: projects.map((p) => ({
+      id: p.id,
+      text: [`${p.name} — ${p.tagline}`, `${p.role} · ${p.when}`, '', inlineToText(p.description), '', ...p.links.map((l) => `${l.label}: ${l.href}`)].join('\n'),
+    })),
+    posts: posts.map((p) => ({
+      slug: p.slug,
+      text: [p.entry.data.title, p.dateText, p.entry.data.tags.map((t) => `#${t}`).join(' '), '', `read it: open blog/${p.slug}.md`, `${site.url}${p.url}`].join('\n'),
+    })),
+  },
+  facts: [
+    ['os', `GinOS ${OS_VERSION}`],
+    ['host', site.url.replace('https://', '')],
+    ['owner', site.name],
+    ['shell', 'gsh'],
+    ['papers', String(papers.length)],
+    ['posts', String(posts.length)],
+    ['projects', String(projects.length)],
+  ],
+};
+
+const windowed = { about: AboutApp, papers: PapersApp, projects: ProjectsApp, blog: BlogApp, contact: ContactApp, flock: FlockApp, system: SystemApp };
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={`${site.name} — GinOS`} path="/" />
+    <noscript>
+      <style>
+        .menubar .menu-status, .desktop, .sky, .boot { display: none !important; }
+        .menubar { position: static !important; }
+        .app-store { padding-top: 1.5rem !important; }
+      </style>
+    </noscript>
+  </head>
+  <body class="os">
+    <canvas class="sky" id="sky" aria-hidden="true"></canvas>
+
+    <header class="menubar">
+      <a class="menu-brand" href="#app-system" data-open="system" aria-label="About GinOS">
+        <span class="stud"></span><span>Gin<span class="b-os">OS</span></span>
+      </a>
+      <nav class="menu-items" aria-label="Apps">
+        {apps.filter((a) => a.menu).map((a) => <a class="menu-item" href={`#app-${a.id}`} data-open={a.id} data-app={a.id}>{a.label}</a>)}
+      </nav>
+      <div class="menu-status">
+        <button class="menu-tool menu-search" type="button" data-action="launcher" aria-label="Search everything">search <kbd>⌘K</kbd></button>
+        <button class="menu-tool menu-layout" type="button" data-action="layout" id="menu-layout" aria-label="Window layout"></button>
+        <button class="menu-tool" type="button" data-open="flock" aria-label="Murmuration settings"><Icon markup={apps.find((a) => a.id === 'flock')!.icon} /><span id="menu-birds"></span></button>
+        <button class="menu-tool" type="button" data-action="theme" aria-label="Switch light or dark theme">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><circle cx="8" cy="8" r="6.2" fill="none" stroke="currentColor" stroke-width="1.6" /><path d="M8 1.8a6.2 6.2 0 0 1 0 12.4z" fill="currentColor" /></svg>
+        </button>
+        <span class="menu-clock" id="menu-clock"></span>
+      </div>
+    </header>
+
+    <main class="desktop" id="desktop">
+      <nav class="icon-field" aria-label="Desktop">
+        {apps.filter((a) => a.desk).map((a) => (
+          <button class="desk-icon" type="button" data-open={a.id} data-app={a.id}>
+            <span class="icon-tile"><Icon markup={a.icon} /></span>
+            <span class="lbl">{a.label}</span>
+          </button>
+        ))}
+      </nav>
+      <div class="window-layer" id="window-layer"></div>
+      <div class="dock" id="dock" aria-label="Open windows"></div>
+      <span class="desk-hint">double-click nothing. single-click everything. <kbd>⌘K</kbd> to search.</span>
+    </main>
+
+    <!-- App content. Lifted into windows by the script; a normal page without it. -->
+    <div class="app-store" id="app-store">
+      {Object.entries(windowed).map(([id, App]) => (
+        <section id={`app-${id}`} data-app-src={id} data-title={apps.find((a) => a.id === id)!.label}>
+          <App />
+        </section>
+      ))}
+    </div>
+
+    <div class="boot" id="boot" role="status" aria-label="Starting GinOS"><pre id="boot-log"></pre><span class="skip">click or press any key to skip</span></div>
+
+    <script type="application/json" id="os-data" set:html={JSON.stringify(osData).replace(/</g, '\\u003c')} />
+    <script>
+      import { bootGinOS } from '../os/main';
+      bootGinOS();
+    </script>
+  </body>
+</html>

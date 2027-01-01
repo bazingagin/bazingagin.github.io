@@ -1,0 +1,65 @@
+/* Design tokens. Light = cream paper desk; dark = dusk. Change these to re-skin everything. */
+:root {
+  --font: 'Geist Mono', ui-monospace, 'SF Mono', Menlo, monospace;
+  --font-display: 'Courier Prime', 'Courier New', ui-monospace, monospace;
+  --font-read: 'Iowan Old Style', 'Palatino Linotype', Palatino, 'Book Antiqua', Georgia, serif;
+
+  --desktop: #f0e9d8;
+  --win: #faf6ec;
+  --win-2: #efe8d6;
+  --ink: #1b1b19;
+  --ink-dim: #6f6b61;
+  --line-soft: rgba(27, 27, 25, 0.16);
+  --shadow-ink: #1b1b19;
+  --bird: #1b1b19;
+
+  --brand: #fa6400;
+  --brand-fg: #faf6ec;
+  --link: #1e3799;
+  --warm: #eb2f06;
+
+  /* One colour per app (title bar + icon tile). */
+  --c-about: #1e3799;     --c-about-fg: #faf6ec;
+  --c-papers: #f6b93b;    --c-papers-fg: #1b1b19;
+  --c-projects: #38ada9;  --c-projects-fg: #1b1b19;
+  --c-blog: #eb2f06;      --c-blog-fg: #faf6ec;
+  --c-contact: #a3cb38;   --c-contact-fg: #1b1b19;
+  --c-terminal: #3c6382;  --c-terminal-fg: #faf6ec;
+  --c-flock: #1b1b19;     --c-flock-fg: #faf6ec;
+  --c-system: #fa6400;    --c-system-fg: #faf6ec;
+
+  --term-bg: #1d2230;
+  --term-fg: #d8e0c9;
+  --term-accent: #93b6ff;
+  --term-dim: #7f88a3;
+  --term-err: #ff8f7a;
+
+  /* Blog heading colours carried over from the old posts. */
+  --post-h2: #c9661d;
+  --post-h3: #96792b;
+  --post-h4: #6f7d2c;
+
+  --border-w: 2px;
+  --radius: 6px;
+  --shadow: 5px 5px 0 var(--shadow-ink);
+  --menubar-h: 42px;
+  --dock-h: 46px;
+}
+
+:root[data-theme='dark'] {
+  --desktop: #161922;
+  --win: #20242f;
+  --win-2: #2a2f3c;
+  --ink: #ece6d6;
+  --ink-dim: #a29d90;
+  --line-soft: rgba(236, 230, 214, 0.18);
+  --shadow-ink: #06070a;
+  --bird: #ece6d6;
+  --link: #93b6ff;
+  --warm: #ff7a5c;
+  --c-flock: #ece6d6;     --c-flock-fg: #161922;
+  --post-h2: #f0a060;
+  --post-h3: #d6b860;
+  --post-h4: #b3c26a;
+  color-scheme: dark;
+}

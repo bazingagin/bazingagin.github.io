@@ -1,0 +1,8 @@
+---
+// Line icon for an app (34×34 grid, stroke only).
+interface Props {
+  markup: string;
+}
+const { markup } = Astro.props;
+---
+<svg viewBox="0 0 34 34" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" set:html={markup} />

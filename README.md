@@ -1,243 +1,167 @@
-# al-folio
+# bazingagin.github.io — personal website
 
-[![build status](https://travis-ci.org/alshedivat/al-folio.svg?branch=master)](https://travis-ci.org/alshedivat/al-folio)
-[![demo](https://img.shields.io/badge/theme-demo-brightgreen.svg)](https://alshedivat.github.io/al-folio/)
-[![gitter](https://badges.gitter.im/alshedivat/al-folio.svg)](https://gitter.im/alshedivat/al-folio?utm_source=badge&utm_medium=badge&utm_campaign=pr-badge)
-![GitHub](https://img.shields.io/github/license/alshedivat/al-folio?color=blue)
-[![GitHub stars](https://img.shields.io/github/stars/alshedivat/al-folio)](https://github.com/alshedivat/al-folio)
-[![GitHub forks](https://img.shields.io/github/forks/alshedivat/al-folio)](https://github.com/alshedivat/al-folio/fork)
+The source of [bazingagin.github.io](https://bazingagin.github.io). It is a static site
+built with [Astro](https://astro.build).
 
-A simple, clean, and responsive [Jekyll](https://jekyllrb.com/) theme for academics.
-If you like the theme, give it a star!
+The site is a **compression dial**: one control sets how much of the site is shown, from a
+single line to everything ("lossless"). Blog posts work the same way: title, tl;dr, a gist
+of each section, the post, and at lossless its footnotes and references too.
 
-[![Preview](assets/img/al-folio-preview.png)](https://alshedivat.github.io/al-folio/)
+| URL | What |
+| --- | --- |
+| `/` | The home page: bio, publications, projects, blog, contact, all on the dial. |
+| `/blog/2023/gzip/`, `/blog/2023/compression/` | Blog posts (the same addresses as always). |
+| `/blog/`, `/publications/` | Old addresses; they lead to those sections of the home page. |
 
+A level can be linked: `/#tldr`, `/#summary`, `/#full`, `/#lossless` (and the same after a
+post's address). Without a level in the link a visitor lands on the tl;dr.
 
-## User community
+## Publishing
 
-The vibrant community of **al-folio** users is growing!
-Academics around the world use this theme for their homepages, blogs, lab pages, as well as webpages for courses, workshops, conferences, meetups, and more.
-Check out the community webpages below.
-Feel free to add your own page(s) by sending a PR.
+The repository has two branches that matter:
 
-<table>
-<tr>
-<td>Academics</td>
-<td>
-<a href="http://maruan.alshedivat.com" target="_blank">★</a>
-<a href="https://maithraraghu.com" target="_blank">★</a>
-<a href="http://platanois.org" target="_blank">★</a>
-<a href="https://otiliastr.github.io" target="_blank">★</a>
-<a href="https://www.maths.dur.ac.uk/~sxwc62/" target="_blank">★</a>
-<a href="http://jessachandler.com/" target="_blank">★</a>
-<a href="https://mayankm96.github.io/" target="_blank">★</a>
-<a href="https://markdean.info/" target="_blank">★</a>
-<a href="https://kakodkar.github.io/" target="_blank">★</a>
-<a href="https://sahirbhatnagar.com/" target="_blank">★</a>
-<a href="https://spd.gr/" target="_blank">★</a>
-<a href="https://jay-sarkar.github.io/" target="_blank">★</a>
-<a href="https://aborowska.github.io/" target="_blank">★</a>
-<a href="https://aditisgh.github.io/" target="_blank">★</a>
-<a href="https://alexhaydock.co.uk/" target="_blank">★</a>
-<a href="https://alixkeener.net/" target="_blank">★</a>
-<a href="https://andreea7b.github.io/" target="_blank">★</a>
-<a href="https://rishabhjoshi.github.io/" target="_blank">★</a>
-<a href="https://sheelabhadra.github.io/" target="_blank">★</a>
-<a href="https://giograno.me/" target="_blank">★</a>
-<a href="https://immsrini.github.io/" target="_blank">★</a>
-<a href="https://apooladian.github.io/" target="_blank">★</a>
-<a href="https://chinmoy-dutta.github.io/" target="_blank">★</a>
-<a href="https://liamcli.com/" target="_blank">★</a>
-<a href="https://yoonholee.com/" target="_blank">★</a>
-<a href="https://zrqiao.github.io/" target="_blank">★</a>
-</td>
-</tr>
-<tr>
-<td>Labs</td>
-<td>
-<a href="https://www.haylab.caltech.edu/" target="_blank">★</a>
-<a href="https://sjkimlab.github.io/" target="_blank">★</a>
-<a href="https://systemconsultantgroup.github.io/scg-folio/" target="_blank">★</a>
-<a href="https://decisionlab.ucsf.edu/" target="_blank">★</a>
-</td>
-</tr>
-<tr>
-<td>Courses</td>
-<td>
-CMU PGM (<a href="https://sailinglab.github.io/pgm-spring-2019/" target="_blank">S-19</a>),
-CMU DeepRL (<a href="https://cmudeeprl.github.io/703website_f19/" target="_blank">F-19</a>, <a href="https://cmudeeprl.github.io/Spring202010403website/" target="_blank">S-20</a>, <a href="https://cmudeeprl.github.io/703website/" target="_blank">F-20</a>),
-CMU MMML (<a href="https://cmu-multicomp-lab.github.io/mmml-course/fall2020/" target="_blank">F-20</a>)
-</td>
-</tr>
-<tr>
-<td>Conferences & workshops</td>
-<td>
-ML Retrospectives (NeurIPS: <a href="https://ml-retrospectives.github.io/neurips2019/" target="_blank">2019</a>, <a href="https://ml-retrospectives.github.io/neurips2020/" target="_blank">2020</a>; ICML: <a href="https://ml-retrospectives.github.io/icml2020/" target="_blank">2020</a>),
-HAMLETS (NeurIPS: <a href="https://hamlets-workshop.github.io/" target="_blank">2020</a>),
-ICBINB (NeurIPS: <a href="https://i-cant-believe-its-not-better.github.io/" target="_blank">2020</a>)
-</td>
-</tr>
-</table>
+- `source` — this project. **Push here to update the site.**
+- `master` — the built site, which GitHub Pages serves. Do not edit it by hand.
 
+Every push to `source` runs `.github/workflows/publish.yml`: it installs, runs the tests
+and the type check, builds, and commits the built files to `master`. If a test fails,
+nothing is published and the live site stays as it was. The run can also be started by
+hand from the repository's Actions tab.
 
-## Getting started
+The Jekyll (al-folio) site that was here before is kept as two branches:
+`archive/jekyll-source` (its source) and `archive/jekyll-site` (its built pages).
 
-For more about how to use Jekyll, check out [this tutorial](https://www.taniarascia.com/make-a-static-website-with-jekyll/).
-Why Jekyll? Read this [blog post](https://karpathy.github.io/2014/07/01/switching-to-jekyll/)!
-
-
-### Installation
-
-Assuming you have [Ruby](https://www.ruby-lang.org/en/downloads/) and [Bundler](https://bundler.io/) installed on your system (*hint: for ease of managing ruby gems, consider using [rbenv](https://github.com/rbenv/rbenv)*), first [fork](https://guides.github.com/activities/forking/) the theme from `github.com:alshedivat/al-folio` to `github.com:<your-username>/<your-repo-name>` and do the following:
+## Develop
 
 ```bash
-$ git clone git@github.com:<your-username>/<your-repo-name>.git
-$ cd <your-repo-name>
-$ bundle install
-$ bundle exec jekyll serve
+pnpm install
+pnpm dev          # http://localhost:4323
+pnpm build        # static output -> dist/
+pnpm test         # unit tests (vitest)
+pnpm test:coverage
 ```
 
-Now, feel free to customize the theme however you like (don't forget to change the name!).
-After you are done, **commit** your final changes.
-Now, you can deploy your website to [GitHub Pages](https://pages.github.com/) by running the deploy script:
+## Where the content lives
 
-```bash
-$ ./bin/deploy [--user]
+| What | File | Notes |
+| --- | --- | --- |
+| Name, bio, quote, avatar, links | `src/data/site.ts` | Copied from the old `_pages/about.md`. |
+| Publications | `src/data/papers.bib` | The same al-folio `.bib` file as the old site, verbatim. Add an entry and it appears. `selected={true}` puts it in the "selected" filter. |
+| Blog posts | `src/content/blog/*.md` | Markdown + LaTeX (`$…$`, `$$…$$`), rendered by KaTeX at build time. |
+| Projects | `src/data/projects.ts` | **Draft**: the old site's projects page was empty, so this is seeded from the bio, abstracts and GitHub. Please review. |
+| Images | `public/assets/img/…` | Same paths as the old site. |
+
+### Adding a paper
+
+Append a BibTeX entry to `src/data/papers.bib`. Site-only fields that are understood:
+`abbr` (the tag, e.g. `ACL2023`), `selected`, `abstract`, `arxiv` (just the id), `html`,
+`pdf`, `supp`, `code`. Awards written into `booktitle` ("…, Best Paper Award,",
+"… Spotlight.") become orange badges. A typo in the file fails the build with the entry
+name and line.
+
+### Adding a blog post
+
+Create `src/content/blog/my-post.md`:
+
+```md
+---
+title: "My post"
+date: 2027-01-15
+tags: ["compression"]
+---
+
+Text with $inline$ math.
 ```
-By default, the script uses the `master` branch for the source code and deploys the webpage to `gh-pages`.
-The optional flag `--user` tells it to deploy to `master` and use `source` for the source code instead.
-Using `master` for deployment is a convention for [user and organization pages](https://help.github.com/articles/user-organization-and-project-pages/).
 
-**Note:** when deploying your user or organization page, make sure the `_config.yml` has `url` and `baseurl` fields as follows.
+Check it without a full build: `pnpm check:post src/content/blog/my-post.md`.
 
-```
-url:  # should be empty
-baseurl:  # should be empty
-```
+## How the site is built
 
+- `src/pages/index.astro` is the home page and `src/pages/blog/[year]/[slug].astro` a
+  post. The content is ordinary HTML; every block lists the dial levels it is shown at
+  and the stylesheet opens the matching ones, so without JavaScript a page is simply its
+  lossless version.
+- `src/dial-page/` — the page's parts (`components/`) and its script: the dial itself
+  (`dial.ts`), the numbers in the margin (`meter.ts`: bytes shown, real gzip size, ratio),
+  the x-ray of repeated text (`xray.ts`), opening a row by clicking it (`step-in.ts`),
+  keeping the reader's place while the page changes (`hold.ts`), and the starlings under
+  the name (`flock.ts`, `flock-note.ts`, `flock-tune.ts`).
+- `src/lib/dial/` — the pure logic behind all of that, with unit tests.
+- `src/data/dial-levels.ts` — the short texts for the compressed settings: the tl;dr and
+  summary bios, and each post's tl;dr and section gists. **They are drafts: rewrite them
+  in your own voice.** A post without an entry still works, with less to show when
+  compressed.
+- `src/styles/dial.css`, `src/styles/dial-post.css` — the dial's own styles. Posts are
+  otherwise styled by `src/styles/prose.css`.
 
-### Upgrading from a previous version
+## Earlier designs (kept, not published)
 
-If you installed **al-folio** as described above, you can upgrade to the latest version as follows:
+Two earlier designs, and one more prototype, live in this project and share its content.
+They are not part of the published site: a file or folder in `src/pages` whose name
+starts with `_` is left out of the build. To look at one again, remove the underscore
+(and move the page that has its address out of the way).
 
-```bash
-# Assuming the current directory is <your-repo-name>
-$ git remote add upstream https://github.com/alshedivat/al-folio.git
-$ git fetch upstream
-$ git rebase upstream/v0.3.1
-```
+| File | Design |
+| --- | --- |
+| `src/pages/_ginos.astro` | **GinOS** — the site as a small desktop: windows, a dock, a terminal, a flock of starlings behind it. Its plain post and list pages are `_ginos-blog/` and `_ginos-publications/`. |
+| `src/pages/_flock.astro` | **Murmuration** — no windows; hover a word and the flock spells it. |
+| `src/pages/_denoise.astro` | **Denoise** — a prototype. |
 
-If you have extensively customized a previous version, it might be trickier to upgrade.
-You can still follow the steps above, but `git rebase` may result in merge conflicts that must be resolved.
-See [git rebase manual](https://help.github.com/en/github/using-git/about-git-rebase) and how to [resolve conflicts](https://help.github.com/en/github/using-git/resolving-merge-conflicts-after-a-git-rebase) for more information.
-If rebasing is too complicated, we recommend to re-install the new version of the theme from scratch and port over your content and changes from the previous version manually.
+The rest of this section describes GinOS.
 
+- `src/pages/_ginos.astro` renders every app's content as ordinary HTML sections. With
+  JavaScript, `src/os/` lifts each section into a window. Without JavaScript the page is
+  simply one long readable document.
+- `src/os/` — the desktop: `wm.ts` (the window manager; see below), `dock.ts`,
+  `launcher.ts` (⌘K), `terminal.ts`, `boot.ts`, `sky.ts` (the flock), `apps/`
+  (per-window behaviour).
+- `src/lib/` — pure logic with unit tests:
+  - `bib/` — BibTeX reader and LaTeX → text.
+  - `wm/` — where windows go: the layouts, the tiling geometry and order, placement of
+    free-floating windows, and which window closing leads back to.
+  - `flock/` — the starling simulation (see below).
+  - `shell/` — the terminal's filesystem, commands and tab completion; `ncd.ts` is the
+    Normalized Compression Distance from the gzip paper.
+- `src/styles/tokens.css` — every colour and font. Edit here to re-skin both designs.
 
-## Features
+### The starlings
 
-### Publications
+`src/lib/flock/` is a boids simulation: each bird follows three rules (separation,
+alignment, cohesion) using only its **7 nearest neighbours**, like real starlings. Defaults
+are in `params.ts`. `runner.ts` draws it on a canvas, pauses when the tab is hidden, and
+stays still for visitors who ask for reduced motion. The bird outline is in `render.ts`
+(body proportions are the constants at the top) and the wing beat in `wing.ts`.
 
-Your publications page is generated automatically from your BibTex bibliography.
-Simply edit `_bibliography/papers.bib`.
-You can also add new `*.bib` files and customize the look of your publications however you like by editing `_pages/publications.md`.
+### Windows
 
-Keep meta-information about your co-authors in `_data/coauthors.yml` and Jekyll will insert links to their webpages automatically.
+There are three layouts. The button in the menu bar steps through them and the choice
+is remembered (`src/lib/wm/mode.ts`).
 
-<p align="center"><img src="assets/img/publications-screenshot.png" width=800></p>
+- **One at a time** (`[M]`, the default). The desktop shows one window. Opening another
+  replaces it: the old one shrinks into the dock (dashed chip) and one click on the chip
+  or its icon brings it back. Closing a window shows the desktop again, except when it
+  was opened from inside another window (a post from the blog list, anything from the
+  terminal): then closing leads back to that window (`src/lib/wm/trail.ts`).
+- **Tiled** (`[]=`). The main window sits on the left and the others share a column
+  beside it, sliding over to make room when a new one opens. Nothing piles up. When
+  there is no room left, the window opened longest ago shrinks into the dock and comes
+  back when space frees up. Drag a title bar onto another window to swap their places.
+- **Floating** (`><>`). Windows can be dragged and resized; new ones open where they
+  cover the least.
 
+In every layout:
 
-### Collections
+- A window grows out of whatever was clicked to open it, and shrinks into its dock chip
+  when put away.
+- Double-click a title bar (or the green button) to zoom one window; again to undo.
+- Apps marked `reader: true` in `src/data/apps.ts` take the main spot and may grow;
+  the rest are small utilities that keep their size.
+- Tuning: `DEFAULT_TILE` in `src/lib/wm/tile.ts` (gap, minimum tile size, how far a
+  window may grow); animation timings in `src/os/wm-motion.ts` and `--tile-ms` in
+  `src/styles/os.css`.
 
-This Jekyll theme implements `collections` to let you break up your work into categories.
-The theme comes with two default collections: `news` and `projects`.
-Items from the `news` collection are automatically displayed on the home page.
-Items from the `projects` collection are displayed on a responsive grid on projects page.
+### Terminal
 
-<p align="center"><img src="assets/img/projects-screenshot.png" width=700></p>
-
-You can easily create your own collections, apps, short stories, courses, or whatever your creative work is.
-To do this, edit the collections in the `_config.yml` file, create a corresponding folder, and create a landing page for your collection, similar to `_pages/projects.md`.
-
-
-### Layouts
-
-**al-folio** comes with stylish layouts for pages and blog posts.
-
-#### The iconic style of Distill
-
-The theme allows you to create blog posts in the [distill.pub](https://distill.pub/) style:
-
-<p align="center"><a href="https://alshedivat.github.io/al-folio/blog/2018/distill/" target="_blank"><img src="assets/img/distill-screenshot.png" width=700></a></p>
-
-For more details on how to create distill-styled posts using `<d-*>` tags, please refer to [the example](https://alshedivat.github.io/al-folio/blog/2018/distill/).
-
-#### Full support for math & code
-
-**al-folio** supports fast math typesetting through [KaTeX](https://katex.org/) and code syntax highlighting using [GitHub style](https://github.com/jwarby/jekyll-pygments-themes):
-
-<p align="center">
-<a href="https://alshedivat.github.io/al-folio/blog/2015/math/" target="_blank"><img src="assets/img/math-screenshot.png" width=400></a>
-<a href="https://alshedivat.github.io/al-folio/blog/2015/code/" target="_blank"><img src="assets/img/code-screenshot.png" width=400></a>
-</p>
-
-#### Photos
-
-Photo formatting is made simple using [Bootstrap's grid system](https://getbootstrap.com/docs/4.4/layout/grid/).
-Easily create beautiful grids within your blog posts and project pages:
-
-<p align="center">
-  <a href="https://alshedivat.github.io/al-folio/projects/1_project/">
-    <img src="assets/img/photos-screenshot.png" width="75%">
-  </a>
-</p>
-
-
-### Other features
-
-#### Theming
-Six beautiful theme colors have been selected to choose from.
-The default is purple, but you can quickly change it by editing `$theme-color` variable in the `_sass/_themes.scss` file.
-Other color variables are listed there as well.
-
-#### Social media previews
-**al-folio** supports preview images on social media.
-To enable this functionality you will need to set `serve_og_meta` to `true` in your `_config.yml`.
-Once you have done so, all your site's pages will include Open Graph data in the HTML head element.
-
-You will then need to configure what image to display in your site's social media previews.
-This can be configured on a per-page basis, by setting the `og_image` page variable.
-If for an individual page this variable is not set, then the theme will fall back to a site-wide `og_image` variable, configurable in your `_config.yml`.
-In both the page-specific and site-wide cases, the `og_image` variable needs to hold the URL for the image you wish to display in social media previews.
-
-
-## Contributing
-
-Contributions to al-folio are very welcome!
-Before you get started, please take a look at [the guidelines](CONTRIBUTING.md).
-
-If you would like to improve documentation, add your webpage to the list below, or fix a minor inconsistency or bug, please feel free to send a PR directly to `master`.
-For more complex issues/bugs or feature requests, please open an issue using the appropriate template.
-
-
-## FAQ
-
-Here are some frequently asked questions.
-If you have a different question, please ask on [gitter](https://gitter.im/alshedivat/al-folio).
-
-1. **Q:** When I preview my website locally everything looks great, but when I deploy it on GitHub bibliography Liquid tags are not recognized.
-   How do I fix this? <br>
-   **A:** GitHub Pages rendering does not support certain Jekyll plugins, and `jekyll-scholar` that we use to render bibliography is one of them. Please make sure you deploy your website to GitHub using `bin/deploy` script that circumvents the issue.
-
-2. **Q:** When I deploy my fork of al-folio, it says `Deployed successfully!`
-   But when I open `<my-github-username>.github.io`, I get `Page not found (404)` error.
-   How do I fix this? <br>
-   **A:** For personal webpages, please run `bin/deploy --user`.
-   (See also relevant past issues: [#5](https://github.com/alshedivat/al-folio/issues/5), [#49](https://github.com/alshedivat/al-folio/issues/49), [#86](https://github.com/alshedivat/al-folio/issues/86).)
-
-
-## License
-
-The theme is available as open source under the terms of the [MIT License](https://opensource.org/licenses/MIT).
-
-Originally, **al-folio** was based on the [\*folio theme](https://github.com/bogoli/-folio) (published by [Lia Bogoev](http://liabogoev.com) and under the MIT license).
-Since then, it got a full re-write of the styles and many additional cool features.
+`help`, `ls`, `cd`, `cat`, `tree`, `grep`, `open`, `neofetch`, `ncd "a" "b"`,
+`gzip <file>`, `flock [n|scatter|off]`, `theme`, `reboot`. The filesystem is the site:
+`~/about.md`, `~/papers/*.bib`, `~/projects/*.md`, `~/blog/*.md`.

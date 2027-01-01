@@ -1,0 +1,26 @@
+---
+import { selectedCount } from '../data/content';
+import { site } from '../data/site';
+import { inlineToHtml } from '../lib/inline-md';
+---
+<div class="about">
+  <div class="about-head">
+    <figure class="about-avatar">
+      <img src={site.avatar.src} alt={site.avatar.alt} width="327" height="514" />
+      <figcaption set:html={inlineToHtml(site.avatar.caption)} />
+    </figure>
+    <div>
+      <h1 class="about-name">{site.name}</h1>
+      <p class="about-tag">{site.tagline}</p>
+      <blockquote class="about-quote">“{site.quote}”</blockquote>
+    </div>
+  </div>
+  <div class="about-bio">
+    {site.bio.map((paragraph) => <p set:html={inlineToHtml(paragraph)} />)}
+  </div>
+  <div class="about-links">
+    <a class="btn" href="/publications/" data-open="papers" data-arg="selected">selected publications ({selectedCount}) →</a>
+    <a class="pill" href="#contact" data-email>email</a>
+    {site.links.map((link) => <a class="pill" href={link.href} target="_blank" rel="noopener">{link.label}</a>)}
+  </div>
+</div>

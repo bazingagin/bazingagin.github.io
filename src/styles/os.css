@@ -1,0 +1,221 @@
+/* GinOS chrome: menu bar, desktop, icons, windows, dock, boot screen, launcher. */
+* { box-sizing: border-box; }
+
+html, body { margin: 0; height: 100%; }
+body {
+  font-family: var(--font);
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--ink);
+  background: var(--desktop);
+  -webkit-font-smoothing: antialiased;
+}
+.js body.os { overflow: hidden; }
+
+button { font: inherit; color: inherit; }
+a { color: var(--link); text-underline-offset: 2px; }
+::selection { background: var(--brand); color: var(--brand-fg); }
+:focus-visible { outline: 2px solid var(--brand); outline-offset: 2px; }
+[hidden] { display: none !important; }
+.sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+
+/* ---------- sky (the starlings) ---------- */
+.sky {
+  position: fixed;
+  inset: var(--menubar-h) 0 0 0;
+  width: 100%;
+  height: calc(100% - var(--menubar-h));
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---------- menu bar ---------- */
+.menubar {
+  position: fixed;
+  inset: 0 0 auto 0;
+  height: var(--menubar-h);
+  z-index: 9000;
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0 0.7rem;
+  background: var(--desktop);
+  border-bottom: 3px solid var(--ink);
+  font-family: var(--font-display);
+}
+.menu-brand {
+  display: flex; align-items: center; gap: 0.5rem; color: var(--ink); text-decoration: none;
+  font-size: 1.05rem; font-weight: 700;
+  background: none; border: 0; cursor: pointer; padding: 0.2rem 0.4rem 0.2rem 0.1rem;
+}
+.menu-brand .stud { width: 14px; height: 14px; background: var(--brand); border: 2px solid var(--ink); }
+.menu-brand .b-os { color: var(--brand); }
+.menu-items { display: flex; gap: 0.15rem; }
+.menu-item, .menu-tool {
+  background: none;
+  color: var(--ink);
+  text-decoration: none;
+  border: 2px solid transparent;
+  border-radius: 4px;
+  cursor: pointer;
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-display);
+  font-size: 0.8rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase;
+  line-height: 1;
+}
+.menu-item:hover, .menu-tool:hover { border-color: var(--ink); box-shadow: 3px 3px 0 var(--shadow-ink); background: var(--tile, var(--win)); color: var(--tile-fg, var(--ink)); }
+.menu-item:active, .menu-tool:active { transform: translate(3px, 3px); box-shadow: none; }
+.menu-status { margin-left: auto; display: flex; align-items: center; gap: 0.25rem; }
+.menu-tool { display: inline-flex; align-items: center; gap: 0.4rem; text-transform: none; letter-spacing: 0.02em; }
+.menu-tool svg { width: 16px; height: 16px; }
+.menu-tool kbd { font: inherit; font-size: 0.72rem; border: 1.5px solid var(--ink); border-radius: 3px; padding: 0 0.25rem; }
+.menu-layout { font-family: var(--font); letter-spacing: 0; min-width: 2.9rem; justify-content: center; }
+.menu-clock { font-size: 0.8rem; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; padding-left: 0.4rem; }
+
+/* per-app colours, shared by menu items, icons and dock chips */
+[data-app='about'] { --tile: var(--c-about); --tile-fg: var(--c-about-fg); }
+[data-app='papers'] { --tile: var(--c-papers); --tile-fg: var(--c-papers-fg); }
+[data-app='projects'] { --tile: var(--c-projects); --tile-fg: var(--c-projects-fg); }
+[data-app='blog'], [data-app='post'] { --tile: var(--c-blog); --tile-fg: var(--c-blog-fg); }
+[data-app='contact'] { --tile: var(--c-contact); --tile-fg: var(--c-contact-fg); }
+[data-app='terminal'] { --tile: var(--c-terminal); --tile-fg: var(--c-terminal-fg); }
+[data-app='flock'] { --tile: var(--c-flock); --tile-fg: var(--c-flock-fg); }
+[data-app='system'] { --tile: var(--c-system); --tile-fg: var(--c-system-fg); }
+
+/* ---------- desktop + icons ---------- */
+.desktop { position: fixed; inset: var(--menubar-h) 0 0 0; overflow: hidden; z-index: 1; }
+.icon-field {
+  position: absolute; top: 1.1rem; left: 1.1rem; bottom: calc(var(--dock-h) + 1rem);
+  display: grid; grid-auto-flow: column; grid-template-rows: repeat(auto-fill, 86px); gap: 0.4rem 0.6rem;
+  align-content: start;
+}
+.desk-icon {
+  display: grid; justify-items: center; gap: 0.35rem; width: 96px;
+  padding: 0.2rem; background: none; border: 0; cursor: pointer;
+}
+.icon-tile {
+  display: grid; place-items: center; width: 52px; height: 52px;
+  border: var(--border-w) solid var(--ink); border-radius: 11px;
+  background: var(--tile); color: var(--tile-fg);
+  box-shadow: 3px 3px 0 var(--shadow-ink);
+  transition: transform 0.06s ease, box-shadow 0.06s ease;
+}
+.icon-tile svg { width: 32px; height: 32px; display: block; }
+.desk-icon:hover .icon-tile, .desk-icon:focus-visible .icon-tile { transform: translate(-1px, -1px); box-shadow: 5px 5px 0 var(--shadow-ink); }
+.desk-icon:active .icon-tile { transform: translate(3px, 3px); box-shadow: none; }
+.desk-icon .lbl { font-size: 0.72rem; line-height: 1.2; text-align: center; background: var(--desktop); padding: 0 0.3rem; border-radius: 3px; }
+.desk-hint { position: absolute; right: 1.1rem; bottom: 0.9rem; font-size: 0.72rem; color: var(--ink-dim); pointer-events: none; }
+
+/* ---------- windows ---------- */
+.window-layer { position: absolute; inset: 0; pointer-events: none; --tile-ms: 320ms; --tile-ease: cubic-bezier(0.2, 0.85, 0.25, 1); }
+.win {
+  position: absolute; display: flex; flex-direction: column;
+  min-width: 280px; min-height: 180px;
+  background: var(--win);
+  border: var(--border-w) solid var(--ink); border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow: hidden; pointer-events: auto;
+  transform-origin: 0 0; /* grow and shrink animations (os/wm-motion.ts) scale from this corner */
+}
+.win:focus, .win:focus-visible { outline: none; }
+/* Windows the manager places (single and tile layouts) slide and resize into position. */
+.window-layer:not([data-layout='float']) .win {
+  transition: left var(--tile-ms) var(--tile-ease), top var(--tile-ms) var(--tile-ease), width var(--tile-ms) var(--tile-ease),
+    height var(--tile-ms) var(--tile-ease), translate var(--tile-ms) var(--tile-ease);
+}
+.win.is-leaving, .win.is-min { pointer-events: none; }
+.win.is-min { visibility: hidden; }
+.window-layer .win.is-dragging, .window-layer .win.no-anim { transition: none; }
+.win.is-dragging { user-select: none; box-shadow: 9px 9px 0 var(--shadow-ink); }
+.window-layer:not([data-layout='float']) .win.is-dragging { opacity: 0.93; }
+.win.is-drop-target { outline: 3px dashed var(--brand); outline-offset: 4px; }
+.win-bar {
+  flex: none; height: 30px; display: flex; align-items: center; gap: 0.5rem; padding: 0 0.5rem;
+  background: var(--win-2); color: var(--ink-dim);
+  border-bottom: var(--border-w) solid var(--ink);
+  cursor: grab; touch-action: none; user-select: none; /* dragging the bar must not select text */
+}
+.win.is-active .win-bar { background: var(--win-accent, var(--win-2)); color: var(--win-accent-fg, var(--ink)); }
+.win.is-dragging .win-bar { cursor: grabbing; }
+.win-controls { display: flex; gap: 0.4rem; }
+.win-btn { width: 14px; height: 14px; padding: 0; border-radius: 50%; border: 2px solid #1b1b19; cursor: pointer; }
+.win-close { background: #eb2f06; }
+.win-min { background: #f6b93b; }
+.win-max { background: #a3cb38; }
+.win-title { font-size: 0.78rem; font-weight: 700; letter-spacing: 0.02em; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.win-body { flex: 1; overflow: auto; padding: 1.1rem 1.25rem 1.4rem; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: var(--ink-dim) transparent; }
+.win-body:has(> .app-flush) { padding: 0; }
+.win-resize { position: absolute; right: 0; bottom: 0; width: 18px; height: 18px; cursor: nwse-resize; touch-action: none;
+  background: linear-gradient(135deg, transparent 50%, var(--ink-dim) 50% 58%, transparent 58% 70%, var(--ink-dim) 70% 78%, transparent 78%); }
+.win.is-max .win-resize, .window-layer:not([data-layout='float']) .win-resize { display: none; }
+
+/* ---------- dock ---------- */
+.dock {
+  position: absolute; left: 50%; bottom: 0.6rem; transform: translateX(-50%);
+  display: flex; gap: 0.4rem; max-width: calc(100% - 1.2rem); overflow-x: auto;
+  padding: 0.3rem; pointer-events: auto;
+  z-index: 100000; /* always above the windows */
+}
+.dock:empty { display: none; }
+.dock-chip {
+  display: inline-flex; align-items: center; gap: 0.4rem; flex: none;
+  padding: 0.3rem 0.6rem; max-width: 11rem;
+  border: var(--border-w) solid var(--ink); border-radius: 999px;
+  background: var(--win); cursor: pointer; font-size: 0.74rem;
+  box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+.dock-chip span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.dock-chip::before { content: ''; width: 9px; height: 9px; border-radius: 50%; background: var(--tile, var(--ink)); border: 1.5px solid var(--ink); flex: none; }
+.dock-chip.is-active { background: var(--tile, var(--ink)); color: var(--tile-fg, var(--win)); }
+.dock-chip.is-active::before { background: var(--tile-fg, var(--win)); }
+.dock-chip.is-min { opacity: 0.6; border-style: dashed; }
+/* A long dock reaches the hint in the corner: let the dock win. */
+.dock:has(.dock-chip:nth-child(4)) ~ .desk-hint { display: none; }
+
+/* ---------- boot screen ---------- */
+.boot {
+  position: fixed; inset: 0; z-index: 9999; display: none;
+  background: var(--term-bg); color: var(--term-fg);
+  padding: 2rem; font-size: 0.86rem; cursor: pointer;
+}
+.js .boot.is-on { display: block; }
+.boot.is-off { opacity: 0; transition: opacity 0.25s ease; pointer-events: none; }
+.boot pre { margin: 0; font: inherit; white-space: pre-wrap; }
+.boot .ok { color: #a3cb38; }
+.boot .skip { position: absolute; right: 2rem; bottom: 1.5rem; color: var(--term-dim); }
+
+/* ---------- launcher (cmd+k) ---------- */
+.launcher { position: fixed; inset: 0; z-index: 9500; display: grid; place-items: start center; padding-top: 14vh; background: rgba(27, 27, 25, 0.25); }
+.launcher-box { width: min(560px, calc(100vw - 2rem)); background: var(--win); border: var(--border-w) solid var(--ink); border-radius: var(--radius); box-shadow: var(--shadow); overflow: hidden; }
+.launcher-input { width: 100%; padding: 0.8rem 1rem; border: 0; border-bottom: var(--border-w) solid var(--ink); background: transparent; color: inherit; font: inherit; font-size: 1rem; outline: none; }
+.launcher-list { margin: 0; padding: 0.3rem; list-style: none; max-height: 46vh; overflow: auto; }
+.launcher-item { display: flex; gap: 0.7rem; align-items: baseline; padding: 0.4rem 0.6rem; border-radius: 4px; cursor: pointer; }
+.launcher-item[aria-selected='true'] { background: var(--ink); color: var(--win); }
+.launcher-kind { flex: none; width: 4.6rem; font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.65; }
+.launcher-label { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.launcher-empty { padding: 0.8rem 1rem; color: var(--ink-dim); }
+
+/* ---------- where app content waits before it is put in a window ---------- */
+.js .app-store { display: none; }
+.app-store { max-width: 760px; margin: 0 auto; padding: calc(var(--menubar-h) + 1.5rem) 1.25rem 4rem; }
+.app-store > section { margin-bottom: 3rem; }
+.app-store > section::before { content: attr(data-title); display: block; font-family: var(--font-display); font-weight: 700; font-size: 1.1rem; border-bottom: 3px solid var(--ink); margin-bottom: 1rem; padding-bottom: 0.3rem; }
+
+@media (max-width: 1180px) { .desk-hint { display: none; } }
+
+/* ---------- small screens: windows become full-screen sheets ---------- */
+@media (max-width: 720px) {
+  .menu-items, .menu-search, .menu-clock, .menu-layout { display: none; }
+  .icon-field { position: static; padding: 1.1rem 0.8rem; grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); grid-template-rows: none; justify-items: center; }
+  .win { left: 0 !important; top: 0 !important; width: 100% !important; height: 100% !important; border-radius: 0; border-width: 0; box-shadow: none; }
+  .win-bar { height: 44px; padding: 0 0.8rem; }
+  .win-btn { width: 20px; height: 20px; }
+  .win-min, .win-max, .win-resize { display: none; }
+  .win-body { padding: 1rem 1rem 3rem; }
+  .dock, .desk-hint { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  /* Same weight as the sliding rule above, so this one wins: windows jump instead of sliding. */
+  .window-layer[data-layout] .win, .boot.is-off { transition: none; }
+}

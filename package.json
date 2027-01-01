@@ -1,0 +1,33 @@
+{
+  "name": "ginos-v3",
+  "type": "module",
+  "version": "0.3.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview",
+    "test": "vitest run",
+    "test:coverage": "vitest run --coverage",
+    "check:post": "node scripts/check-post.mjs"
+  },
+  "dependencies": {
+    "astro": "^5.18.2",
+    "katex": "^0.16.47",
+    "rehype-katex": "^7.0.1",
+    "remark-math": "^6.0.0"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@fontsource/courier-prime": "^6.0.1",
+    "@fontsource/geist-mono": "^6.0.2",
+    "@vitest/coverage-v8": "^5.1.2",
+    "rehype-stringify": "^10.0.1",
+    "remark-gfm": "^4.0.1",
+    "remark-parse": "^11.0.0",
+    "remark-rehype": "^11.1.2",
+    "typescript": "^5.9.3",
+    "unified": "^11.0.6",
+    "vitest": "^5.1.2"
+  }
+}

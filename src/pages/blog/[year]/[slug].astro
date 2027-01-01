@@ -1,0 +1,37 @@
+---
+// A blog post, at the address the site's posts have always had, with the same
+// compression dial as the home page. See src/dial-page/components/PostSheet.astro for
+// what each setting shows.
+import 'katex/dist/katex.min.css';
+import { postDrafts } from '../../../data/dial-levels';
+import { getPosts } from '../../../data/posts';
+import { site } from '../../../data/site';
+import PostSheet from '../../../dial-page/components/PostSheet.astro';
+import Shell from '../../../dial-page/components/Shell.astro';
+import { POST_KEEPS } from '../../../lib/dial/levels';
+import { HOME } from '../../../lib/dial/paths';
+import { unknownKeys } from '../../../lib/dial/post-parts';
+import '../../../styles/dial-post.css';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  // Drafts are keyed by a post's file name: one left behind by a renamed post would go unused, unnoticed.
+  const strays = unknownKeys(postDrafts, posts.map((post) => ({ id: post.slug })));
+  if (strays.length > 0) throw new Error(`dial: src/data/dial-levels.ts has drafts for posts that do not exist: ${strays.join(', ')}`);
+  return posts.map((post) => ({
+    params: { year: String(post.entry.data.date.getUTCFullYear()), slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+const { title } = post.entry.data;
+---
+<Shell title={`${title} — ${site.name}`} description={`${site.blog.name}: ${title}`} subject="post" keeps={POST_KEEPS}>
+  {/* Back to the home page, at the setting the reader is at now (data-carry-level). */}
+  <nav slot="crumb" class="dl-crumb" aria-label="Site">
+    <a href={HOME} data-carry-level>← {site.name}</a>
+  </nav>
+
+  <PostSheet post={post} />
+</Shell>

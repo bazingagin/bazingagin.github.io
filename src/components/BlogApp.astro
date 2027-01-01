@@ -1,0 +1,17 @@
+---
+import { getPosts } from '../data/posts';
+import { site } from '../data/site';
+
+const posts = await getPosts();
+---
+<div class="blog">
+  <h1 class="blog-name">{site.blog.name}</h1>
+  <p class="blog-desc">{site.blog.description}</p>
+  {posts.map((post) => (
+    <a class="post-row" href={post.url} data-open="post" data-arg={post.slug}>
+      <span class="post-row-title">{post.entry.data.title}</span>
+      <time class="post-row-date" datetime={post.isoDate}>{post.dateText}</time>
+      {post.entry.data.tags.length > 0 && <span class="post-row-tags">{post.entry.data.tags.map((tag) => `#${tag}`).join('  ')}</span>}
+    </a>
+  ))}
+</div>

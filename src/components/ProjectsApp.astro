@@ -1,0 +1,28 @@
+---
+import { papers } from '../data/content';
+import { projects } from '../data/projects';
+import { inlineToHtml } from '../lib/inline-md';
+
+const known = new Set(papers.map((p) => p.key));
+---
+<div class="project-grid">
+  {projects.map((project) => {
+    const related = project.papers.filter((key) => known.has(key));
+    return (
+      <article class="project" id={`project-${project.id}`} data-key={project.id}>
+        <p class="project-meta">{project.role} · {project.when}</p>
+        <h2 class="project-name">{project.name}</h2>
+        <p class="project-tag">{project.tagline}</p>
+        <p class="project-desc" set:html={inlineToHtml(project.description)} />
+        <div class="project-links">
+          {project.links.map((link) => <a class="pill" href={link.href} target="_blank" rel="noopener">{link.label}</a>)}
+          {related.length > 0 && (
+            <a class="pill" href={`/publications/#paper-${related[0]}`} data-open="papers" data-arg={related[0]}>
+              {related.length === 1 ? 'paper' : `${related.length} papers`} →
+            </a>
+          )}
+        </div>
+      </article>
+    );
+  })}
+</div>

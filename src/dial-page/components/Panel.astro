@@ -1,0 +1,67 @@
+---
+// The margin: the dial itself and the live numbers. Only useful with JavaScript
+// (the stylesheet hides it otherwise, and the page then shows everything).
+import { DEFAULT_LEVEL, LEVELS, MAX_LEVEL, MIN_LEVEL, describeLevel, levelHash } from '../../lib/dial/levels';
+
+interface Props {
+  /** What the dial compresses, for its spoken name. */
+  subject?: string;
+  /** What each level keeps, in a few words: one entry per level. */
+  keeps?: readonly string[];
+}
+const { subject = 'site', keeps = LEVELS.map((level) => level.keeps) } = Astro.props;
+if (keeps.length !== LEVELS.length) throw new Error(`dial: the panel needs ${LEVELS.length} level notes, got ${keeps.length}`);
+---
+<aside class="dl-panel" id="dl-panel" aria-label="Compression dial">
+  <div class="dl-dial" style={`--dl-n: ${MAX_LEVEL}`}>
+    {/* A nod to the thesis title; the slider's real name is its aria-label. */}
+    <p class="dl-ends" aria-hidden="true"><span>less</span><span class="dl-ends-is">is</span><span>more</span></p>
+    <div class="dl-scale">
+      <span class="dl-rule" aria-hidden="true">{LEVELS.map((_, index) => <i style={`--i: ${index}`} />)}</span>
+      <input
+        class="dl-range"
+        id="dl-range"
+        type="range"
+        min={MIN_LEVEL}
+        max={MAX_LEVEL}
+        step="1"
+        value={DEFAULT_LEVEL}
+        aria-label={`Compression: how much of the ${subject} is shown`}
+        aria-valuetext={describeLevel(DEFAULT_LEVEL)}
+      />
+    </div>
+    <ol class="dl-stops">
+      {LEVELS.map((level, index) => (
+        <li style={`--i: ${index}`}>
+          <a href={levelHash(index)} data-stop={index} data-keeps={keeps[index]} title={keeps[index]}>
+            <span class="dl-stop-name">{level.tick}</span>
+            <span class="dl-stop-size" data-size={index}></span>
+          </a>
+        </li>
+      ))}
+    </ol>
+    <p class="dl-keeps" id="dl-level-keeps">{keeps[DEFAULT_LEVEL]}</p>
+  </div>
+
+  <dl class="dl-meter">
+    <div><dt>text shown</dt><dd id="dl-raw">–</dd></div>
+    <div><dt>gzipped</dt><dd id="dl-gzip">–</dd></div>
+    <div><dt>ratio</dt><dd id="dl-ratio">–</dd></div>
+    <div>
+      <dt><abbr title="Normalized compression distance between what is shown and the lossless page. 0 = identical, 1 = nothing in common.">NCD</abbr><span class="dl-wide"> to lossless</span></dt>
+      <dd id="dl-ncd">–</dd>
+    </div>
+  </dl>
+  <div class="dl-bar" id="dl-bar" aria-hidden="true"><span id="dl-bar-fill"></span></div>
+  <p class="dl-note" id="dl-saving" title="UTF-8 bytes of the text on screen (whitespace collapsed), gzipped in your browser."></p>
+
+  <div class="dl-xray" id="dl-xray-box" hidden>
+    <label><input type="checkbox" id="dl-xray" /> <span>x-ray<span class="dl-wide">: show repeats</span></span></label>
+    <p class="dl-note dl-xray-help">
+      Tinted text has appeared before, so a compressor stores a pointer to it instead of the text. Darker = longer.
+      Point at a tinted phrase to see where it comes from.
+      <span title="A greedy LZ77 pass with DEFLATE’s limits, run on characters. Real gzip picks slightly different repeats.">(LZ77, roughly as in gzip.)</span>
+    </p>
+    <p class="dl-note dl-xray-info" id="dl-xray-info"></p>
+  </div>
+</aside>

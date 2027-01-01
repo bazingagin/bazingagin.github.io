@@ -1,0 +1,37 @@
+---
+// Blog: a count, then the post titles, then the blog's name, its description and each
+// post's tags. A title leads to the post's own page, and the script makes
+// it arrive there at the setting the reader is at now (data-carry-level).
+import { getPosts } from '../../data/posts';
+import { site } from '../../data/site';
+import { plural } from '../../lib/dial/labels';
+import { LEVEL } from '../../lib/dial/levels';
+import Gate from './Gate.astro';
+import Section from './Section.astro';
+
+const posts = await getPosts();
+---
+<Section id="blog" label="blog" summary={plural(posts.length, 'post')}>
+  <Gate from={LEVEL.summary} class="dl-sec-body">
+    <Gate from={LEVEL.full}>
+      <p class="dl-blog"><strong>{site.blog.name}</strong> <span>{site.blog.description}</span></p>
+    </Gate>
+    <ul class="dl-list">
+      {posts.map((post) => (
+        <li class="dl-item" data-anchor>
+          <article class="dl-entry">
+            <div class="dl-entry-head">
+              <h3 class="dl-title"><a href={post.url} data-carry-level>{post.entry.data.title}</a></h3>
+              <p class="dl-when"><time datetime={post.isoDate}>{post.dateText}</time></p>
+            </div>
+            {post.entry.data.tags.length > 0 && (
+              <Gate from={LEVEL.full} class="dl-detail">
+                <p class="dl-meta">{post.entry.data.tags.map((tag) => `#${tag}`).join('  ')}</p>
+              </Gate>
+            )}
+          </article>
+        </li>
+      ))}
+    </ul>
+  </Gate>
+</Section>

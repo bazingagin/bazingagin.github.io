@@ -1,0 +1,132 @@
+---
+// One blog post on the dial: the same post, read at different granularities. The
+// tightest setting is its title; then its tl;dr (the post's own if it has one, else a
+// draft); then the gist of each section (drafts, in src/data/dial-levels.ts); then the
+// post itself; and at lossless its footnotes and references as well.
+//
+// From "full text" on, the page is laid out as the site's posts have always been:
+// the same header (date, byline, contents) and the same blocks, styled by
+// src/styles/prose.css. Only the titles are set in the dial's typewriter face. The
+// post's HTML is the one the blog renders; it is cut into parts here, not rewritten
+// (src/lib/dial/post-parts.ts). Two things change in it: links to the site's other
+// posts are written as paths on the site and carry the dial's level, and a heading
+// whose address the dial needs gets another.
+import { render } from 'astro:content';
+import { postDrafts } from '../../data/dial-levels';
+import { buildToc, type Post } from '../../data/posts';
+import { site } from '../../data/site';
+import { plural } from '../../lib/dial/labels';
+import { LEVEL, levelLookup } from '../../lib/dial/levels';
+import { ownPostLinks } from '../../lib/dial/paths';
+import { countEntries, freeIds, freedId, isApparatus, liftTldr, splitPost, unknownKeys, unlink } from '../../lib/dial/post-parts';
+import { inlineToHtml } from '../../lib/inline-md';
+import '../../styles/prose.css';
+import Gate from './Gate.astro';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { data } = post.entry;
+
+const html = post.entry.rendered?.html;
+if (html === undefined) throw new Error(`dial: the post "${post.slug}" has no rendered HTML`);
+// "#summary" and the like are settings of the dial on this page, so a heading that
+// would have the same address (a section called Summary) is given another one.
+const dialHashes = new Set(Object.keys(levelLookup()));
+const { opening, sections } = splitPost(freeIds(ownPostLinks(html, site.url), dialHashes));
+
+const draft = postDrafts[post.slug];
+const strays = draft ? unknownKeys(draft.gists, sections) : [];
+if (strays.length > 0) throw new Error(`dial: the drafts for "${post.slug}" name sections the post does not have: ${strays.join(', ')}`);
+
+const ownTldr = liftTldr(opening);
+if (draft && draft.tldr === null && ownTldr === null) {
+  throw new Error(`dial: the drafts say "${post.slug}" has a tl;dr of its own, but none was found in the post`);
+}
+if (draft?.tldr?.length === 0) throw new Error(`dial: the drafted tl;dr for "${post.slug}" is empty (use null for the post's own)`);
+// A drafted tl;dr is a list of points; the post's own is shown as its author wrote it.
+const draftTldr = draft?.tldr ?? null;
+
+// The header, as on the post's usual page.
+const byline = [data.author, data.affiliation].filter(Boolean).join(' · ');
+const tags = data.tags.map((tag) => `#${tag}`).join(' ');
+const { headings } = await render(post.entry);
+const toc = buildToc(post.entry.body ?? '', headings).map((item) => ({ ...item, slug: freedId(item.slug, dialHashes) }));
+
+const parts = sections.map((section) => {
+  const apparatus = isApparatus(section.title);
+  const entries = apparatus ? countEntries(section.body) : 0;
+  return {
+    ...section,
+    apparatus,
+    gist: draft?.gists[section.id],
+    folded: entries > 0 ? plural(entries, 'entry', 'entries') : undefined,
+  };
+});
+---
+{/* data-step: clicking the title, or a section heading, opens the dial to where that
+    part shows more (src/dial-page/step-in.ts gives the links their addresses). */}
+<article class="dl-post" data-step data-post={post.slug}>
+  <div class="dl-post-top">
+    <header class="dl-head" data-anchor data-step-head>
+      <h1 class="dl-name"><a data-step-link>{data.title}</a></h1>
+    </header>
+    {/* The date while compressed; the whole line from "full text" on. */}
+    <Gate from={LEVEL.line} to={LEVEL.summary}>
+      <p class="post-meta"><time datetime={post.isoDate}>{post.dateText}</time></p>
+    </Gate>
+    <Gate from={LEVEL.full}>
+      <p class="post-meta">
+        <time datetime={post.isoDate}>{post.dateText}</time>
+        {byline && <span> · {byline}</span>}
+        {tags && <span> · {tags}</span>}
+      </p>
+      {toc.length > 0 && (
+        <details class="post-toc" open>
+          <summary>contents</summary>
+          <ul>
+            {toc.map((item) => (
+              <li class={`toc-${item.depth}`}><a href={`#${item.slug}`}>{item.text}</a></li>
+            ))}
+          </ul>
+        </details>
+      )}
+    </Gate>
+  </div>
+
+  {(draftTldr || ownTldr) && (
+    <Gate from={LEVEL.tldr} to={LEVEL.summary} class="prose">
+      <p><strong>tl;dr</strong></p>
+      {draftTldr ? <ol>{draftTldr.map((point) => <li set:html={inlineToHtml(point)} />)}</ol> : <Fragment set:html={ownTldr} />}
+    </Gate>
+  )}
+  <Gate from={LEVEL.full} class="dl-prose prose">
+    <Fragment set:html={opening} />
+  </Gate>
+
+  <Gate from={LEVEL.summary}>
+    {parts.map((part) => (
+      <section class="dl-psec" id={part.id} aria-labelledby={`dl-h-${part.id}`} data-step>
+        <header class="dl-psec-head" data-anchor data-step-head>
+          {/* A heading can hold a link of its own; a link cannot hold another. */}
+          <h2 class="dl-psec-title" id={`dl-h-${part.id}`}><a data-step-link set:html={unlink(part.heading)} /></h2>
+          {/* What a folded-away part holds; gone once it is open, as the post has no such line. */}
+          {part.folded && (
+            <Gate from={LEVEL.summary} to={LEVEL.full} class="dl-psec-folded">
+              <p class="dl-sec-sum">{part.folded}</p>
+            </Gate>
+          )}
+        </header>
+        {part.gist && (
+          <Gate from={LEVEL.summary} to={LEVEL.summary} class="prose">
+            <p set:html={inlineToHtml(part.gist)} />
+          </Gate>
+        )}
+        <Gate from={part.apparatus ? LEVEL.lossless : LEVEL.full} class="dl-prose prose">
+          <Fragment set:html={part.body} />
+        </Gate>
+      </section>
+    ))}
+  </Gate>
+</article>

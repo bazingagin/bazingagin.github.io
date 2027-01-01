@@ -1,0 +1,16 @@
+---
+import { site } from '../data/site';
+const { user, domain } = site.email;
+---
+<dl class="contact-list">
+  <div class="contact-row">
+    <dt>Email</dt>
+    <dd><a href="#contact" data-email data-email-text>{user} [at] {domain.replace('.', ' [dot] ')}</a></dd>
+  </div>
+  {site.links.map((link) => (
+    <div class="contact-row">
+      <dt>{link.label}</dt>
+      <dd><a href={link.href} target="_blank" rel="noopener">{link.href.replace(/^https?:\/\//, '')}</a></dd>
+    </div>
+  ))}
+</dl>

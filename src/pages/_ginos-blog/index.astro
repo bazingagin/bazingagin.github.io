@@ -1,0 +1,8 @@
+---
+import BlogApp from '../../components/BlogApp.astro';
+import { site } from '../../data/site';
+import Reader from '../../layouts/Reader.astro';
+---
+<Reader title={`${site.blog.name} — ${site.name}`} description={site.blog.description} osHash="#blog">
+  <div class="reader-list"><BlogApp /></div>
+</Reader>

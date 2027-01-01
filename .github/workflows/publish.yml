@@ -1,0 +1,65 @@
+# Builds the site and publishes it whenever the `source` branch changes.
+#
+# GitHub Pages serves this repository's `master` branch, so "publishing" is: build the
+# site, then commit the built files to `master`. Nothing has to be changed in the
+# repository's settings. The built site replaces what is on `master`; the branch keeps
+# its history, so an earlier version can always be brought back.
+name: Publish site
+
+on:
+  push:
+    branches: [source]
+  # Lets the site be rebuilt by hand from the Actions tab.
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+# One publish at a time; a newer push waits for the one that is running.
+concurrency:
+  group: publish-site
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # A failing test or type error stops here: the live site stays as it is.
+      - run: pnpm test
+      - run: pnpm exec astro check
+      - run: pnpm build
+
+      - name: Publish the built site to master
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          set -euo pipefail
+          remote="https://x-access-token:${GITHUB_TOKEN}@github.com/${GITHUB_REPOSITORY}.git"
+          git clone --quiet --depth 1 --branch master "$remote" published
+          # The built site replaces everything on master except its git data.
+          rsync --archive --delete --exclude '.git' dist/ published/
+          # Tells GitHub Pages to serve the files as they are (it would otherwise skip _astro/).
+          touch published/.nojekyll
+          cd published
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add --all
+          if git diff --cached --quiet; then
+            echo "The built site is unchanged: nothing to publish."
+            exit 0
+          fi
+          git commit --quiet --message "Publish ${GITHUB_SHA}"
+          git push --quiet origin master

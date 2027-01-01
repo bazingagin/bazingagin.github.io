@@ -1,0 +1,63 @@
+---
+// Side panel: the sampler (timestep scrubber) and the list of sections / experts.
+// The sampler only appears once the page script is running (html.dn-live).
+import { T_MAX } from '../lib/denoise/schedule';
+import { SECTIONS } from './sections';
+
+/** Arrow keys move the timestep by this much. */
+const T_STEP = 10;
+---
+<aside class="dn-panel" aria-label="Sampler and sections">
+  <a class="dn-mark" href="#top" aria-label="Back to top">
+    <span aria-hidden="true">x<sub>t</sub> → x<sub>0</sub></span>
+  </a>
+
+  <div class="dn-sampler" role="group" aria-label="Sampler">
+    <label class="dn-cap" for="dn-t">timestep</label>
+    <span class="dn-readout" aria-hidden="true">t = <b id="dn-t-out">0000</b></span>
+    <input
+      id="dn-t"
+      class="dn-slider"
+      type="range"
+      min="0"
+      max={T_MAX}
+      step={T_STEP}
+      value={T_MAX}
+      aria-valuetext="t = 0, clean"
+      aria-describedby="dn-t-help"
+    />
+    <span class="dn-scale" aria-hidden="true"><span>{T_MAX} · noise</span><span>clean · 0</span></span>
+    <p id="dn-t-help" class="sr-only">
+      Move left to turn the page back into noise. It resolves again by itself when you let go.
+    </p>
+    <div class="dn-sampler-foot">
+      <button type="button" class="dn-btn" id="dn-resample" aria-label="Resample the whole page">
+        <span aria-hidden="true">↻</span><span class="dn-btn-text"> resample</span>
+      </button>
+      <span class="dn-seed" aria-hidden="true">seed <b id="dn-seed">0000</b></span>
+    </div>
+  </div>
+
+  <nav class="dn-experts" aria-label="Sections">
+    <p class="dn-cap" aria-hidden="true">
+      <span class="dn-static-only">sections</span>
+      <span class="dn-live-only">experts</span>
+      <span class="dn-live-only">mean t</span>
+    </p>
+    <ol>
+      {SECTIONS.map((section) => (
+        <li>
+          <a href={`#${section.id}`} data-dn-nav={section.id}>
+            <span class="dn-sq" aria-hidden="true"></span>
+            <span class="dn-nav-label">{section.label}</span>
+            <span class="dn-meter dn-live-only" data-dn-meter={section.id} aria-hidden="true">{T_MAX}</span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </nav>
+
+  <button type="button" class="dn-btn dn-theme" id="dn-theme" aria-label="Switch light or dark theme">
+    <span aria-hidden="true">◐</span><span class="dn-btn-text"> theme</span>
+  </button>
+</aside>

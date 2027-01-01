@@ -1,0 +1,28 @@
+---
+// Plain, scrollable page (no desktop): blog posts, and the classic list pages.
+import Head from '../components/Head.astro';
+import '../styles/prose.css';
+
+interface Props {
+  title: string;
+  description?: string;
+  /** Hash to open the same thing inside GinOS, e.g. "#papers". */
+  osHash: string;
+}
+const { title, description, osHash } = Astro.props;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={title} description={description} />
+  </head>
+  <body class="reader">
+    <header class="reader-bar">
+      <a href="/">Gin<span class="b-os">OS</span></a>
+      <a href={`/${osHash}`}>open in a window →</a>
+    </header>
+    <main class="reader-main">
+      <slot />
+    </main>
+  </body>
+</html>

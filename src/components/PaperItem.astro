@@ -1,0 +1,38 @@
+---
+import type { Paper } from '../lib/bib/papers';
+
+interface Props {
+  paper: Paper;
+}
+const { paper } = Astro.props;
+const searchText = [paper.title, paper.venue, paper.abbr, paper.year, ...paper.authors.map((a) => a.name), ...paper.badges].join(' ').toLowerCase();
+---
+<article class="paper" id={`paper-${paper.key}`} data-key={paper.key} data-selected={paper.selected ? 'true' : 'false'} data-text={searchText}>
+  <div class="paper-head">
+    {paper.abbr && <span class="chip">{paper.abbr}</span>}
+    {paper.badges.map((badge) => <span class="badge">★ {badge}</span>)}
+  </div>
+  <h3 class="paper-title">{paper.title}</h3>
+  <p class="paper-authors">
+    {paper.authors.map((author, i) => (
+      <Fragment>
+        {author.isMe ? <strong>{author.name}</strong> : author.name}{author.equal && <span title="equal contribution">*</span>}{i < paper.authors.length - 1 ? ', ' : ''}
+      </Fragment>
+    ))}
+  </p>
+  <p class="paper-venue">{paper.venue}{paper.venue ? ', ' : ''}{paper.year}</p>
+  <div class="paper-actions">
+    {paper.links.map((link) => <a class="pill" href={link.href} target="_blank" rel="noopener">{link.label}</a>)}
+    {paper.abstract && <button class="pill" type="button" data-toggle={`abs-${paper.key}`} aria-expanded="false">abstract</button>}
+    <button class="pill" type="button" data-toggle={`bib-${paper.key}`} aria-expanded="false">bibtex</button>
+  </div>
+  {paper.abstract && (
+    <div class="paper-panel collapsible" id={`abs-${paper.key}`}>
+      <p>{paper.abstract}</p>
+    </div>
+  )}
+  <div class="paper-panel collapsible" id={`bib-${paper.key}`}>
+    <pre>{paper.bibtex}</pre>
+    <button class="pill" type="button" data-copy={`bib-${paper.key}`}>copy</button>
+  </div>
+</article>

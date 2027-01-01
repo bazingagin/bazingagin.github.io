@@ -1,0 +1,19 @@
+---
+import PostArticle from '../../../components/PostArticle.astro';
+import { getPosts } from '../../../data/posts';
+import { site } from '../../../data/site';
+import Reader from '../../../layouts/Reader.astro';
+
+export async function getStaticPaths() {
+  const posts = await getPosts();
+  return posts.map((post) => ({
+    params: { year: String(post.entry.data.date.getUTCFullYear()), slug: post.slug },
+    props: { post },
+  }));
+}
+
+const { post } = Astro.props;
+---
+<Reader title={`${post.entry.data.title} — ${site.name}`} description={`${site.blog.name}: ${post.entry.data.title}`} osHash={`#post/${post.slug}`}>
+  <PostArticle post={post} />
+</Reader>

@@ -1,0 +1,44 @@
+---
+// Shared <head>: metadata, fonts, and an early script that sets theme + "js" class
+// before first paint (so nothing flashes).
+import '@fontsource/geist-mono/400.css';
+import '@fontsource/geist-mono/700.css';
+import '@fontsource/courier-prime/400.css';
+import '@fontsource/courier-prime/700.css';
+import '../styles/tokens.css';
+import '../styles/os.css';
+import '../styles/apps.css';
+import { site } from '../data/site';
+
+interface Props {
+  title: string;
+  description?: string;
+  path?: string;
+}
+const { title, description = `${site.name} — ${site.tagline}`, path = Astro.url.pathname } = Astro.props;
+const canonical = new URL(path, site.url).href;
+---
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>{title}</title>
+<meta name="description" content={description} />
+<meta name="author" content={site.name} />
+<link rel="canonical" href={canonical} />
+<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+<meta property="og:title" content={title} />
+<meta property="og:description" content={description} />
+<meta property="og:type" content="website" />
+<meta property="og:url" content={canonical} />
+<meta name="theme-color" content="#f0e9d8" />
+<script is:inline>
+  (function () {
+    var root = document.documentElement;
+    root.classList.add('js');
+    try {
+      var theme = localStorage.getItem('ginos-theme');
+      if (theme === 'dark' || theme === 'light') root.dataset.theme = theme;
+    } catch (e) {
+      /* storage blocked: keep the default theme */
+    }
+  })();
+</script>

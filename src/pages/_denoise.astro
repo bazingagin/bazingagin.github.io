@@ -1,0 +1,164 @@
+---
+// Design concept "Denoise": no desktop, no windows. One typographic page that starts as
+// noise and resolves into the content, the way a diffusion sampler turns x_T into x_0.
+// Every block marked data-dn-region is real text; the noise is drawn over it by CSS
+// (see denoise.css) and driven by src/denoise-page. Same content as GinOS.
+import Head from '../components/Head.astro';
+import PaperItem from '../components/PaperItem.astro';
+import { paperGroups, papers, selectedCount } from '../data/content';
+import { getPosts } from '../data/posts';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+import Panel from '../denoise-page/Panel.astro';
+import SectionHead from '../denoise-page/SectionHead.astro';
+import { T_MAX } from '../lib/denoise/schedule';
+import { inlineToHtml } from '../lib/inline-md';
+import '../styles/denoise.css';
+
+const posts = await getPosts();
+const knownPapers = new Set(papers.map((paper) => paper.key));
+const { user, domain } = site.email;
+const plural = (count: number, noun: string): string => `${count} ${noun}${count === 1 ? '' : 's'}`;
+---
+<!doctype html>
+<html lang="en">
+  <head>
+    <Head title={`${site.name} — denoise`} />
+    <script is:inline>
+      // Hide the regions before first paint so the page can start as noise, unless the
+      // visitor prefers reduced motion. If the page script never takes over, show them anyway.
+      (function () {
+        var FALLBACK_MS = 2500;
+        var root = document.documentElement;
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+        root.classList.add('dn-pending');
+        window.setTimeout(function () {
+          root.classList.remove('dn-pending');
+        }, FALLBACK_MS);
+      })();
+    </script>
+  </head>
+  <body class="dn" data-email-user={user} data-email-domain={domain}>
+    <a class="dn-skip" href="#about">Skip to content</a>
+    <div class="dn-layout" id="top">
+      <Panel />
+
+      <main class="dn-main">
+        <section class="dn-sec" id="about" data-dn-expert="about" aria-labelledby="about-name">
+          <SectionHead id="about" />
+          <div class="dn-hero">
+            <div>
+              <h1 class="dn-name" id="about-name" data-dn-region>{site.name}</h1>
+              <p class="dn-tagline" data-dn-region>{site.tagline}</p>
+              <blockquote class="dn-quote" data-dn-region>“{site.quote}”</blockquote>
+            </div>
+            <figure class="dn-avatar" data-dn-region>
+              <img src={site.avatar.src} alt={site.avatar.alt} width="327" height="514" />
+              <figcaption set:html={inlineToHtml(site.avatar.caption)} />
+            </figure>
+          </div>
+          <div class="dn-bio">
+            {site.bio.map((paragraph) => <p data-dn-region set:html={inlineToHtml(paragraph)} />)}
+          </div>
+          <p class="dn-links" data-dn-region>
+            <a href="#papers" data-dn-papers="selected">selected publications ({selectedCount}) →</a>
+            <a href="#contact" data-email>email</a>
+            {site.links.map((link) => <a href={link.href} target="_blank" rel="noopener">{link.label}</a>)}
+          </p>
+        </section>
+
+        <section class="dn-sec" id="papers" data-dn-expert="papers" aria-labelledby="papers-title">
+          <SectionHead id="papers" titleId="papers-title" />
+          <div class="dn-papers" data-papers>
+            <div class="dn-paper-tools">
+              <div class="seg" role="group" aria-label="Which papers to show">
+                <button type="button" data-filter="all" aria-pressed="true">all<span>{papers.length}</span></button>
+                <button type="button" data-filter="selected" aria-pressed="false">selected<span>{selectedCount}</span></button>
+              </div>
+              <input class="search" type="search" placeholder="filter: title, author, venue, year…" aria-label="Filter papers" data-paper-search />
+            </div>
+            {paperGroups.map((group) => (
+              <section class="year-group" aria-label={`Published in ${group.year}`}>
+                <p class="year">{group.year}</p>
+                {group.papers.map((paper) => <div class="dn-paper" data-dn-region><PaperItem paper={paper} /></div>)}
+              </section>
+            ))}
+            <p class="empty" data-empty hidden>no papers match that filter.</p>
+          </div>
+        </section>
+
+        <section class="dn-sec" id="projects" data-dn-expert="projects" aria-labelledby="projects-title">
+          <SectionHead id="projects" titleId="projects-title" />
+          {projects.map((project) => {
+            const related = project.papers.filter((key) => knownPapers.has(key));
+            return (
+              <article class="dn-project" id={`project-${project.id}`} data-dn-region>
+                <p class="dn-project-when">{project.when}</p>
+                <div class="dn-project-body">
+                  <h3 class="dn-project-name">{project.name}</h3>
+                  <p class="dn-project-tag">{project.tagline}</p>
+                  <p class="dn-project-role">{project.role}</p>
+                  <p class="dn-project-desc" set:html={inlineToHtml(project.description)} />
+                  <p class="dn-links">
+                    {project.links.map((link) => <a href={link.href} target="_blank" rel="noopener">{link.label}</a>)}
+                    {related.length > 0 && (
+                      <a href={`#paper-${related[0]}`} data-dn-papers={related[0]}>{plural(related.length, 'paper')} on this page →</a>
+                    )}
+                  </p>
+                </div>
+              </article>
+            );
+          })}
+        </section>
+
+        <section class="dn-sec" id="blog" data-dn-expert="blog" aria-labelledby="blog-title">
+          <SectionHead id="blog" titleId="blog-title" />
+          <div class="dn-blog-intro" data-dn-region>
+            <p class="dn-blog-name">{site.blog.name}</p>
+            <p class="dn-blog-desc">{site.blog.description}</p>
+          </div>
+          <ul class="dn-posts">
+            {posts.map((post) => (
+              <li class="dn-post" data-dn-region>
+                <a class="dn-post-title" href={post.url}>{post.entry.data.title}</a>
+                <time class="dn-post-date" datetime={post.isoDate}>{post.dateText}</time>
+                {post.entry.data.tags.length > 0 && (
+                  <span class="dn-post-tags">{post.entry.data.tags.map((tag) => `#${tag}`).join('  ')}</span>
+                )}
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        <section class="dn-sec" id="contact" data-dn-expert="contact" aria-labelledby="contact-title">
+          <SectionHead id="contact" titleId="contact-title" />
+          <dl class="dn-contact">
+            <div data-dn-region>
+              <dt>Email</dt>
+              <dd><a href="#contact" data-email data-email-text>{user} [at] {domain.replace('.', ' [dot] ')}</a></dd>
+            </div>
+            {site.links.map((link) => (
+              <div data-dn-region>
+                <dt>{link.label}</dt>
+                <dd><a href={link.href} target="_blank" rel="noopener">{link.href.replace(/^https?:\/\//, '')}</a></dd>
+              </div>
+            ))}
+          </dl>
+        </section>
+
+        <footer class="dn-foot">
+          <p class="dn-live-only">
+            This page is sampled in your browser, from pure noise at t&nbsp;=&nbsp;{T_MAX} down to t&nbsp;=&nbsp;0. Each section is
+            denoised by its own expert, independently of the others.
+          </p>
+          <p>The same site, other ways: <a href="/">GinOS</a> · <a href="/flock">murmuration</a></p>
+        </footer>
+      </main>
+    </div>
+
+    <script>
+      import { startDenoisePage } from '../denoise-page/main';
+      startDenoisePage();
+    </script>
+  </body>
+</html>

@@ -1,0 +1,21 @@
+---
+// One section of the index: a heading row (label on the left, its compressed form
+// on the right) over a rule, and whatever decompresses below it.
+interface Props {
+  id: string;
+  label: string;
+  /** The compressed form of the section, e.g. "15 papers · 8 selected". */
+  summary?: string;
+}
+const { id, label, summary } = Astro.props;
+---
+{/* data-step: clicking the heading row opens the dial to where this section shows more
+    (src/dial-page/step-in.ts gives the link its address). */}
+<section class="dl-sec" id={id} aria-labelledby={`dl-h-${id}`} data-step>
+  <header class="dl-sec-head" data-anchor data-step-head>
+    <h2 class="dl-sec-label" id={`dl-h-${id}`}><a data-step-link>{label}</a></h2>
+    {summary && <p class="dl-sec-sum">{summary}</p>}
+    <slot name="summary" />
+  </header>
+  <slot />
+</section>

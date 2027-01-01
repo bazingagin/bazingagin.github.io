@@ -1,0 +1,15 @@
+---
+import PapersApp from '../../components/PapersApp.astro';
+import { site } from '../../data/site';
+import Reader from '../../layouts/Reader.astro';
+---
+<Reader title={`publications — ${site.name}`} description="publications in reversed chronological order." osHash="#papers">
+  <div class="reader-list">
+    <h1 class="post-title">publications</h1>
+    <PapersApp />
+  </div>
+  <script>
+    import { initPapers } from '../../os/apps/papers';
+    document.querySelectorAll<HTMLElement>('[data-papers]').forEach(initPapers);
+  </script>
+</Reader>

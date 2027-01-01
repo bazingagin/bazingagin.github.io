@@ -1,0 +1,45 @@
+---
+// The person. One line at the tightest setting, then a sentence, a short paragraph,
+// the full bio with the quote, and at lossless the portrait beside it. Under the name
+// flies the one thing the dial leaves alone (Flock.astro).
+import { bioDrafts } from '../../data/dial-levels';
+import { site } from '../../data/site';
+import { LEVEL } from '../../lib/dial/levels';
+import { inlineToHtml } from '../../lib/inline-md';
+import Flock from './Flock.astro';
+import Gate from './Gate.astro';
+---
+{/* data-step: clicking the name line opens the dial one notch (src/dial-page/step-in.ts). */}
+<div class="dl-who" data-step>
+  <header class="dl-head" data-anchor data-step-head>
+    <h1 class="dl-name"><a data-step-link>{site.name}</a></h1>
+    <p class="dl-tagline">{site.tagline}</p>
+  </header>
+
+  <Flock />
+
+  <div class="dl-about">
+    <div class="dl-about-text">
+      <Gate from={LEVEL.full}>
+        <blockquote class="dl-quote">“{site.quote}”</blockquote>
+      </Gate>
+      <div class="dl-bio">
+        <Gate from={LEVEL.tldr} to={LEVEL.tldr}>
+          <p set:html={inlineToHtml(bioDrafts.tldr)} />
+        </Gate>
+        <Gate from={LEVEL.summary} to={LEVEL.summary}>
+          <p set:html={inlineToHtml(bioDrafts.summary)} />
+        </Gate>
+        <Gate from={LEVEL.full}>
+          {site.bio.map((paragraph) => <p set:html={inlineToHtml(paragraph)} />)}
+        </Gate>
+      </div>
+    </div>
+    <Gate from={LEVEL.lossless} class="dl-portrait-gate">
+      <figure class="dl-portrait">
+        <img src={site.avatar.src} alt={site.avatar.alt} width="327" height="514" loading="lazy" />
+        <figcaption set:html={inlineToHtml(site.avatar.caption)} />
+      </figure>
+    </Gate>
+  </div>
+</div>

@@ -1,0 +1,79 @@
+---
+// A murmuration of starlings under the name: the one thing on the page the dial does
+// not compress. It is the same at every setting, and turning the dial towards "one
+// line" only squeezes it for a moment (src/dial-page/flock.ts). Pointing at it shows a
+// note with the reason and the numbers: the flock's state in bytes and what gzip makes
+// of them, measured in the browser like the rest. Pressing it pins the note and opens
+// the controls, the same ones as the murmuration window in GinOS (flock-tune.ts).
+// The reason is also the button's description, so a screen reader gets it without the note.
+//
+// data-dial-skip: this is not text on the page, so the dial's byte counts leave it out.
+// Needs JavaScript; the stylesheet hides it otherwise.
+import { TUNE_BIRDS } from '../../lib/dial/flock-state';
+import { DEFAULT_PARAMS, PARAM_LIMITS } from '../../lib/flock/params';
+
+const sliders = [
+  { name: 'separation', label: 'separation' },
+  { name: 'alignment', label: 'alignment' },
+  { name: 'cohesion', label: 'cohesion' },
+  { name: 'neighbors', label: 'neighbours' },
+  { name: 'maxSpeed', label: 'speed' },
+] as const;
+---
+<div class="dl-flock" id="dl-flock" data-dial-skip>
+  <div class="dl-flock-strip">
+    <button
+      class="dl-flock-sky"
+      id="dl-flock-button"
+      type="button"
+      aria-label="Starlings. Why are they not compressed? Press for the controls."
+      aria-describedby="dl-flock-why"
+      aria-expanded="false"
+      aria-controls="dl-flock-note dl-flock-tune"
+    >
+      <canvas id="dl-flock-sky" aria-hidden="true"></canvas>
+    </button>
+    <p class="dl-flock-note" id="dl-flock-note">
+      <span class="dl-flock-why" id="dl-flock-why">gzip can’t compress this. Kolmogorov could: three rules and a seed.<span class="dl-flock-face" aria-hidden="true">( ͡° ͜ʖ ͡°)</span></span>
+      <span class="dl-flock-size"><span id="dl-flock-size"></span><span class="dl-flock-hint"> · click to tune</span></span>
+    </p>
+  </div>
+
+  <div class="dl-tune" id="dl-flock-tune">
+    <div class="dl-tune-in">
+      <div class="dl-tune-grid">
+        {/* The input is named on its own, and the outputs are not announced: a slider says its value itself. */}
+        <label class="dl-slider">
+          <span>birds</span>
+          <input type="range" min={TUNE_BIRDS.min} max={TUNE_BIRDS.max} step={TUNE_BIRDS.step} aria-label="birds" data-flock-count />
+          <output aria-live="off" data-out="count"></output>
+        </label>
+        {sliders.map((slider) => (
+          <label class="dl-slider">
+            <span>{slider.label}</span>
+            <input
+              type="range"
+              min={PARAM_LIMITS[slider.name].min}
+              max={PARAM_LIMITS[slider.name].max}
+              step={PARAM_LIMITS[slider.name].step}
+              value={DEFAULT_PARAMS[slider.name]}
+              aria-label={slider.label}
+              data-flock-param={slider.name}
+            />
+            <output aria-live="off" data-out={slider.name}>{DEFAULT_PARAMS[slider.name]}</output>
+          </label>
+        ))}
+      </div>
+      <p class="dl-tune-row">
+        <button type="button" data-flock-action="scatter">scatter</button>
+        <button type="button" data-flock-action="toggle">pause</button>
+        <button type="button" data-flock-action="reset">reset</button>
+        <span class="dl-tune-order">order <b data-stat="order">–</b></span>
+      </p>
+      <p class="dl-tune-note">
+        Every bird follows three rules, looking only at its nearest neighbours: don’t crowd, fly the same way, stay close.
+        Nobody leads. Order is how aligned the flock is, from 0 (chaos) to 1 (one direction). Your pointer is the hawk.
+      </p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,24 @@
+---
+// The line above each section: its colour, its name, which expert samples it, and a
+// button to sample just this section again. Headers are never noised: they are the
+// fixed structure the content resolves into.
+import { SECTIONS } from './sections';
+
+interface Props {
+  /** Section id from sections.ts. */
+  id: string;
+  /** Give the label an id and make it the section's <h2>. Leave out where the section has its own heading. */
+  titleId?: string;
+}
+const { id, titleId } = Astro.props;
+const index = SECTIONS.findIndex((section) => section.id === id);
+if (index < 0) throw new Error(`denoise: unknown section "${id}"`);
+const { label } = SECTIONS[index];
+---
+<header class="dn-sec-head">
+  <span class="dn-sq" aria-hidden="true"></span>
+  {titleId ? <h2 class="dn-label" id={titleId}>{label}</h2> : <p class="dn-label">{label}</p>}
+  <span class="dn-rule" aria-hidden="true"></span>
+  <span class="dn-live-only">expert {index + 1}/{SECTIONS.length}</span>
+  <button type="button" class="dn-again" data-dn-resample={id} aria-label={`Resample ${label}`}>↻</button>
+</header>

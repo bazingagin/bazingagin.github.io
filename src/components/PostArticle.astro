@@ -1,0 +1,40 @@
+---
+// One blog post: header, table of contents, body. Used on the post's own page;
+// GinOS fetches that page and lifts this <article> into a window.
+import 'katex/dist/katex.min.css';
+import { render } from 'astro:content';
+import { buildToc, type Post } from '../data/posts';
+import '../styles/prose.css';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const { data, body } = post.entry;
+const { Content, headings } = await render(post.entry);
+const toc = buildToc(body ?? '', headings);
+const byline = [data.author, data.affiliation].filter(Boolean).join(' · ');
+---
+<article class="post" data-post={post.slug}>
+  <header class="post-header">
+    <h1 class="post-title">{data.title}</h1>
+    <p class="post-meta">
+      <time datetime={post.isoDate}>{post.dateText}</time>
+      {byline && <span> · {byline}</span>}
+      {data.tags.length > 0 && <span> · {data.tags.map((tag) => `#${tag}`).join(' ')}</span>}
+    </p>
+    {toc.length > 0 && (
+      <details class="post-toc" open>
+        <summary>contents</summary>
+        <ul>
+          {toc.map((item) => (
+            <li class={`toc-${item.depth}`}><a href={`#${item.slug}`}>{item.text}</a></li>
+          ))}
+        </ul>
+      </details>
+    )}
+  </header>
+  <div class="prose">
+    <Content />
+  </div>
+</article>

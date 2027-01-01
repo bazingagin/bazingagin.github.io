@@ -1,0 +1,25 @@
+---
+import { OS_VERSION } from '../data/apps';
+import { papers } from '../data/content';
+import { getPosts } from '../data/posts';
+import { projects } from '../data/projects';
+import { site } from '../data/site';
+
+const posts = await getPosts();
+---
+<div class="system">
+  <p class="sys-logo">Gin<span>OS</span> {OS_VERSION}</p>
+  <p class="muted">the personal website of {site.name}, pretending to be a computer.</p>
+  <dl class="spec">
+    <dt>disk</dt><dd>{papers.length} papers · {posts.length} posts · {projects.length} projects</dd>
+    <dt>processes</dt><dd>a few hundred starlings, no leader</dd>
+    <dt>shell</dt><dd>gsh — open Terminal and type <kbd>help</kbd></dd>
+    <dt>search</dt><dd><kbd>⌘K</kbd> / <kbd>Ctrl K</kbd> finds anything</dd>
+    <dt>windows</dt><dd>one at a time: opening another replaces it, and the old one waits in the dock · double-click a title bar to zoom · <kbd>[M]</kbd> in the menu bar switches to tiled (<kbd>[]=</kbd>) or floating (<kbd>&gt;&lt;&gt;</kbd>) windows</dd>
+  </dl>
+  <div class="panel-actions">
+    <button class="btn" type="button" data-action="theme">switch light / dark</button>
+    <button class="btn" type="button" data-action="reboot">reboot</button>
+  </div>
+  <p class="panel-note">Prefer plain pages? <a href="/publications/">publications</a> · <a href="/blog/">blog</a></p>
+</div>

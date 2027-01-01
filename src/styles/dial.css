@@ -1,0 +1,391 @@
+/* The site's pages — "Compression dial". A typewritten page with an instrument in the margin:
+   the text is set in the typewriter face (Courier Prime), the dial, its numbers and
+   the small print in the plain mono. Colours and fonts come from tokens.css. Classes
+   are prefixed dl- (the page) or dz (the gates that open and close with the dial).
+   Blog posts on the dial add src/styles/dial-post.css. */
+
+.dialpage {
+  --dl-time: 320ms;
+  --dl-ease: cubic-bezier(0.2, 0.7, 0.2, 1);
+  --dl-thumb-w: 14px;
+  --dl-portrait-w: 7.25rem;
+  /* Room the fixed dial bar takes on small screens. */
+  --dl-bar-h: 8.75rem;
+  /* One spacing scale for the whole page. */
+  --dl-s1: 0.25rem;
+  --dl-s2: 0.5rem;
+  --dl-s3: 0.75rem;
+  --dl-s4: 1rem;
+  --dl-s5: 1.5rem;
+  --dl-s6: 2.5rem;
+  /* Small print: labels, counts, dates. */
+  --dl-small: 0.75rem;
+  /* Text a step quieter than the body, but still comfortably readable. */
+  --dl-ink-soft: color-mix(in srgb, var(--ink) 78%, var(--win));
+  height: auto;
+  min-height: 100%;
+  background: var(--win);
+  font-family: var(--font-display);
+  font-size: 1.0625rem;
+  line-height: 1.6;
+  /* The script keeps the reader's place itself (src/dial-page/hold.ts). */
+  overflow-anchor: none;
+}
+
+/* ---------- gates ---------- */
+/* With JavaScript a gate is closed unless <html data-level> is in its data-l list.
+   One selector per dial level: keep in step with LEVELS in src/lib/dial/levels.ts. */
+.js .dz {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: 0fr;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    grid-template-rows var(--dl-time) var(--dl-ease),
+    opacity calc(var(--dl-time) * 0.45) ease,
+    visibility 0s linear var(--dl-time);
+}
+/* The inner wrapper must be able to shrink to nothing: never give it padding or a
+   border. Spacing that should fold away with a gate goes in the spacers below. */
+.js .dz > .dz-in { min-height: 0; overflow-x: visible; overflow-y: clip; }
+.dl-index > .dz-in::before { content: ''; display: block; height: var(--dl-s5); }
+.dl-sec-body > .dz-in::after { content: ''; display: block; height: var(--dl-s5); }
+[data-level='0'] .dz[data-l~='0'],
+[data-level='1'] .dz[data-l~='1'],
+[data-level='2'] .dz[data-l~='2'],
+[data-level='3'] .dz[data-l~='3'],
+[data-level='4'] .dz[data-l~='4'] {
+  grid-template-rows: 1fr;
+  opacity: 1;
+  visibility: visible;
+  transition:
+    grid-template-rows var(--dl-time) var(--dl-ease),
+    opacity var(--dl-time) ease calc(var(--dl-time) * 0.25),
+    visibility 0s;
+}
+/* Without JavaScript the page is the lossless one: blocks that only exist at
+   tighter settings are dropped, and so is the dial. */
+html:not(.js) .dz:not([data-l~='4']),
+html:not(.js) .dl-panel,
+html:not(.js) .dl-theme { display: none; }
+html:not(.js) .dl-page { grid-template-columns: minmax(0, 40rem); }
+
+/* ---------- page ---------- */
+.dl-page {
+  display: grid;
+  grid-template-columns: minmax(0, 40rem) 15rem;
+  column-gap: clamp(2.5rem, 6vw, 5rem);
+  justify-content: center;
+  align-items: start;
+  padding: 4.5rem 2rem 6rem;
+}
+.dl-content { grid-column: 1; grid-row: 1; min-width: 0; }
+.dl-theme {
+  position: absolute; top: 0.9rem; right: 1.1rem; z-index: 2;
+  padding: 0.3rem; border: 0; background: none; cursor: pointer; font-size: 1.1rem; line-height: 1;
+}
+/* On a page that is not the front page: the way back, in the other top corner. */
+.dl-crumb { position: absolute; top: 1.05rem; left: 1.25rem; z-index: 2; font-family: var(--font); font-size: var(--dl-small); }
+.dl-crumb a { color: var(--ink-dim); text-decoration: none; }
+.dl-crumb a:hover { color: var(--ink); text-decoration: underline; }
+.dl-content a { text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.dl-content a:hover { text-decoration-thickness: 2px; }
+
+/* ---------- about ---------- */
+.dl-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.7rem;
+  padding-bottom: var(--dl-s5);
+  transition: padding-top var(--dl-time) var(--dl-ease);
+}
+/* One line is the whole site: give it the middle of the page. */
+[data-level='0'] .dl-head { padding-top: 26vh; }
+.dl-name {
+  --dl-name-size: clamp(1.9rem, 5.2vw, 2.5rem);
+  margin: 0; font-size: var(--dl-name-size); font-weight: 700; line-height: 1.15; letter-spacing: -0.03em;
+}
+.dl-tagline { margin: 0; font-size: clamp(1.05rem, 2.6vw, 1.3rem); font-style: italic; color: var(--ink-dim); }
+.dl-tagline::before { content: '— '; font-style: normal; }
+
+/* ---------- the flock ---------- */
+/* Starlings under the name. Nothing here answers to the dial: no gate, no data-level. */
+.dl-flock { margin: 0 0 var(--dl-s5); }
+html:not(.js) .dl-flock, .dl-flock[hidden] { display: none; }
+.dl-flock-strip { position: relative; height: 7.5rem; }
+.dl-flock-sky { display: block; width: 100%; height: 100%; padding: 0; border: 0; border-radius: var(--radius); background: none; cursor: help; }
+.dl-flock-sky canvas { display: block; width: 100%; height: 100%; }
+/* The note lies over the bottom of the strip, so showing it moves nothing. */
+.dl-flock-note {
+  position: absolute; left: 0; bottom: 0; max-width: 100%; margin: 0; padding: var(--dl-s1) var(--dl-s3) 0 0;
+  background: var(--win); font-family: var(--font); font-size: 0.7rem; line-height: 1.5; color: var(--ink-dim);
+  pointer-events: none; opacity: 0; visibility: hidden;
+  transition: opacity 160ms ease, visibility 0s linear 160ms;
+}
+.dl-flock[data-open] .dl-flock-note { opacity: 1; visibility: visible; transition-delay: 0s; }
+@media (hover: hover) {
+  .dl-flock:hover .dl-flock-note { opacity: 1; visibility: visible; transition-delay: 0s; }
+}
+.dl-flock-why, .dl-flock-size { display: block; }
+.dl-flock-why { font-weight: 700; color: var(--ink); }
+/* The face is drawn with combining marks the page's own fonts do not have. */
+.dl-flock-face { margin-left: 0.3em; font-family: Arial, Helvetica, sans-serif; font-size: 0.9rem; font-weight: 400; line-height: 1; white-space: nowrap; color: var(--brand); }
+.dl-flock-size { font-variant-numeric: tabular-nums; }
+.dl-flock[data-open] .dl-flock-hint { display: none; }
+
+/* The controls: the same ones as the murmuration window in GinOS. They open under the
+   strip when it is pressed, the way a gate opens (a grid row growing from nothing). */
+.dl-tune {
+  display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 0fr; visibility: hidden;
+  font-family: var(--font); font-size: var(--dl-small); line-height: 1.5;
+  transition: grid-template-rows var(--dl-time) var(--dl-ease), visibility 0s linear var(--dl-time);
+}
+.dl-flock[data-open] .dl-tune { grid-template-rows: 1fr; visibility: visible; transition-delay: 0s; }
+.dl-tune-in { min-height: 0; overflow: hidden; }
+.dl-tune-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--dl-s1) var(--dl-s6); padding-top: var(--dl-s3); }
+.dl-slider { display: grid; grid-template-columns: 5.25rem minmax(0, 1fr) 2.25rem; align-items: center; gap: var(--dl-s2); color: var(--ink-dim); }
+.dl-slider input { width: 100%; margin: 0; accent-color: var(--brand); }
+.dl-slider output { text-align: right; font-weight: 700; font-variant-numeric: tabular-nums; color: var(--ink); }
+.dl-tune-row { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--dl-s2) var(--dl-s3); margin: var(--dl-s3) 0 0; }
+.dl-tune-row button {
+  padding: 0.15rem 0.6rem; background: var(--win); color: var(--ink); font: inherit; cursor: pointer;
+  border: 1.5px solid var(--ink); border-radius: 4px; box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+.dl-tune-row button:hover { background: var(--win-2); }
+.dl-tune-row button:active { box-shadow: none; transform: translate(1px, 1px); }
+.dl-tune-order { margin-left: auto; color: var(--ink-dim); }
+.dl-tune-order b { color: var(--ink); font-variant-numeric: tabular-nums; }
+.dl-tune-note { margin: var(--dl-s3) 0 0; font-size: 0.7rem; color: var(--ink-dim); }
+
+/* The bio, with the portrait beside it at lossless. The portrait's column grows from
+   nothing, so the text makes room for it instead of jumping. */
+.dl-about {
+  display: grid; grid-template-columns: minmax(0, 1fr) 0rem; column-gap: 0rem; align-items: start;
+  transition: grid-template-columns var(--dl-time) var(--dl-ease), column-gap var(--dl-time) var(--dl-ease);
+}
+[data-level='4'] .dl-about,
+html:not(.js) .dl-about { grid-template-columns: minmax(0, 1fr) var(--dl-portrait-w); column-gap: var(--dl-s6); }
+.dl-portrait-gate { min-width: 0; overflow: hidden; }
+/* Padding keeps the picture's hard shadow inside the clipped box. */
+.dl-portrait { width: var(--dl-portrait-w); margin: 0; padding: 0.35rem 4px 4px 0; }
+.dl-portrait img {
+  display: block; width: 100%; height: auto; background: var(--win-2);
+  border: var(--border-w) solid var(--ink); border-radius: var(--radius); box-shadow: 3px 3px 0 var(--shadow-ink);
+}
+.dl-portrait figcaption { margin-top: var(--dl-s3); font-family: var(--font); font-size: 0.68rem; line-height: 1.5; color: var(--ink-dim); }
+.dl-quote {
+  margin: 0 0 var(--dl-s5); padding-left: var(--dl-s4);
+  border-left: 3px solid var(--brand); font-style: italic; color: var(--ink-dim);
+}
+.dl-bio p { margin: 0 0 0.95em; }
+
+/* ---------- the index: publications, projects, blog, contact ---------- */
+/* A ledger: each section is a heading row over a firm rule, each entry a row over a
+   hairline. Everything shares one left edge; dates and counts sit on the right. */
+.dl-sec { scroll-margin-top: var(--dl-s4); }
+.dl-sec-head {
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 0 var(--dl-s4);
+  padding: var(--dl-s3) 0 var(--dl-s2); border-bottom: 1px solid var(--ink);
+}
+.dl-sec-label { margin: 0; font-family: var(--font); font-size: var(--dl-small); font-weight: 700; line-height: 1.6rem; letter-spacing: 0.14em; text-transform: uppercase; }
+.dl-sec-sum { margin: 0; font-family: var(--font); font-size: var(--dl-small); line-height: 1.6rem; color: var(--ink-dim); }
+
+.dl-list, .dl-links { list-style: none; margin: 0; padding: 0; }
+.dl-item { scroll-margin-top: var(--dl-s4); }
+.dl-entry { padding: var(--dl-s3) 0; border-bottom: 1px solid var(--line-soft); }
+.dl-entry-head { display: flex; align-items: baseline; justify-content: space-between; gap: var(--dl-s1) var(--dl-s5); }
+.dl-title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: 1.0625rem; font-weight: 700; line-height: 1.35; text-wrap: pretty; }
+.dl-title a { color: inherit; text-decoration: none; }
+.dl-title a:any-link:hover { color: var(--link); text-decoration: underline; }
+.dl-item:target .dl-title { text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 3px; text-underline-offset: 4px; }
+/* A project's tagline rides on the same line as its name, in small print. */
+.dl-tagline-inline { margin-left: var(--dl-s1); font-family: var(--font); font-size: var(--dl-small); font-weight: 400; color: var(--ink-dim); }
+.dl-when, .dl-meta, .dl-more, .dl-kicker { font-family: var(--font); font-size: var(--dl-small); color: var(--ink-dim); }
+.dl-when { flex: none; display: grid; justify-items: end; margin: 0; line-height: 1.5rem; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.dl-badge { color: var(--brand); font-weight: 700; }
+
+/* Details (full text and lossless) */
+.dl-authors, .dl-venue, .dl-meta, .dl-desc { margin: 0; }
+.dl-authors { margin-top: var(--dl-s2); font-size: 0.95rem; }
+.dl-authors strong { font-weight: 400; text-decoration: underline; text-decoration-color: var(--brand); text-decoration-thickness: 2px; text-underline-offset: 3px; }
+.dl-venue { font-size: 0.9rem; font-style: italic; color: var(--ink-dim); }
+.dl-meta { margin-top: var(--dl-s1); }
+.dl-desc { margin-top: var(--dl-s2); font-size: 0.97rem; }
+.dl-links { display: flex; flex-wrap: wrap; gap: 0 var(--dl-s4); font-family: var(--font); font-size: var(--dl-small); }
+.dl-detail .dl-links { margin-top: var(--dl-s2); }
+/* An abstract is set apart from the entry it belongs to: quieter, indented, labelled. */
+.dl-abstract { margin-top: var(--dl-s4); padding-left: var(--dl-s4); border-left: 2px solid var(--line-soft); }
+.dl-abstract p { margin: 0; font-size: 0.92rem; line-height: 1.6; color: var(--dl-ink-soft); }
+.dl-abstract .dl-kicker { margin-bottom: var(--dl-s1); font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+.dl-bib { margin-top: var(--dl-s3); font-family: var(--font); font-size: var(--dl-small); }
+.dl-abstract + .dl-bib { padding-left: calc(var(--dl-s4) + 2px); }
+.dl-bib summary { width: fit-content; cursor: pointer; color: var(--ink-dim); }
+.dl-bib summary:hover { color: var(--ink); }
+.dl-bib pre {
+  margin: var(--dl-s2) 0 0; padding: var(--dl-s3) var(--dl-s4); background: var(--win-2); border-radius: var(--radius);
+  font: inherit; font-size: 0.7rem; line-height: 1.55; white-space: pre-wrap; word-break: break-word;
+}
+.dl-more { margin: var(--dl-s3) 0 0; }
+.dl-more a { color: inherit; }
+.dl-blog { margin: 0; padding: var(--dl-s3) 0; border-bottom: 1px solid var(--line-soft); }
+.dl-blog span { font-family: var(--font); font-size: var(--dl-small); color: var(--ink-dim); margin-left: var(--dl-s1); }
+.dl-contact { margin: 0; }
+.dl-contact > div { display: grid; grid-template-columns: 9rem minmax(0, 1fr); align-items: baseline; padding: var(--dl-s2) 0; border-bottom: 1px solid var(--line-soft); }
+.dl-contact dt { font-family: var(--font); font-size: var(--dl-small); color: var(--ink-dim); }
+.dl-contact dd { margin: 0; overflow-wrap: anywhere; }
+
+/* ---------- reading on by clicking ---------- */
+/* A row that has more to show at a looser setting carries a "+" in the margin, and a
+   click anywhere on its heading takes the dial there (src/dial-page/step-in.ts sets
+   data-more to the level it leads to). The "+" is drawn, not text: it is not counted. */
+.dl-name a, .dl-sec-label a { color: inherit; text-decoration: none; }
+.js [data-more] > [data-step-head] { cursor: pointer; }
+/* The "+" hangs beside the first line of the row: the name, a section label, a title. */
+.dl-name, .dl-sec-label, .dl-title { position: relative; }
+.js [data-more] > [data-step-head] > :first-child::before {
+  /* The second form gives the mark an empty spoken name, so a heading is not read as
+     "plus publications"; the first is for browsers that do not know that form. */
+  content: '+'; content: '+' / '';
+  position: absolute; top: 0; right: 100%; margin-right: 0.5rem;
+  font-family: var(--font); font-size: var(--dl-plus, 0.8rem); font-weight: 700; line-height: var(--dl-row-line);
+  letter-spacing: 0; color: var(--ink-dim); opacity: 0.7;
+  transition: color 120ms ease, opacity 120ms ease, transform 120ms ease;
+}
+/* Lit while the row is pointed at or its link has keyboard focus (not after a tap or a
+   click, where hover and focus linger). */
+.js [data-more] > [data-step-head]:has([data-step-link]:focus-visible) > :first-child::before { color: var(--brand); opacity: 1; transform: scale(1.25); }
+@media (hover: hover) {
+  .js [data-more] > [data-step-head]:hover > :first-child::before { color: var(--brand); opacity: 1; transform: scale(1.25); }
+  .js [data-more] > [data-step-head]:hover [data-step-link] { text-decoration: underline; }
+}
+.dl-name { --dl-row-line: calc(var(--dl-name-size) * 1.15); --dl-plus: 1.05rem; }
+.dl-sec-label { --dl-row-line: 1.6rem; }
+.dl-title { --dl-row-line: calc(1.0625rem * 1.35); }
+
+/* ---------- the dial (margin) ---------- */
+.dl-panel {
+  grid-column: 2; grid-row: 1 / span 2; position: sticky; top: 4.5rem; padding-top: var(--dl-s2);
+  font-family: var(--font); font-size: var(--dl-small); line-height: 1.5;
+}
+.dl-ends { display: flex; justify-content: space-between; margin: 0; font-size: 0.66rem; font-weight: 700; letter-spacing: 0.14em; text-transform: uppercase; }
+.dl-ends-is { font-weight: 400; color: var(--ink-dim); }
+.dl-scale { position: relative; height: 2.4rem; }
+/* The ruler: a line the width of the thumb's travel, a mark per level, fine marks between. */
+.dl-rule { position: absolute; left: calc(var(--dl-thumb-w) / 2); right: calc(var(--dl-thumb-w) / 2); top: 50%; height: 2px; margin-top: -1px; background: var(--ink); }
+.dl-rule::before {
+  content: ''; position: absolute; inset: -4px 0; opacity: 0.55;
+  background: repeating-linear-gradient(to right, var(--ink-dim) 0 1px, transparent 1px calc(100% / (var(--dl-n) * 4)));
+}
+.dl-rule i { position: absolute; top: -7px; left: calc(100% * var(--i) / var(--dl-n)); width: 2px; height: 16px; margin-left: -1px; background: var(--ink); }
+.dl-range {
+  position: absolute; inset: 0; width: 100%; height: 100%; margin: 0;
+  appearance: none; -webkit-appearance: none; background: none; cursor: pointer;
+}
+.dl-range::-webkit-slider-runnable-track { height: 100%; background: none; }
+.dl-range::-moz-range-track { height: 100%; background: none; }
+.dl-range::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none; box-sizing: border-box;
+  width: var(--dl-thumb-w); height: 1.9rem; margin-top: 0.25rem;
+  background: var(--brand); border: var(--border-w) solid var(--ink); border-radius: 4px; box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+.dl-range::-moz-range-thumb {
+  box-sizing: border-box; width: var(--dl-thumb-w); height: 1.9rem;
+  background: var(--brand); border: var(--border-w) solid var(--ink); border-radius: 4px; box-shadow: 2px 2px 0 var(--shadow-ink);
+}
+.dl-range:active::-webkit-slider-thumb { box-shadow: none; transform: translate(1px, 1px); }
+.dl-range:active::-moz-range-thumb { box-shadow: none; transform: translate(1px, 1px); }
+/* The stops: a list of every setting with the size of its text. Plain links to each
+   level's hash, so they work with the keyboard and can be copied. */
+.dl-stops { margin: var(--dl-s2) 0 0; padding: 0; list-style: none; }
+.dl-stops a {
+  position: relative; display: flex; justify-content: space-between; align-items: baseline;
+  padding: 0.16rem 0 0.16rem 0.95rem; color: var(--ink-dim); text-decoration: none;
+}
+.dl-stops a:hover { color: var(--ink); }
+.dl-stops a:hover .dl-stop-name { text-decoration: underline; }
+.dl-stops a[aria-current] { color: var(--ink); font-weight: 700; }
+.dl-stops a[aria-current]::before { content: '▸'; position: absolute; left: 0; color: var(--brand); }
+.dl-stop-size { font-variant-numeric: tabular-nums; }
+/* The dial was moved from the page (a row was clicked): show where it went. */
+.dl-stops a[data-arrived] { animation: dl-arrive 1100ms ease-out; }
+@keyframes dl-arrive {
+  0%, 25% { background-color: var(--brand); color: var(--brand-fg); box-shadow: 0 0 0 0.2rem var(--brand); }
+  100% { background-color: transparent; box-shadow: 0 0 0 0.2rem transparent; }
+}
+.dl-keeps { min-height: 3em; margin: var(--dl-s3) 0 0; font-size: 0.7rem; color: var(--ink-dim); }
+
+.dl-meter { margin: var(--dl-s4) 0 0; }
+.dl-meter > div { display: flex; justify-content: space-between; align-items: baseline; gap: 0.5rem; padding: 0.3rem 0; border-top: 1px solid var(--line-soft); }
+.dl-meter dt { color: var(--ink-dim); }
+.dl-meter dd { margin: 0; font-weight: 700; font-variant-numeric: tabular-nums; }
+.dl-meter abbr { text-decoration: underline dotted; cursor: help; }
+.dl-bar { height: 0.55rem; margin-top: var(--dl-s3); overflow: hidden; background: var(--win-2); border: 1.5px solid var(--ink); border-radius: 2px; }
+.dl-bar span { display: block; width: calc(var(--fill, 0) * 100%); height: 100%; background: var(--ink); transition: width var(--dl-time) var(--dl-ease); }
+/* gzip made it bigger than the original. */
+.dl-bar[data-over] span { background: var(--warm); }
+.dl-note { margin: var(--dl-s2) 0 0; font-size: 0.7rem; color: var(--ink-dim); }
+
+.dl-xray { margin-top: var(--dl-s5); padding-top: var(--dl-s4); border-top: 1px solid var(--line-soft); }
+.dl-xray label { display: inline-flex; align-items: center; gap: 0.45rem; font-weight: 700; cursor: pointer; }
+.dl-xray input { width: 0.95rem; height: 0.95rem; margin: 0; accent-color: var(--brand); }
+.dl-xray:not([data-on]) .dl-note { display: none; }
+.dl-xray-info { min-height: 4.5em; color: var(--ink); }
+
+/* The x-ray paints with the CSS Custom Highlight API: no extra elements in the text. */
+::highlight(dl-repeat-short) { background-color: color-mix(in srgb, var(--brand) 10%, transparent); }
+::highlight(dl-repeat-medium) { background-color: color-mix(in srgb, var(--brand) 24%, transparent); }
+::highlight(dl-repeat-long) { background-color: color-mix(in srgb, var(--brand) 42%, transparent); }
+::highlight(dl-repeat-here) { background-color: var(--brand); color: var(--brand-fg); }
+::highlight(dl-repeat-source) { background-color: var(--ink); color: var(--win); }
+
+/* ---------- small screens: the dial becomes a bar at the bottom ---------- */
+@media (max-width: 1020px) {
+  .dl-page { display: block; max-width: 42rem; margin: 0 auto; padding: 3rem 1.25rem calc(var(--dl-bar-h) + 2.5rem); }
+  [data-level='0'] .dl-head { padding-top: 20vh; }
+  .dl-panel {
+    position: fixed; inset: auto 0 0 0; z-index: 10;
+    padding: 0.5rem max(1.25rem, calc((100% - 34rem) / 2)) calc(0.55rem + env(safe-area-inset-bottom));
+    background: var(--win); border-top: var(--border-w) solid var(--ink);
+  }
+  .dl-ends, .dl-keeps, .dl-stop-size, .dl-bar, .dl-wide, #dl-saving, .dl-xray-help { display: none; }
+  /* The stops sit under their marks on the ruler. */
+  .dl-stops { position: relative; height: 1.25rem; margin: 0 calc(var(--dl-thumb-w) / 2); font-size: 0.66rem; }
+  .dl-stops li { position: absolute; left: calc(100% * var(--i) / var(--dl-n)); transform: translateX(-50%); white-space: nowrap; }
+  .dl-stops li:first-child { transform: translateX(calc(var(--dl-thumb-w) / -2)); }
+  .dl-stops li:last-child { transform: translateX(calc(-100% + var(--dl-thumb-w) / 2)); }
+  .dl-stops a { display: block; padding: 0.1rem; }
+  .dl-stops a[aria-current]::before { content: none; }
+  .dl-scale { height: 2.1rem; }
+  .dl-range::-webkit-slider-thumb { height: 1.7rem; margin-top: 0.2rem; }
+  .dl-range::-moz-range-thumb { height: 1.7rem; }
+  .dl-meter { display: flex; justify-content: space-between; gap: 0.6rem; margin-top: 0.15rem; }
+  .dl-meter > div { display: block; padding: 0; border: 0; }
+  .dl-meter dt { font-size: 0.6rem; line-height: 1.3; }
+  .dl-meter dd { font-size: 0.76rem; line-height: 1.3; }
+  .dl-xray { display: flex; align-items: baseline; gap: 0.8rem; margin-top: 0.35rem; padding-top: 0.3rem; }
+  .dl-xray label { flex: none; }
+  .dl-xray-info { flex: 1; min-width: 0; min-height: 3em; margin: 0; }
+}
+
+@media (max-width: 640px) {
+  /* Entries stack: the title, then its venue or date under it. */
+  .dl-entry-head { flex-direction: column; gap: 0; }
+  .dl-when { display: flex; flex-wrap: wrap; gap: 0 var(--dl-s3); white-space: normal; }
+  /* The portrait moves above the text, picture and caption side by side. */
+  .dl-about,
+  [data-level='4'] .dl-about,
+  html:not(.js) .dl-about { grid-template-columns: minmax(0, 1fr); column-gap: 0; }
+  .dl-portrait-gate { order: -1; }
+  .dl-portrait { display: flex; align-items: flex-end; gap: var(--dl-s4); width: auto; padding-bottom: var(--dl-s5); }
+  .dl-portrait img { flex: none; width: 5.5rem; }
+  .dl-portrait figcaption { margin: 0; }
+  .dl-contact > div { grid-template-columns: 7rem minmax(0, 1fr); }
+  .dl-flock-strip { height: 7rem; }
+  .dl-tune-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dialpage { --dl-time: 0ms; }
+  .dl-stops a[data-arrived] { animation: none; }
+  .dl-flock-note { transition: none; }
+  .js [data-more] > [data-step-head] > :first-child::before { transition: none; }
+}

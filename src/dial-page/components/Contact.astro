@@ -1,0 +1,32 @@
+---
+// Contact: a row of links while compressed, the full list (with addresses) when open.
+// The email address is assembled in the browser, as on the rest of the site.
+import { site } from '../../data/site';
+import { LEVEL } from '../../lib/dial/levels';
+import Gate from './Gate.astro';
+import Section from './Section.astro';
+
+const { user, domain } = site.email;
+---
+<Section id="contact" label="contact">
+  <Gate slot="summary" from={LEVEL.tldr} to={LEVEL.summary} class="dl-sec-sum">
+    <ul class="dl-links">
+      <li><a href="#contact" data-email>email</a></li>
+      {site.links.map((link) => <li><a href={link.href} target="_blank" rel="noopener">{link.label}</a></li>)}
+    </ul>
+  </Gate>
+  <Gate from={LEVEL.full} class="dl-sec-body">
+    <dl class="dl-contact">
+      <div>
+        <dt>Email</dt>
+        <dd><a href="#contact" data-email data-email-text>{user} [at] {domain.replace('.', ' [dot] ')}</a></dd>
+      </div>
+      {site.links.map((link) => (
+        <div>
+          <dt>{link.label}</dt>
+          <dd><a href={link.href} target="_blank" rel="noopener">{link.href.replace(/^https?:\/\//, '')}</a></dd>
+        </div>
+      ))}
+    </dl>
+  </Gate>
+</Section>

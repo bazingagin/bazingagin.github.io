@@ -1,0 +1,26 @@
+---
+// The home page — "Compression dial": one control sets how compressed the site is,
+// from a single line to everything (lossless). The content is plain HTML: every block
+// lists the dial levels it is shown at, the stylesheet opens the ones matching
+// <html data-level>, and without JavaScript the page is simply the lossless version.
+// Blog posts get the same treatment (src/pages/blog/[year]/[slug].astro). The site's
+// earlier designs are kept beside this file, unpublished (the files that start with _).
+import About from '../dial-page/components/About.astro';
+import Contact from '../dial-page/components/Contact.astro';
+import Gate from '../dial-page/components/Gate.astro';
+import Papers from '../dial-page/components/Papers.astro';
+import Posts from '../dial-page/components/Posts.astro';
+import Projects from '../dial-page/components/Projects.astro';
+import Shell from '../dial-page/components/Shell.astro';
+import { site } from '../data/site';
+import { LEVEL } from '../lib/dial/levels';
+---
+<Shell title={`${site.name} — ${site.tagline}`}>
+  <About />
+  <Gate from={LEVEL.tldr} class="dl-index">
+    <Papers />
+    <Projects />
+    <Posts />
+    <Contact />
+  </Gate>
+</Shell>

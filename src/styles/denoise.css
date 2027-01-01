@@ -1,0 +1,228 @@
+/* "Denoise": one typographic page that resolves out of noise. Everything is scoped to .dn
+   (the page's <body>), so nothing here touches GinOS or the other concept pages.
+
+   State classes on <html>, set by the scripts in denoise.astro / src/denoise-page:
+     dn-pending  regions are hidden until the page script takes over (never set under reduced motion)
+     dn-live     the sampler is running: controls are shown and regions may carry .is-noisy */
+
+.dn {
+  --dn-bg: var(--win);
+  --dn-col: 43rem;
+  --dn-side: 13rem;
+  --dn-top: clamp(1.5rem, 7vh, 4.5rem);
+  /* One grain pixel is 3 CSS pixels: a 64px tile is drawn at 192px. */
+  --dn-tile-px: 192px;
+  height: auto;
+  min-height: 100%;
+  background: var(--dn-bg);
+  font-size: 15px;
+}
+html:has(> .dn) { scroll-behavior: smooth; scroll-padding-top: 1.5rem; }
+
+[data-dn-expert='about'], [data-dn-nav='about'] { --dn-c: var(--c-about); }
+[data-dn-expert='papers'], [data-dn-nav='papers'] { --dn-c: var(--c-papers); }
+[data-dn-expert='projects'], [data-dn-nav='projects'] { --dn-c: var(--c-projects); }
+[data-dn-expert='blog'], [data-dn-nav='blog'] { --dn-c: var(--c-blog); }
+[data-dn-expert='contact'], [data-dn-nav='contact'] { --dn-c: var(--c-contact); }
+/* The navy is too dark to read on the dark theme's paper. */
+:root[data-theme='dark'] :is([data-dn-expert='about'], [data-dn-nav='about']) { --dn-c: var(--link); }
+
+.dn-live-only, .dn-again { display: none; }
+html.dn-live .dn-live-only { display: revert; }
+html.dn-live .dn-static-only { display: none; }
+/* Without the script these buttons do nothing (the abstracts and BibTeX are simply shown). */
+html:not(.js) .dn-theme, html:not(.js) .dn-paper-tools, html:not(.js) .dn button.pill { display: none; }
+
+.dn-skip { position: absolute; left: -999rem; top: 0.6rem; z-index: 60; padding: 0.4rem 0.7rem; background: var(--ink); color: var(--dn-bg); }
+.dn-skip:focus { left: 0.6rem; }
+
+/* ---------- layout ---------- */
+.dn-layout {
+  display: grid;
+  grid-template-columns: var(--dn-side) minmax(0, var(--dn-col));
+  gap: 0 clamp(2rem, 5vw, 4.5rem);
+  justify-content: center;
+  padding: var(--dn-top) 1.5rem 6rem;
+}
+.dn-main { min-width: 0; }
+.dn-sec { margin: 0 0 4.5rem; scroll-margin-top: 1.5rem; }
+.dn-sec-head {
+  display: flex; align-items: center; gap: 0.65rem; min-height: 1.7rem; margin: 0 0 1.5rem;
+  font-size: 0.7rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim);
+}
+.dn-label { margin: 0; font: inherit; font-weight: 700; letter-spacing: inherit; color: var(--ink); }
+.dn-rule { flex: 1; height: 1px; background: var(--line-soft); }
+.dn-sq { flex: none; width: 0.62rem; height: 0.62rem; background: var(--dn-c, var(--ink)); }
+html.dn-live .dn-again {
+  display: inline-grid; place-items: center; width: 1.7rem; height: 1.7rem; padding: 0;
+  background: none; border: 1.5px solid transparent; border-radius: 50%;
+  color: var(--ink-dim); font-size: 1rem; line-height: 1; cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.dn-again:hover, .dn-again:focus-visible { border-color: var(--ink); color: var(--ink); transform: rotate(180deg); }
+
+/* ---------- side panel ---------- */
+.dn-panel { position: sticky; top: var(--dn-top); align-self: start; display: grid; gap: 2rem; font-size: 0.78rem; }
+.dn-mark { justify-self: start; font-family: var(--font-display); font-size: 1.3rem; font-weight: 700; line-height: 1.7rem; color: var(--ink); text-decoration: none; }
+.dn-mark sub { font-size: 0.6em; }
+.dn-cap { display: flex; justify-content: space-between; margin: 0; font-size: 0.66rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+.dn-sampler { display: none; }
+html.dn-live .dn-sampler { display: grid; gap: 0.3rem; }
+.dn-readout { font-size: 1.55rem; line-height: 1.15; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.dn-scale { display: flex; justify-content: space-between; font-size: 0.62rem; letter-spacing: 0.04em; color: var(--ink-dim); }
+.dn-sampler-foot { display: flex; align-items: center; justify-content: space-between; gap: 0.6rem; margin-top: 0.7rem; }
+.dn-seed { font-size: 0.66rem; color: var(--ink-dim); }
+.dn-btn { padding: 0.3rem 0.7rem; background: none; border: 1.5px solid var(--ink); border-radius: 999px; font-size: 0.74rem; line-height: 1.2; cursor: pointer; }
+.dn-btn:hover { background: var(--ink); color: var(--dn-bg); }
+.dn-theme { justify-self: start; }
+
+.dn-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 1.5rem; margin: 0; background: none; cursor: ew-resize; }
+.dn-slider::-webkit-slider-runnable-track { height: 2px; background: var(--ink); }
+.dn-slider::-moz-range-track { height: 2px; background: var(--ink); }
+.dn-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 15px; height: 15px; margin-top: -6.5px; background: var(--brand); border: 2px solid var(--ink); border-radius: 2px; }
+.dn-slider::-moz-range-thumb { width: 11px; height: 11px; background: var(--brand); border: 2px solid var(--ink); border-radius: 2px; }
+
+.dn-experts ol { display: grid; gap: 0.1rem; margin: 0.55rem 0 0; padding: 0; list-style: none; }
+.dn-experts a { display: flex; align-items: center; gap: 0.6rem; padding: 0.22rem 0; color: var(--ink); text-decoration: none; }
+.dn-experts a:hover .dn-nav-label { text-decoration: underline; text-decoration-color: var(--dn-c); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.dn-meter { margin-left: auto; font-size: 0.72rem; color: var(--ink-dim); font-variant-numeric: tabular-nums; }
+/* An expert's square is hollow until all of its regions have resolved. */
+html.dn-live .dn-experts a:not([data-dn-done]) .dn-sq { background: none; box-shadow: inset 0 0 0 1.5px var(--dn-c); }
+
+/* ---------- about ---------- */
+.dn-hero { display: grid; grid-template-columns: minmax(0, 1fr) 9rem; gap: 1.5rem 2.4rem; align-items: start; margin-bottom: 2.2rem; }
+.dn-name { margin: 0 0 0.7rem; font-family: var(--font-display); font-size: clamp(2.1rem, 5.2vw, 3.3rem); line-height: 1.04; letter-spacing: -0.025em; }
+.dn-tagline { margin: 0 0 1.7rem; font-size: 0.76rem; letter-spacing: 0.14em; text-transform: uppercase; color: var(--ink-dim); }
+.dn-quote { margin: 0; padding-left: 1rem; border-left: 3px solid var(--dn-c); font-family: var(--font-read); font-size: 1.14rem; font-style: italic; line-height: 1.5; color: var(--ink-dim); }
+.dn-avatar { margin: 0; }
+.dn-avatar img { display: block; width: 100%; height: auto; border-radius: 3px; }
+.dn-avatar figcaption { margin-top: 0.55rem; font-size: 0.66rem; line-height: 1.4; color: var(--ink-dim); }
+.dn-bio p { max-width: 64ch; margin: 0 0 1.1rem; font-family: var(--font-read); font-size: 1.12rem; line-height: 1.66; }
+.dn-links { display: flex; flex-wrap: wrap; gap: 0.35rem 1.2rem; margin: 1.5rem 0 0; font-size: 0.82rem; }
+.dn-links a { color: var(--ink); text-decoration-color: var(--dn-c); text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.dn-links a:hover { color: var(--link); }
+
+/* ---------- publications (PaperItem.astro, restyled for this page) ---------- */
+.dn-paper-tools { display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center; margin: 0 0 1.8rem; }
+.dn .seg, .dn .search { border-width: 1.5px; }
+.dn .search { background: none; }
+.dn .year { margin: 2.2rem 0 1.1rem; }
+.dn-paper { margin: 0 0 1.8rem; }
+.dn [data-dn-region]:has(> .paper[hidden]) { display: none; }
+.dn .paper { margin: 0; padding: 0; border-left: 0; }
+.dn .paper.is-flash { background: color-mix(in srgb, var(--brand) 13%, transparent); box-shadow: 0 0 0 0.5rem color-mix(in srgb, var(--brand) 13%, transparent); }
+.dn .paper-title { font-family: var(--font-read); font-size: 1.16rem; font-weight: 600; line-height: 1.35; }
+.dn .paper-authors { margin-top: 0.3rem; }
+.dn .paper-panel p { font-family: var(--font-read); font-size: 1rem; line-height: 1.6; }
+.dn .pill { background: none; }
+.dn .pill:hover, .dn .pill[aria-expanded='true'] { background: var(--ink); color: var(--dn-bg); }
+
+/* ---------- projects ---------- */
+.dn-project { display: grid; grid-template-columns: 6.5rem minmax(0, 1fr); gap: 0.3rem 1.4rem; padding: 1.3rem 0; border-top: 1px solid var(--line-soft); scroll-margin-top: 1.5rem; }
+.dn-project:last-child { padding-bottom: 0; }
+.dn-project-when { margin: 0.5rem 0 0; font-size: 0.72rem; color: var(--ink-dim); }
+.dn-project-name { display: inline; margin: 0 0.6rem 0 0; font-family: var(--font-display); font-size: 1.45rem; line-height: 1.2; letter-spacing: -0.01em; }
+.dn-project-tag { display: inline; margin: 0; font-size: 0.82rem; color: var(--ink-dim); }
+.dn-project-role { margin: 0.35rem 0 0.7rem; font-size: 0.68rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim); }
+.dn-project-desc { max-width: 60ch; margin: 0; font-family: var(--font-read); font-size: 1.04rem; line-height: 1.6; }
+.dn-project .dn-links { margin-top: 0.8rem; font-size: 0.78rem; }
+
+/* ---------- blog ---------- */
+.dn-blog-intro { margin: 0 0 1.2rem; }
+.dn-blog-name { margin: 0; font-family: var(--font-read); font-size: 2rem; font-style: italic; line-height: 1.2; }
+.dn-blog-desc { margin: 0.2rem 0 0; font-size: 0.82rem; color: var(--ink-dim); }
+.dn-posts { margin: 0; padding: 0; list-style: none; }
+.dn-post { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 0.2rem 1rem; align-items: baseline; padding: 0.95rem 0; border-top: 1px solid var(--line-soft); }
+.dn-post-title { font-family: var(--font-read); font-size: 1.3rem; font-weight: 600; line-height: 1.3; color: var(--ink); text-decoration: none; }
+.dn-post-title:hover { text-decoration: underline; text-decoration-color: var(--dn-c); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+.dn-post-date { font-size: 0.76rem; color: var(--ink-dim); white-space: nowrap; }
+.dn-post-tags { grid-column: 1 / -1; font-size: 0.72rem; color: var(--ink-dim); white-space: pre; }
+
+/* ---------- contact ---------- */
+.dn-contact { margin: 0; }
+.dn-contact > div { display: grid; grid-template-columns: 8.5rem minmax(0, 1fr); gap: 0.8rem; align-items: baseline; padding: 0.7rem 0; border-top: 1px solid var(--line-soft); }
+.dn-contact dt { font-size: 0.7rem; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-dim); }
+.dn-contact dd { margin: 0; overflow-wrap: anywhere; }
+
+.dn-foot { padding-top: 1.2rem; border-top: 1px solid var(--line-soft); font-size: 0.74rem; color: var(--ink-dim); }
+.dn-foot p { max-width: 62ch; margin: 0 0 0.6rem; }
+
+/* ---------- the noise ----------
+   A region is real text. While it is unresolved, two layers are drawn over it:
+   ::before covers it with the paper colour and blurs what is underneath (signal fading out),
+   ::after is the grain. The page script sets --dn-veil, --dn-grain and --dn-blur per region
+   and removes .is-noisy once the region reaches t = 0, so a resolved page carries no layers. */
+.dn [data-dn-region] { position: relative; isolation: isolate; }
+/* The layers reach a little past a region's box. Rows of a ruled list carry their own padding, so
+   there the layers pull in instead: neighbours never overlap and the rules between them stay visible. */
+.dn-project, .dn-post, .dn-contact > div { --dn-reach-y: -0.4rem; }
+html.dn-pending .dn [data-dn-region] { opacity: 0; }
+html.dn-live .dn [data-dn-region].is-noisy::before,
+html.dn-live .dn [data-dn-region].is-noisy::after { content: ''; position: absolute; inset: calc(-1 * var(--dn-reach-y, 0.3rem)) -0.55rem; pointer-events: none; }
+html.dn-live .dn [data-dn-region].is-noisy::before {
+  z-index: 1;
+  background: color-mix(in srgb, var(--dn-bg) calc(var(--dn-veil, 1) * 100%), transparent);
+  -webkit-backdrop-filter: blur(calc(var(--dn-blur, 0) * 1px));
+  backdrop-filter: blur(calc(var(--dn-blur, 0) * 1px));
+}
+html.dn-live .dn [data-dn-region].is-noisy::after {
+  z-index: 2;
+  background-image: var(--dn-tile, none);
+  background-size: var(--dn-tile-px) var(--dn-tile-px);
+  image-rendering: pixelated;
+  opacity: var(--dn-grain, 1);
+  animation: dn-boil 0.54s steps(1, end) infinite paused;
+  animation-delay: var(--dn-phase, 0s);
+}
+/* Only regions that have been on screen animate; the ones still waiting below hold still. */
+html.dn-live .dn [data-dn-region].is-noisy.is-seen::after { animation-play-state: running; }
+/* The grain "boils": it jumps to a new offset a few times a second (offsets are whole grain pixels). */
+@keyframes dn-boil {
+  0% { background-position: 0 0; }
+  16.6% { background-position: 63px -27px; }
+  33.3% { background-position: -42px 81px; }
+  50% { background-position: 117px 45px; }
+  66.6% { background-position: -93px -66px; }
+  83.3% { background-position: 21px 132px; }
+}
+
+/* ---------- small screens: the panel goes on top, the scrubber becomes a bar at the bottom ---------- */
+@media (max-width: 860px) {
+  /* Keep whatever the browser scrolls to (a focused link, an anchor) clear of the fixed bar. */
+  html.dn-live:has(> .dn) { scroll-padding-bottom: 4.5rem; }
+  .dn-layout { grid-template-columns: minmax(0, 1fr); padding: 1.1rem 1.15rem 7rem; }
+  .dn-panel { position: static; display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.1rem; margin-bottom: 2.2rem; }
+  .dn-mark { margin-right: auto; }
+  .dn-experts { order: 3; flex-basis: 100%; }
+  .dn-experts .dn-cap, .dn-meter, .dn-theme .dn-btn-text { display: none !important; }
+  .dn-experts ol { display: flex; flex-wrap: wrap; gap: 0.1rem 1rem; margin: 0; }
+  html.dn-live .dn-sampler {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+    display: flex; align-items: center; gap: 0.8rem;
+    padding: 0.55rem 1.15rem calc(0.55rem + env(safe-area-inset-bottom, 0px));
+    background: var(--dn-bg); border-top: 2px solid var(--ink);
+  }
+  .dn-sampler .dn-cap, .dn-scale, .dn-seed, .dn-sampler .dn-btn-text { display: none; }
+  .dn-readout { flex: none; font-size: 0.95rem; letter-spacing: 0; }
+  .dn-slider { flex: 1; min-width: 0; height: 2rem; }
+  .dn-sampler-foot { margin: 0; }
+  .dn-hero { grid-template-columns: minmax(0, 1fr); margin-bottom: 1.8rem; }
+  .dn-avatar { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.9rem; align-items: end; }
+  .dn-avatar figcaption { margin: 0; }
+  .dn-project { grid-template-columns: minmax(0, 1fr); }
+  .dn-project-when { margin: 0; }
+  .dn-contact > div { grid-template-columns: minmax(0, 1fr); gap: 0.1rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:has(> .dn) { scroll-behavior: auto; }
+  .dn [data-dn-region]::before, .dn [data-dn-region]::after { display: none !important; }
+  .dn-again { transition: none; }
+}
+
+@media print {
+  .dn-panel, .dn-again, .dn-skip { display: none !important; }
+  .dn-layout { display: block; padding: 0; }
+  .dn [data-dn-region] { opacity: 1 !important; }
+  .dn [data-dn-region]::before, .dn [data-dn-region]::after { display: none !important; }
+}
