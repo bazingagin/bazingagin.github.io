@@ -1,17 +1,32 @@
 ---
-// The Google Analytics 4 tag, for a page's <head>. It is only written into the built
-// site (not on the local development server, so working on the site is not counted),
-// and only when a measurement ID is configured in src/data/analytics.ts.
-import { GA4_MEASUREMENT_ID } from '../data/analytics';
-import { measurementId } from '../lib/analytics';
+// Google's tag, for a page's <head>. It is only written into the built site (not on
+// the local development server, so working on the site is not counted), and only when
+// an ID is configured in src/data/analytics.ts.
+//
+// The two forms below are Google's own install snippets, kept as Google writes them:
+// the first is what "Set up the Google tag" gives today (no `config` command: the
+// tag's settings live on Google's side), the second is the older form for a bare
+// Google Analytics measurement ID.
+import { GOOGLE_TAG_ID } from '../data/analytics';
+import { googleTag } from '../lib/analytics';
 
-const id = measurementId(GA4_MEASUREMENT_ID);
+const tag = googleTag(GOOGLE_TAG_ID);
 const published = import.meta.env.PROD;
 ---
-{id && published && (
+{tag && published && tag.kind === 'container' && (
   <Fragment>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${id}`}></script>
-    <script is:inline define:vars={{ id }}>
+    <script is:inline async src={`https://www.googletagmanager.com/gtm.js?id=${tag.id}`}></script>
+    <script is:inline>
+      window.dataLayer = window.dataLayer || [];
+      function gtag(){dataLayer.push(arguments);}
+      gtag('js', new Date());
+    </script>
+  </Fragment>
+)}
+{tag && published && tag.kind === 'measurement' && (
+  <Fragment>
+    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${tag.id}`}></script>
+    <script is:inline define:vars={{ id: tag.id }}>
       window.dataLayer = window.dataLayer || [];
       window.gtag = function () {
         window.dataLayer.push(arguments);
