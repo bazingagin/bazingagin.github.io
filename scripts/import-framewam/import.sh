@@ -56,7 +56,9 @@ python3 -I "$here/scope_css.py" "$bundle/index.html" "$extras"
 python3 -I "$here/port_script.py" "$bundle/index.html" "$extras/bundle-script.js"
 mkdir -p "$assets/media" "$assets/data"
 # The bundle's files replace the ones here: a file the new version no longer has is removed.
-rsync --archive --delete --exclude '.DS_Store' "$bundle/media/" "$assets/media/"
+# The bundle's own demo video is not copied: the post on the site shows the owner's newer
+# one in its place (site-edits.json), which is kept in public/assets/framewam/site/.
+rsync --archive --delete --exclude '.DS_Store' --exclude 'demo_diverse_keys_15s*' "$bundle/media/" "$assets/media/"
 rsync --archive --delete --exclude '.DS_Store' "$bundle/data/" "$assets/data/"
 cp "$work/framewam.md" "$post"
 echo "Imported. Now check src/data/dial-levels.ts against the post's headings, then run the tests and the type check."

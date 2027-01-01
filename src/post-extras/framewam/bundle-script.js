@@ -3,6 +3,9 @@
 // same here. It is plain JavaScript on purpose: keeping it close to the original lets a
 // new version of the bundle be compared line by line.
 //
+// Figure numbers in this file are the bundle's (0, 3 and 5). The post on the site
+// numbers the same figures 1, 2 and 3 (scripts/import-framewam/site-edits.json).
+//
 // What differs from the original (each place is marked "site:"):
 //   1. It is a function that is called once the post's data has loaded, instead of
 //      running by itself (src/post-extras/framewam/start.ts calls it).
@@ -16,6 +19,8 @@
 //      browser's own shortcuts (select all, back, save) keep working over Figure 5.
 //   6. The standalone page's light/dark button is gone: the site has its own, and the
 //      figures follow it through the stylesheet.
+//   7. The "Direct: WebM · MP4" links under the videos are not on the site (site-edits.json
+//      takes them out of the post), so the video switcher does not update them.
 //
 // Generated from the bundle's index.html. To take a new version, regenerate it.
 
@@ -260,8 +265,7 @@ export function startFramewam(assetBase) {
       vid.poster = asset(`media/sidebyside_4way_${slug}_cfg3_poster.png`); // site: asset()
       document.getElementById("exp3SrcWebm").src = webm;
       document.getElementById("exp3SrcMp4").src = mp4;
-      document.getElementById("exp3LinkWebm").href = webm;
-      document.getElementById("exp3LinkMp4").href = mp4;
+      // site: the direct links under the video are not on the site, so there are none to update.
       document.getElementById("exp3SheetImg").src = asset(`media/contact_4row_${slug}_cfg3.png`); // site: asset()
       vid.load();
     });

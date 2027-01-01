@@ -13,6 +13,9 @@ HEADER = '''// The FrameWAM post's interactive figures. This is the script of th
 // same here. It is plain JavaScript on purpose: keeping it close to the original lets a
 // new version of the bundle be compared line by line.
 //
+// Figure numbers in this file are the bundle's (0, 3 and 5). The post on the site
+// numbers the same figures 1, 2 and 3 (scripts/import-framewam/site-edits.json).
+//
 // What differs from the original (each place is marked "site:"):
 //   1. It is a function that is called once the post's data has loaded, instead of
 //      running by itself (src/post-extras/framewam/start.ts calls it).
@@ -26,6 +29,8 @@ HEADER = '''// The FrameWAM post's interactive figures. This is the script of th
 //      browser's own shortcuts (select all, back, save) keep working over Figure 5.
 //   6. The standalone page's light/dark button is gone: the site has its own, and the
 //      figures follow it through the stylesheet.
+//   7. The "Direct: WebM · MP4" links under the videos are not on the site (site-edits.json
+//      takes them out of the post), so the video switcher does not update them.
 //
 // Generated from the bundle's index.html. To take a new version, regenerate it.
 
@@ -37,7 +42,7 @@ HEADER = '''// The FrameWAM post's interactive figures. This is the script of th
 # How many places in the script set the address of a file (an image's src, a video's
 # poster, a link's href). Each was checked to go through asset(); a new one must be too.
 FILE_ADDRESSES = re.compile(r"\.(src|poster|href) = ")
-KNOWN_FILE_ADDRESSES = 9
+KNOWN_FILE_ADDRESSES = 7
 
 CHANGES = [
     ("(function () {\n"
@@ -74,11 +79,13 @@ CHANGES = [
      '    // site: shortcuts with a modifier key belong to the browser.\n'
      '    if (e.metaKey || e.ctrlKey || e.altKey) return;\n'
      '    const rect = document.getElementById("inspectorCard").getBoundingClientRect();\n    if (rect.bottom < 0 || rect.top > window.innerHeight) return;\n'),
+    ('      document.getElementById("exp3LinkWebm").href = webm;\n      document.getElementById("exp3LinkMp4").href = mp4;\n',
+     '      // site: the direct links under the video are not on the site, so there are none to update.\n'),
     ("  setOverlay(true);\n})();\n", "  setOverlay(true);\n}\n"),
 ]
 
 
-def main():
+def main() -> None:
     source = open(sys.argv[1], encoding="utf-8").read()
     start = source.index("<script>\n", source.index('<script src="data/inspector_data.js">')) + len("<script>\n")
     script = source[start: source.index("</script>", start)]

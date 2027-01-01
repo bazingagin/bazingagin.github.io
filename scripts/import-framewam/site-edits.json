@@ -19,18 +19,18 @@
     "before": "Reading recent papers on"
   },
   {
-    "why": "The owner asked for the stability plots of framewam-stability-plots-editable.zip where the post describes the crash (2027-01-01). The picture is that zip's plot1_full_run_2k_90k.svg, recoloured with scripts/import-framewam/restyle_plot.py; the caption uses the plot's own labels.",
-    "insert": "<div class=\"fw\">\n<figure>\n  <img class=\"illus-img\" src=\"/assets/framewam/site/stability_full_run_2k_90k.svg\" alt=\"Two-panel chart over training steps 2k to 90k: gradient norm on a log scale and training loss, for the run with no protection and the run with bias-free RoPE and QK-Clip\" />\n  <figcaption><strong>Silent late-training instability (full run, steps 2k–90k):</strong> the same 130M Flat model with no protection (biased QKV; crashed at 83.7k) and with bias-free RoPE + QK-Clip (0 clips, 0 skips). (Left) Gradient norm on a log scale: a ~75× surge after the learning rate had already decayed 77%. (Right) Training loss over the same steps: it looks flat right up to the crash.</figcaption>\n</figure>\n</div>",
+    "why": "The owner asked for the stability plots of framewam-stability-plots-editable.zip where the post describes the crash (2027-01-01). The picture is that zip's plot1_full_run_2k_90k.svg, recoloured with scripts/import-framewam/restyle_plot.py; the caption uses the plot's own labels. Caption loosened with the owner (2027-01-01): fewer exact figures, and \"x\" as in the rest of the post.",
+    "insert": "<div class=\"fw\">\n<figure>\n  <img class=\"illus-img\" src=\"/assets/framewam/site/stability_full_run_2k_90k.svg\" alt=\"Two-panel chart over training steps 2k to 90k: gradient norm on a log scale and training loss, for the run with no protection and the run with bias-free RoPE and QK-Clip\" />\n  <figcaption><strong>Silent late-training instability (full run, steps 2k–90k):</strong> the same 130M Flat model with no protection (biased QKV; crashed near step 84k) and with bias-free RoPE + QK-Clip (0 clips, 0 skips). (Left) Gradient norm on a log scale: a ~75x surge after the learning rate had already decayed by about three quarters. (Right) Training loss over the same steps: it looks flat right up to the crash.</figcaption>\n</figure>\n</div>",
     "before": "Probing the raw attention logits inside those unprotected runs"
   },
   {
-    "why": "The owner asked for the stability plots of framewam-stability-plots-editable.zip where the post describes the crash (2027-01-01). The picture is that zip's plot2_crash_zoom_78k_84k.svg, recoloured with scripts/import-framewam/restyle_plot.py; the caption uses the plot's own labels.",
-    "insert": "<div class=\"fw\">\n<figure>\n  <img class=\"illus-img\" src=\"/assets/framewam/site/stability_crash_zoom_78k_84k.svg\" alt=\"Two-panel chart zoomed to training steps 78k to 84k: gradient norm on a log scale and training loss, for the run with no protection and the run with bias-free RoPE and QK-Clip\" />\n  <figcaption><strong>Crash zoom (steps 78k–84k):</strong> (Left) The gradient norm doubles every ~150 steps; guard skips start at 83.5k and the run hard-stops at 83.7k with 200/200 updates skipped. (Right) The training loss barely ticks up (0.017 → 0.025) during the entire 75× gradient surge.</figcaption>\n</figure>\n</div>",
+    "why": "The owner asked for the stability plots of framewam-stability-plots-editable.zip where the post describes the crash (2027-01-01). The picture is that zip's plot2_crash_zoom_78k_84k.svg, recoloured with scripts/import-framewam/restyle_plot.py; the caption uses the plot's own labels. Caption loosened with the owner (2027-01-01): fewer exact figures, and \"x\" as in the rest of the post.",
+    "insert": "<div class=\"fw\">\n<figure>\n  <img class=\"illus-img\" src=\"/assets/framewam/site/stability_crash_zoom_78k_84k.svg\" alt=\"Two-panel chart zoomed to training steps 78k to 84k: gradient norm on a log scale and training loss, for the run with no protection and the run with bias-free RoPE and QK-Clip\" />\n  <figcaption><strong>Crash zoom (steps 78k–84k):</strong> (Left) The gradient norm doubles every ~150 steps; the guard starts skipping updates just before step 84k, and the run hard-stops once every update is being skipped. (Right) The training loss barely ticks up during the entire 75x gradient surge.</figcaption>\n</figure>\n</div>",
     "before": "Probing the raw attention logits inside those unprotected runs"
   },
   {
-    "why": "The owner's acknowledgement, in their words (2027-01-01). It closes the post's text, just above Footnotes and Reference: those two sections are folded away below the dial's last setting, so a line after them would be hidden from most readers.",
-    "insert": "<p><strong>Acknowledgements:</strong> Thanks to @mdvillagra24 for collecting the gameplay data, and to Bagel Labs for the compute used to run these experiments.</p>",
+    "why": "The owner's acknowledgement, in their words (2027-01-01). It closes the post's text, just above Footnotes and Reference: those two sections are folded away below the dial's last setting, so a line after them would be hidden from most readers. Reworded by the owner (2027-01-01).",
+    "insert": "<p><strong>Acknowledgements:</strong> Thanks to Marcos (@mdvillagra24) for collecting the gameplay data, and to Bagel Labs (@bageldotcom) for the resources and freedom to run these experiments!</p>",
     "before": "## Footnotes"
   },
   {
@@ -39,8 +39,142 @@
     "to": "<p>\n  Hosting a public GPU server for every concurrent reader is expensive, so I pre-rendered both 72-frame rollouts and 5-direction counterfactual branches from the exact same starting frame in one scene across our three models (<strong>Axial · 215M</strong>, <strong>Flat · 130M</strong>, and <strong>Axial · 130M</strong>). Use <a class=\"fig-ref\" href=\"#fig5\">Figure 5</a> below to step through where rollouts hold up versus break down — for example, in 5-Direction mode, pressing <strong>Up</strong> follows the open dirt corridor cleanly, while holding <strong>Left</strong> into the impassable cliff wall forces the 130M models to phase through the cliff and hallucinate a new room.\n</p>"
   },
   {
-    "why": "The owner's memory figures (2027-01-01), added right after the KV cache comparison: peak VRAM of cached 130M Axial inference and of training per GPU. The numbers are the owner's own; the bundle does not state them.",
+    "why": "The owner's memory figures (2027-01-01), added right after the KV cache comparison: peak VRAM of cached 130M Axial inference and of training per GPU. The numbers are the owner's own; the bundle does not state them. Units are written the plain way (GB, MB), as the owner asked for the whole post (2027-01-01). The added memory sentence was taken out again (2027-01-01): the new Section 4 says it plainly. What is left of this entry is the plain unit (MB).",
     "from": "<p>\n  When I compared both architectures cleanly at the exact same 130M parameter budget (matched per-frame conditioning, fast attention kernels, and exact context KV caching), the engineering tradeoff became crisp: Axial trains about <strong>1.4x faster</strong>, runs <strong>2.3x–3x faster</strong> at cached inference, and uses <strong>half the KV cache</strong> (252 vs. 504 MiB), at roughly the same training memory.\n</p>",
-    "to": "<p>\n  When I compared both architectures cleanly at the exact same 130M parameter budget (matched per-frame conditioning, fast attention kernels, and exact context KV caching), the engineering tradeoff became crisp: Axial trains about <strong>1.4x faster</strong>, runs <strong>2.3x–3x faster</strong> at cached inference, and uses <strong>half the KV cache</strong> (252 vs. 504 MiB), at roughly the same training memory. Cached 130M Axial inference takes only <strong>1.56 GiB</strong> of allocated VRAM, and training fits in <strong>~14–17 GiB per GPU</strong>.\n</p>"
+    "to": "<p>\n  When I compared both architectures cleanly at the exact same 130M parameter budget (matched per-frame conditioning, fast attention kernels, and exact context KV caching), the engineering tradeoff became crisp: Axial trains about <strong>1.4x faster</strong>, runs <strong>2.3x–3x faster</strong> at cached inference, and uses <strong>half the KV cache</strong> (252 vs. 504 MB), at roughly the same training memory.\n</p>"
+  },
+  {
+    "why": "The owner's new section on inference speed (2027-01-01; framewam-section4-inference-pack2.zip, the second and plainer version, with a few wordings corrected afterwards; the file's own note lists them). It is Section 4, after the section on Flat vs. Axial attention, as the pack says.",
+    "part": "section4-inference.html",
+    "before": "## 4. Two Data Traps When Mixing Web Video and Exact Actions"
+  },
+  {
+    "why": "The new Section 4 (inference speed) comes before this section, so it is now Section 5.",
+    "from": "## 4. Two Data Traps When Mixing Web Video and Exact Actions",
+    "to": "## 5. Two Data Traps When Mixing Web Video and Exact Actions"
+  },
+  {
+    "why": "The new Section 4 (inference speed) comes before this section, so it is now Section 6.",
+    "from": "## 5. Inspecting Rollout Failure Modes — and Lessons for Robotics",
+    "to": "## 6. Inspecting Rollout Failure Modes — and Lessons for Robotics"
+  },
+  {
+    "why": "The owner's new demo video (2027-01-01; framewam_v2_52s_diverse_keys_4x.mp4, 52 seconds) in place of the bundle's 15-second one; its web copies are in public/assets/framewam/site/. The caption is the owner's own (2027-01-01), tidied, with the video's real length and the section numbers as they are after the new Section 4; it has no direct links (the owner wants none under any video).",
+    "from": "<div class=\"fw\">\n<figure>\n  <video controls playsinline muted loop preload=\"metadata\" poster=\"/assets/framewam/media/demo_diverse_keys_15s_poster.png\">\n    <source src=\"/assets/framewam/media/demo_diverse_keys_15s.webm\" type=\"video/webm\" />\n    <source src=\"/assets/framewam/media/demo_diverse_keys_15s.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption><strong>Selected 15-second showcase (215M WAM + 26.5M display upscaler):</strong> curated strong starts with on-screen action indicators. Unedited failure modes are shown in Sections 4 and 5.\n    <span class=\"video-links\">Direct: <a href=\"/assets/framewam/media/demo_diverse_keys_15s.webm\" target=\"_blank\">WebM</a> · <a href=\"/assets/framewam/media/demo_diverse_keys_15s.mp4\" target=\"_blank\">MP4</a></span>\n  </figcaption>\n</figure>\n</div>",
+    "to": "<div class=\"fw\">\n<figure>\n  <video controls playsinline muted loop preload=\"metadata\" poster=\"/assets/framewam/site/demo_v2_52s_diverse_keys_poster.png\">\n    <source src=\"/assets/framewam/site/demo_v2_52s_diverse_keys.webm\" type=\"video/webm\" />\n    <source src=\"/assets/framewam/site/demo_v2_52s_diverse_keys.mp4\" type=\"video/mp4\" />\n  </video>\n  <figcaption><strong>Selected 52-second showcase (215M WAM + 26.5M display upscaler):</strong> actions do affect both Link and the background, but the model still misses background details from time to time, even within the 32-frame context window. Failure modes are covered in Sections 5 and 6.</figcaption>\n</figure>\n</div>"
+  },
+  {
+    "why": "The owner wants no direct WebM/MP4 links under any video (2027-01-01).",
+    "cut": "<span class=\"video-links\">Direct: <a id=\"exp3LinkWebm\" href=\"/assets/framewam/media/sidebyside_4way_006_emulator_cfg3.webm\" target=\"_blank\">WebM</a> · <a id=\"exp3LinkMp4\" href=\"/assets/framewam/media/sidebyside_4way_006_emulator_cfg3.mp4\" target=\"_blank\">MP4</a></span>"
+  },
+  {
+    "why": "The owner wants no direct WebM/MP4 links under any video (2027-01-01).",
+    "cut": "<span class=\"video-links\"><a href=\"/assets/framewam/media/rollout_006_emulator_hbs.webm\" target=\"_blank\">WebM</a> · <a href=\"/assets/framewam/media/rollout_006_emulator_hbs.mp4\" target=\"_blank\">MP4</a></span>"
+  },
+  {
+    "why": "The owner wants no direct WebM/MP4 links under any video (2027-01-01).",
+    "cut": "<span class=\"video-links\"><a href=\"/assets/framewam/media/rollout_151_web_hbr.webm\" target=\"_blank\">WebM</a> · <a href=\"/assets/framewam/media/rollout_151_web_hbr.mp4\" target=\"_blank\">MP4</a></span>"
+  },
+  {
+    "why": "The owner's revised robotics lessons (2027-01-01), in their words: the first two lessons are one now, and the second is a new one on attention design, with four citations. Four wordings were then corrected with the owner (same day) after a check against the post and the cited papers: what decided stability, RDT-1B's alternating injection, what the attention masks do, and lesson 3 without the two unsupported items.",
+    "from": "<ol>\n  <li><strong>Offline accuracy does not guarantee closed-loop control.</strong> In Zelda, a 10x drop in latent MSE still collapsed into mush in closed-loop rollouts, and a late checkpoint right before divergence looked crisp on one static frame while failing on others. In robotics WAMs, the same gap shows up: offline visual-forecast error can drop sharply while closed-loop task success rate drops. Always test on multi-step closed-loop rollouts, not single-step validation loss alone.</li>\n  <li><strong>Never trust global reconstruction metrics on small task-critical objects.</strong> Whether it is an 8x9 pixel sprite blurred by a video VAE or a robot gripper missing a narrow handle, global MSE hides task-breaking detail loss. Build a visual or behavioral ruler early before scaling compute.</li>\n  <li><strong>Data alignment and conditioning choices matter as much as backbone architecture.</strong> Matching spatial scale across data sources, preserving clean Stay/null action semantics, and keeping normalization scales intact moved closed-loop quality far more than clever auxiliary losses.</li>\n</ol>",
+    "to": "<ol>\n  <li><strong>Offline accuracy does not guarantee closed-loop control — especially on small task-critical objects.</strong> Whether it is a small character sprite blurred by a video VAE in Zelda or a robot gripper missing a narrow handle, global reconstruction loss hides fine detail loss, and offline forecast metrics can improve while closed-loop performance drops. Build a visual or behavioral check early, and always test on multi-step closed-loop rollouts.</li>\n  <li><strong>Attention design quietly decides what a model can copy, control, and generalize.</strong> In FrameWAM, small attention choices — biased QKV projections, a missing normalization scale, or whether shifted motion is reachable in one hop — decided whether runs stayed stable and sprites stayed sharp. Robotics models face the same sensitivity across modalities rather than just space and time: how an action head reads video representations strongly shapes generalization even when the visual features look equally good (WAMU<a class=\"cite-ref\" href=\"#ref-16\">[16]</a>), dense camera tokens tend to overshadow language instructions unless image and text conditions are injected in alternating layers (RDT-1B<a class=\"cite-ref\" href=\"#ref-17\">[17]</a>), and structured attention masks decide which of vision, language, state, future frames, and action chunks can read which ($\\pi_0$<a class=\"cite-ref\" href=\"#ref-18\">[18]</a>, Next-WAM<a class=\"cite-ref\" href=\"#ref-19\">[19]</a>).</li>\n  <li><strong>Data alignment and conditioning choices matter as much as backbone architecture.</strong> Matching spatial scale across data sources and preserving clean Stay/null action semantics both moved closed-loop quality.</li>\n</ol>"
+  },
+  {
+    "why": "References [16]-[19] for the owner's revised robotics lessons (2027-01-01). The whole list is matched on purpose: if the bundle gains a reference of its own, the numbers have to be looked at again.",
+    "from": "<div class=\"fw\">\n<ol class=\"refs-list\">\n  <li id=\"ref-1\">Weijie Kong et al. <em>HunyuanVideo: A Systematic Framework For Large Video Generative Models.</em> <a href=\"https://arxiv.org/abs/2412.03603\" target=\"_blank\" rel=\"noopener\">arXiv:2412.03603</a>, 2024.</li>\n  <li id=\"ref-2\">Boyuan Chen, Diego Martí Monsó, Yilun Du, Max Simchowitz, Russ Tedrake, and Vincent Sitzmann. <em>Diffusion Forcing: Next-token Prediction Meets Full-Sequence Diffusion.</em> NeurIPS 2024 (<a href=\"https://arxiv.org/abs/2407.01392\" target=\"_blank\" rel=\"noopener\">arXiv:2407.01392</a>).</li>\n  <li id=\"ref-3\">Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. <em>Flow Matching for Generative Modeling.</em> ICLR 2023 (<a href=\"https://arxiv.org/abs/2210.02747\" target=\"_blank\" rel=\"noopener\">arXiv:2210.02747</a>).</li>\n  <li id=\"ref-4\">Eloi Alonso, Adam Jelley, Vincent Micheli, Anssi Kanervisto, Amos Storkey, Tim Pearce, and François Fleuret. <em>Diffusion for World Modeling: Visual Details Matter in Atari (DIAMOND).</em> NeurIPS 2024 (<a href=\"https://arxiv.org/abs/2405.12399\" target=\"_blank\" rel=\"noopener\">arXiv:2405.12399</a>).</li>\n  <li id=\"ref-5\">William Peebles and Saining Xie. <em>Scalable Diffusion Models with Transformers (DiT).</em> ICCV 2023 (<a href=\"https://arxiv.org/abs/2212.09748\" target=\"_blank\" rel=\"noopener\">arXiv:2212.09748</a>).</li>\n  <li id=\"ref-6\">Alex Henry, Prudhvi Raj Dachapally, Shubham Pawar, and Yuxuan Chen. <em>Query-Key Normalization for Transformers.</em> EMNLP Findings 2020 (<a href=\"https://arxiv.org/abs/2010.04245\" target=\"_blank\" rel=\"noopener\">arXiv:2010.04245</a>); and Mostafa Dehghani et al., <em>Scaling Vision Transformers to 22 Billion Parameters</em>, ICML 2023 (<a href=\"https://arxiv.org/abs/2302.05442\" target=\"_blank\" rel=\"noopener\">arXiv:2302.05442</a>).</li>\n  <li id=\"ref-7\">Patrick Esser et al. <em>Scaling Rectified Flow Transformers for High-Resolution Image Synthesis (Stable Diffusion 3).</em> ICML 2024 (<a href=\"https://arxiv.org/abs/2403.03206\" target=\"_blank\" rel=\"noopener\">arXiv:2403.03206</a>).</li>\n  <li id=\"ref-8\">Black Forest Labs. <em>Announcing Black Forest Labs (FLUX.1).</em> 2024 (<a href=\"https://blackforestlabs.ai/announcing-black-forest-labs/\" target=\"_blank\" rel=\"noopener\">blackforestlabs.ai</a>).</li>\n  <li id=\"ref-9\">Wan Team (Alibaba Group). <em>Wan: Open and Advanced Large-Scale Video Generative Models (Wan 2.1).</em> <a href=\"https://arxiv.org/abs/2503.20314\" target=\"_blank\" rel=\"noopener\">arXiv:2503.20314</a>, 2025.</li>\n  <li id=\"ref-10\">Jianlin Su, Yu Lu, Shengfeng Pan, Ahmed Murtadha, Bo Wen, and Yunfeng Liu. <em>RoFormer: Enhanced Transformer with Rotary Position Embedding.</em> <a href=\"https://arxiv.org/abs/2104.09864\" target=\"_blank\" rel=\"noopener\">arXiv:2104.09864</a>, 2021.</li>\n  <li id=\"ref-11\">Kimi Team (Moonshot AI). <em>Kimi K2: Open Agentic Intelligence (MuonClip / QK-Clip).</em> <a href=\"https://arxiv.org/abs/2507.20534\" target=\"_blank\" rel=\"noopener\">arXiv:2507.20534</a>, 2025.</li>\n  <li id=\"ref-12\">Jonathan Ho, Nal Kalchbrenner, Dirk Weissenborn, and Tim Salimans. <em>Axial Attention in Multidimensional Transformers.</em> <a href=\"https://arxiv.org/abs/1912.12180\" target=\"_blank\" rel=\"noopener\">arXiv:1912.12180</a>, 2019; and Gedas Bertasius, Heng Wang, and Lorenzo Torresani, <em>Is Space-Time Attention All You Need for Video Understanding? (TimeSformer)</em>, ICML 2021 (<a href=\"https://arxiv.org/abs/2102.05095\" target=\"_blank\" rel=\"noopener\">arXiv:2102.05095</a>).</li>\n  <li id=\"ref-13\">Jonathan Ho and Tim Salimans. <em>Classifier-Free Diffusion Guidance.</em> <a href=\"https://arxiv.org/abs/2207.12598\" target=\"_blank\" rel=\"noopener\">arXiv:2207.12598</a>, 2022.</li>\n  <li id=\"ref-14\">Bowen Baker et al. <em>Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos.</em> NeurIPS 2022 (<a href=\"https://arxiv.org/abs/2206.11795\" target=\"_blank\" rel=\"noopener\">arXiv:2206.11795</a>).</li>\n  <li id=\"ref-15\">Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. <em>Efficient Streaming Language Models with Attention Sinks (StreamingLLM).</em> ICLR 2024 (<a href=\"https://arxiv.org/abs/2309.17453\" target=\"_blank\" rel=\"noopener\">arXiv:2309.17453</a>).</li>\n</ol>\n</div>",
+    "to": "<div class=\"fw\">\n<ol class=\"refs-list\">\n  <li id=\"ref-1\">Weijie Kong et al. <em>HunyuanVideo: A Systematic Framework For Large Video Generative Models.</em> <a href=\"https://arxiv.org/abs/2412.03603\" target=\"_blank\" rel=\"noopener\">arXiv:2412.03603</a>, 2024.</li>\n  <li id=\"ref-2\">Boyuan Chen, Diego Martí Monsó, Yilun Du, Max Simchowitz, Russ Tedrake, and Vincent Sitzmann. <em>Diffusion Forcing: Next-token Prediction Meets Full-Sequence Diffusion.</em> NeurIPS 2024 (<a href=\"https://arxiv.org/abs/2407.01392\" target=\"_blank\" rel=\"noopener\">arXiv:2407.01392</a>).</li>\n  <li id=\"ref-3\">Yaron Lipman, Ricky T. Q. Chen, Heli Ben-Hamu, Maximilian Nickel, and Matt Le. <em>Flow Matching for Generative Modeling.</em> ICLR 2023 (<a href=\"https://arxiv.org/abs/2210.02747\" target=\"_blank\" rel=\"noopener\">arXiv:2210.02747</a>).</li>\n  <li id=\"ref-4\">Eloi Alonso, Adam Jelley, Vincent Micheli, Anssi Kanervisto, Amos Storkey, Tim Pearce, and François Fleuret. <em>Diffusion for World Modeling: Visual Details Matter in Atari (DIAMOND).</em> NeurIPS 2024 (<a href=\"https://arxiv.org/abs/2405.12399\" target=\"_blank\" rel=\"noopener\">arXiv:2405.12399</a>).</li>\n  <li id=\"ref-5\">William Peebles and Saining Xie. <em>Scalable Diffusion Models with Transformers (DiT).</em> ICCV 2023 (<a href=\"https://arxiv.org/abs/2212.09748\" target=\"_blank\" rel=\"noopener\">arXiv:2212.09748</a>).</li>\n  <li id=\"ref-6\">Alex Henry, Prudhvi Raj Dachapally, Shubham Pawar, and Yuxuan Chen. <em>Query-Key Normalization for Transformers.</em> EMNLP Findings 2020 (<a href=\"https://arxiv.org/abs/2010.04245\" target=\"_blank\" rel=\"noopener\">arXiv:2010.04245</a>); and Mostafa Dehghani et al., <em>Scaling Vision Transformers to 22 Billion Parameters</em>, ICML 2023 (<a href=\"https://arxiv.org/abs/2302.05442\" target=\"_blank\" rel=\"noopener\">arXiv:2302.05442</a>).</li>\n  <li id=\"ref-7\">Patrick Esser et al. <em>Scaling Rectified Flow Transformers for High-Resolution Image Synthesis (Stable Diffusion 3).</em> ICML 2024 (<a href=\"https://arxiv.org/abs/2403.03206\" target=\"_blank\" rel=\"noopener\">arXiv:2403.03206</a>).</li>\n  <li id=\"ref-8\">Black Forest Labs. <em>Announcing Black Forest Labs (FLUX.1).</em> 2024 (<a href=\"https://blackforestlabs.ai/announcing-black-forest-labs/\" target=\"_blank\" rel=\"noopener\">blackforestlabs.ai</a>).</li>\n  <li id=\"ref-9\">Wan Team (Alibaba Group). <em>Wan: Open and Advanced Large-Scale Video Generative Models (Wan 2.1).</em> <a href=\"https://arxiv.org/abs/2503.20314\" target=\"_blank\" rel=\"noopener\">arXiv:2503.20314</a>, 2025.</li>\n  <li id=\"ref-10\">Jianlin Su, Yu Lu, Shengfeng Pan, Ahmed Murtadha, Bo Wen, and Yunfeng Liu. <em>RoFormer: Enhanced Transformer with Rotary Position Embedding.</em> <a href=\"https://arxiv.org/abs/2104.09864\" target=\"_blank\" rel=\"noopener\">arXiv:2104.09864</a>, 2021.</li>\n  <li id=\"ref-11\">Kimi Team (Moonshot AI). <em>Kimi K2: Open Agentic Intelligence (MuonClip / QK-Clip).</em> <a href=\"https://arxiv.org/abs/2507.20534\" target=\"_blank\" rel=\"noopener\">arXiv:2507.20534</a>, 2025.</li>\n  <li id=\"ref-12\">Jonathan Ho, Nal Kalchbrenner, Dirk Weissenborn, and Tim Salimans. <em>Axial Attention in Multidimensional Transformers.</em> <a href=\"https://arxiv.org/abs/1912.12180\" target=\"_blank\" rel=\"noopener\">arXiv:1912.12180</a>, 2019; and Gedas Bertasius, Heng Wang, and Lorenzo Torresani, <em>Is Space-Time Attention All You Need for Video Understanding? (TimeSformer)</em>, ICML 2021 (<a href=\"https://arxiv.org/abs/2102.05095\" target=\"_blank\" rel=\"noopener\">arXiv:2102.05095</a>).</li>\n  <li id=\"ref-13\">Jonathan Ho and Tim Salimans. <em>Classifier-Free Diffusion Guidance.</em> <a href=\"https://arxiv.org/abs/2207.12598\" target=\"_blank\" rel=\"noopener\">arXiv:2207.12598</a>, 2022.</li>\n  <li id=\"ref-14\">Bowen Baker et al. <em>Video PreTraining (VPT): Learning to Act by Watching Unlabeled Online Videos.</em> NeurIPS 2022 (<a href=\"https://arxiv.org/abs/2206.11795\" target=\"_blank\" rel=\"noopener\">arXiv:2206.11795</a>).</li>\n  <li id=\"ref-15\">Guangxuan Xiao, Yuandong Tian, Beidi Chen, Song Han, and Mike Lewis. <em>Efficient Streaming Language Models with Attention Sinks (StreamingLLM).</em> ICLR 2024 (<a href=\"https://arxiv.org/abs/2309.17453\" target=\"_blank\" rel=\"noopener\">arXiv:2309.17453</a>).</li>\n  <li id=\"ref-16\">Lishan Yang et al. <em>WAMU: Understanding How World Action Models Use Video Representations to Generalize.</em> <a href=\"https://arxiv.org/abs/2612.21654\" target=\"_blank\" rel=\"noopener\">arXiv:2612.21654</a>, 2026.</li>\n  <li id=\"ref-17\">Songming Liu et al. <em>RDT-1B: a Diffusion Foundation Model for Bimanual Manipulation.</em> <a href=\"https://arxiv.org/abs/2410.07864\" target=\"_blank\" rel=\"noopener\">arXiv:2410.07864</a>, 2024.</li>\n  <li id=\"ref-18\">Kevin Black et al. <em>$\\pi_0$: A Vision-Language-Action Flow Model for General Robot Control.</em> <a href=\"https://arxiv.org/abs/2410.24164\" target=\"_blank\" rel=\"noopener\">arXiv:2410.24164</a>, 2024.</li>\n  <li id=\"ref-19\">Dongming Wu et al. <em>Next-WAM: Any-to-any World Action Model for Robotic Manipulation.</em> <a href=\"https://arxiv.org/abs/2612.05971\" target=\"_blank\" rel=\"noopener\">arXiv:2612.05971</a>, 2026.</li>\n</ol>\n</div>"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): Section 4 gives about 12x (12.4x for Axial, 12.5x for Flat), at 64 steps and with torch.compile.",
+    "swap": "Encode 32 past frames once · 12.5x faster",
+    "for": "Encode 32 past frames once · ~12x faster"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): as above; the speedup is smaller at fewer steps (5.3x at 8).",
+    "swap": "speeds up both Flat and Axial by 12.5x.",
+    "for": "speeds up both Flat and Axial by about 12x at 64 steps."
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the 2x2 smudge is the native 16x18 sprite divided by 8 (as the figure's caption says), not the 8x9 one.",
+    "swap": "Push that frame through an 8x spatial video VAE",
+    "for": "Push the native frame through an 8x spatial video VAE"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): only the 215M model ran 150k steps; the 130M models ran 90k.",
+    "swap": "(0 clips triggered through 150k steps)",
+    "for": "(0 clips triggered over their full runs)"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the post gives no steering score for Flat; 21/48 to 30/48 is 130M Axial to 215M Axial. The owner chose the wording.",
+    "swap": "to beat 130M Flat in both steering and cached inference speed.",
+    "for": "to steer better than 130M Axial while still running faster than 130M Flat."
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): only the second lesson cites robotics work.",
+    "swap": "yet the same three lessons showed up independently in both:",
+    "for": "yet three lessons carry over to robotics WAMs:"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the demo's caption says background details are sometimes missed even inside the 32-frame window.",
+    "swap": "preserves terrain cleanly while Frame 0 stays inside",
+    "for": "mostly preserves terrain while Frame 0 stays inside"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): grammar.",
+    "swap": "Switching web frames to full-screen shrunk each tile",
+    "for": "Switching web frames to full-screen shrank each tile"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the bundle numbers its figures 0, 3 and 5; the site numbers them 1, 2 and 3, in reading order. The places they are linked by (#fig0, #fig3, #fig5) keep their names, which readers do not see.",
+    "swap": "<span>Figure 0 · How FrameWAM Predicts One Frame</span>",
+    "for": "<span>Figure 1 · How FrameWAM Predicts One Frame</span>"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the bundle numbers its figures 0, 3 and 5; the site numbers them 1, 2 and 3, in reading order. The places they are linked by (#fig0, #fig3, #fig5) keep their names, which readers do not see.",
+    "swap": "aria-label=\"Figure 0 color key\"",
+    "for": "aria-label=\"Figure 1 color key\""
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the bundle numbers its figures 0, 3 and 5; the site numbers them 1, 2 and 3, in reading order. The places they are linked by (#fig0, #fig3, #fig5) keep their names, which readers do not see.",
+    "swap": "the exact same frames (<a class=\"fig-ref\" href=\"#fig3\">Figure 3</a>)",
+    "for": "the exact same frames (<a class=\"fig-ref\" href=\"#fig3\">Figure 2</a>)"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the bundle numbers its figures 0, 3 and 5; the site numbers them 1, 2 and 3, in reading order. The places they are linked by (#fig0, #fig3, #fig5) keep their names, which readers do not see.",
+    "swap": "knowing the new action (<a class=\"fig-ref\" href=\"#fig3\">Figure 3</a>)",
+    "for": "knowing the new action (<a class=\"fig-ref\" href=\"#fig3\">Figure 2</a>)"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the bundle numbers its figures 0, 3 and 5; the site numbers them 1, 2 and 3, in reading order. The places they are linked by (#fig0, #fig3, #fig5) keep their names, which readers do not see.",
+    "swap": "<span>Interactive Figure 3 · Where Attention",
+    "for": "<span>Interactive Figure 2 · Where Attention"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the bundle numbers its figures 0, 3 and 5; the site numbers them 1, 2 and 3, in reading order. The places they are linked by (#fig0, #fig3, #fig5) keep their names, which readers do not see.",
+    "swap": "<a class=\"fig-ref\" href=\"#fig5\">Figure 5</a> below",
+    "for": "<a class=\"fig-ref\" href=\"#fig5\">Figure 3</a> below"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the bundle numbers its figures 0, 3 and 5; the site numbers them 1, 2 and 3, in reading order. The places they are linked by (#fig0, #fig3, #fig5) keep their names, which readers do not see.",
+    "swap": "<span>Interactive Figure 5 · Rollout Failure-Mode",
+    "for": "<span>Interactive Figure 3 · Rollout Failure-Mode"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the list holds nineteen of them.",
+    "from": "## Reference",
+    "to": "## References"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): footnote marks first appeared as 3, 1, 2 (the note on scope opens the post). They are numbered as they appear; this rule keeps doing so if blocks move. It stays after every entry that moves or adds a block.",
+    "renumber": "fn-"
+  },
+  {
+    "why": "Final check with the owner (2027-01-01): the bundle's references were not in order of first citation ([4] came before [2]; [5] and [3] came late), and the site adds four. They are numbered as they are first cited; this rule keeps doing so.",
+    "renumber": "ref-"
+  },
+  {
+    "why": "The owner wants no direct WebM/MP4 links under any video (2027-01-01); the cuts above take out the ones the bundle has now, and this stops an import that brings a new one.",
+    "never": "class=\"video-links\""
   }
 ]

@@ -99,11 +99,11 @@
 }
 
 /* ---------- sizes ---------- */
-/* The selected 15-second demo is 1024x896: at the full width of the text it is taller
+/* The selected demo video is 1024x896: at the full width of the text it is taller
    than most screens. Its card is narrower than the others and centred, so the video is
    shown at about half its size with its caption under it. It opens the post, so it
    leaves no gap above itself. */
-.dl-post .fw > figure:has(> video[poster$='demo_diverse_keys_15s_poster.png']) {
+.dl-post .fw > figure:has(> video[poster$='demo_v2_52s_diverse_keys_poster.png']) {
   max-width: 34rem;
   margin: 0 auto 28px;
 }

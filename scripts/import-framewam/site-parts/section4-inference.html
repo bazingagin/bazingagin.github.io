@@ -1,0 +1,73 @@
+<!-- The section on inference speed (Section 4 of the post on the site), which the bundle
+     does not have. It is the owner's text, in the bundle's own markup: it started as
+     section4_inference_blog_ready.html of framewam-section4-inference-pack2.zip (the second,
+     plainer version). It is NOT a copy of that file any more, so a newer pack must not
+     simply be pasted over it. What differs, each agreed with the owner on 2027-01-01:
+       - the two pictures' addresses (they are in public/assets/framewam/site/, which an
+         import of the bundle does not touch; restyle_plot.py made them);
+       - "a full Axial run finished in roughly 8 hours" and "(~8 hours on 8xA100 for
+         Axial)": the 8 hours is the Axial run, Flat takes longer;
+       - "cut 64-step generation (without guidance)": the 0.45 s is measured at CFG 1,
+         and Section 3 gives 0.68 s for the same model at CFG 3;
+       - "once, plus torch.compile," in the first caption and "KV caching + torch.compile"
+         in the summary: caching alone is about 8x, the 12x needs both;
+       - "6 FPS with guidance on": the 8 FPS above it is without guidance;
+       - "caps speed near 10 FPS" (was "caps full-depth explicit-CFG speed");
+       - the first picture's description: the speedup "from 8 to 64 steps (up to 12x)"
+         (it said 12x across all of them; it is 5.3x at 8 steps).
+     site-edits.json puts the section in before the one on the two data traps and renumbers
+     the two sections after it. To change its wording, change it here and run import.sh. -->
+    <h2 id="inference">4. Making Inference 12x Faster Without Breaking Rollouts</h2>
+
+    <h3 id="inf-intuition">Intuition</h3>
+    <p>
+      So far, most of this post has focused on things that broke. Yet one of the nicest surprises in FrameWAM was how lightweight and fast a pixel world model can become once you respect how it computes.
+    </p>
+    <p>
+      Most recent World Action Model papers make interactive video modeling look like a billion-parameter, multi-hundred-GPU project. In practice, our 130M raw-pixel models only needed about <strong>14 to 18 GB of VRAM per GPU</strong> during training — small enough to fit on a single 24 GB consumer GPU with gradient accumulation — and a full Axial run finished in roughly <strong>8 hours on 8xA100</strong>.
+    </p>
+    <p>
+      Even so, naive inference started out painfully slow. Generating one 64-step frame with our 130M Axial model initially took <strong>5.6 seconds</strong>, nowhere near interactive play. The reason was obvious once we profiled it: on every single denoising step for frame t, the transformer was re-encoding all 32 past context frames from scratch, even though those 32 past frames never change while denoising frame t.
+    </p>
+
+    <h3 id="inf-mechanism">Mechanism: Exact Context Caching, Recursive Checks, and the Context Wall</h3>
+    <p>
+      Because those 32 past frames stay fixed across every denoising step of the current frame, we can encode their keys and values <strong>once</strong> and reuse them across all remaining steps. Pairing that exact context KV cache with torch.compile cut 64-step generation (without guidance) from <strong>5.6 seconds down to 0.45 seconds (12x faster)</strong> on one A100 — and down to about <strong>0.13 seconds (~8 FPS)</strong> at 8 steps — while using <strong>under 2 GB of VRAM</strong>. The same caching trick speeds up equal-size Flat attention by roughly the same 12x factor.
+    </p>
+
+    <figure>
+      <img class="illus-img" src="/assets/framewam/site/fig_inference_speedup.svg" alt="Two-panel inference chart showing the exact KV cache speedup from 8 to 64 steps (up to 12x) and the 86 ms fixed context prepass wall from 8 down to 1 step" />
+      <figcaption><strong>Context KV caching and the next bottleneck:</strong> (A) Encoding the 32 past frames once, plus torch.compile, cuts 64-step 130M Axial latency 12x (5.6 s → 0.45 s) in under 2 GB of VRAM. (B) Even as solver steps drop from 8 down to 1, a fixed ~86 ms context prepass caps speed near 10 FPS.</figcaption>
+    </figure>
+
+    <p>
+      Getting that speedup to stay accurate taught a surprisingly useful lesson: <strong>single-frame checks are not enough for autoregressive world models.</strong> Because every generated frame feeds right back into the 32-frame history, tiny numerical errors compound over time. Checking optimizations over 32-step recursive rollouts caught two tempting shortcuts that looked fine on frame one yet quietly broke longer rollouts:
+    </p>
+    <ul>
+      <li><strong>Low-precision caching drifted over time.</strong> Running the cached model in BF16 looked normal on single-frame previews, yet accumulated noticeable drift over 32 autoregressive steps. Compiled FP32 stayed faithful to full recomputation across long rollouts while keeping the full 12x speedup.</li>
+      <li><strong>Batching CFG drifted; overlapping two streams stayed exact.</strong> Classifier-free guidance<a class="cite-ref" href="#ref-13">[13]</a> runs two passes per step (one conditioned on the action, one unconditional). Packing both into a single batch-2 call changed matrix-multiplication rounding slightly — enough to drift over 32 steps. Running the two single-item passes in parallel on <strong>two CUDA streams</strong> was actually faster (~1.2x speedup for CFG 3) while keeping long rollouts <strong>bit-identical</strong> to running them one after another.</li>
+    </ul>
+
+    <figure>
+      <img class="illus-img" src="/assets/framewam/site/fig_recursive_verification.svg" alt="Two-panel systems chart showing 32-step autoregressive drift gate across FP32, BF16, Batch-2 CFG, and Dual-Stream CFG, plus 64-to-8 distillation adapter placement" />
+      <figcaption><strong>Recursive verification and adapter placement:</strong> (A) Testing over 32 recursive steps catches drift in cached BF16 and batch-2 CFG while qualifying compiled FP32 and bit-identical dual-stream CFG. (B) In 64→8 distillation, placing small adapters inside the target-frame blocks cuts rollout error by about a third, whereas an output-only adapter makes rollouts worse.</figcaption>
+    </figure>
+
+    <p>
+      With caching solved, we also tested distilling 64 denoising steps down to 8. Full-model distillation failed, and attaching an adapter only at the output repeated our Section 1 lesson: 1-step loss improved slightly while multi-step rollouts got worse. Putting a handful of tiny residual adapters inside the <strong>target-frame blocks</strong> (while keeping the 32-frame context prepass frozen) worked much better, cutting 8-step rollout error by about a third and reaching roughly <strong>6 FPS</strong> with guidance on — a promising step toward real time, though still short of matching full 64-step quality.
+    </p>
+    <p>
+      Timing the model all the way down from 8 steps to 1 also revealed the next real wall. Re-encoding the 32-frame context window already takes <strong>~86 ms</strong> on every new frame. That means even a 1-step solver tops out around <strong>10 FPS</strong>; pushing past it requires carrying context keys and values <em>across</em> consecutive frames rather than just shrinking the number of denoising steps.
+    </p>
+    <p>
+      Finally, for display clarity, we trained a small separate 3-frame regression U-Net to upscale generated 128x112 frames 2x to 256x224. Plain regression beat flow-matching upscalers on temporal steadiness (no frame-to-frame popping), and hue augmentation stopped it from repainting Link's green tunic blue. Keeping it strictly <strong>outside</strong> the autoregressive loop lets it sharpen what humans see without feeding invented details back into the world model's state.
+    </p>
+
+    <div class="summary-box" id="inf-summary">
+      <div class="summary-box-title">Summary</div>
+      <ul>
+        <li><strong>Exact within-frame KV caching + torch.compile</strong> speeds up inference <strong>12x</strong> (5.6 s → 0.45 s at 64 steps) in <strong>under 2 GB of VRAM</strong>, while full 130M training fits in <strong>14 to 18 GB per GPU</strong> (~8 hours on 8xA100 for Axial).</li>
+        <li><strong>Always verify inference optimizations recursively over multi-step rollouts:</strong> cached BF16 and batch-2 CFG silently drifted over 32 steps, whereas compiled FP32 and dual-stream parallel CFG held steady.</li>
+        <li><strong>Cutting denoising steps alone hits an ~86 ms context ceiling (~10 FPS):</strong> going faster requires reusing context across consecutive frames alongside step distillation.</li>
+      </ul>
+    </div>
