@@ -14,7 +14,7 @@ of each section, the post, and at lossless its footnotes and references too.
 | `/blog/`, `/publications/` | Old addresses; they lead to those sections of the home page. |
 
 A level can be linked: `/#tldr`, `/#summary`, `/#full`, `/#lossless` (and the same after a
-post's address). Without a level in the link a visitor lands on the tl;dr.
+post's address). Without a level in the link a visitor lands on the summary.
 
 ## Publishing
 

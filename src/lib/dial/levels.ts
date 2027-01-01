@@ -34,8 +34,8 @@ export const LEVEL = { line: 0, tldr: 1, summary: 2, full: 3, lossless: 4 } as c
 
 export const MIN_LEVEL = 0;
 export const MAX_LEVEL = LEVELS.length - 1;
-/** Where the dial rests when the URL does not say: the tl;dr (the owner's choice; it was "summary" at first). */
-export const DEFAULT_LEVEL = 1;
+/** Where the dial rests when the URL does not say: the summary (the owner's choice). */
+export const DEFAULT_LEVEL = 2;
 
 export function isLevel(value: number): boolean {
   return Number.isInteger(value) && value >= MIN_LEVEL && value <= MAX_LEVEL;

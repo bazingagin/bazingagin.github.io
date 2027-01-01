@@ -13,7 +13,7 @@
 export interface BioDrafts {
   /** Dial level "tl;dr": one sentence. The work first, then the interest (paragraphs 2 and 1). */
   readonly tldr: string;
-  /** Dial level "summary": one short paragraph. Condensed from paragraphs 1 to 5, the work first. */
+  /** Dial level "summary": one short paragraph, kept short at the owner's request. Condensed from paragraphs 1 to 4, the work first. */
   readonly summary: string;
 }
 
@@ -23,10 +23,9 @@ export const bioDrafts: BioDrafts = {
   summary:
     'Hi, I’m Gin, a researcher and builder. ' +
     'I work on decentralized training and world models at Bagel Labs, where I lead Project Paris: generative models trained through independently trained experts on distributed, heterogeneous, and consumer-grade hardware. ' +
-    'We began with text-to-image generation, expanded to text-to-video, and now work on action-conditioned world models for robotics and games. ' +
     'Previously, I co-founded [AFAIK.io](https://afaik.io), a personalized learning platform. ' +
-    'I earned my PhD in Computer Science from the University of Waterloo; my thesis is *Less is More: Restricted Representations for Better Interpretability and Generalizability*. ' +
-    'I’m interested in how representations shape both machine learning and human learning, and I keep returning to one idea: good representations remove accidental complexity while preserving the structure needed to reason, generalize, and create.',
+    'I earned my PhD in Computer Science from the University of Waterloo. ' +
+    'I’m interested in how representations shape both machine learning and human learning.',
 };
 
 // DRAFT — please rewrite in your own voice.
