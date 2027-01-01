@@ -35,7 +35,7 @@ const heldBack = papers.length - selectedCount;
                 <p class="dl-authors">
                   {paper.authors.map((author, i) => (
                     <Fragment>
-                      {author.isMe ? <strong>{author.name}</strong> : author.name}{author.equal && <span title="equal contribution">*</span>}{i < paper.authors.length - 1 ? ', ' : ''}
+                      {author.isMe ? <strong>{author.name}</strong> : author.name}{author.equal && <span>*</span>}{i < paper.authors.length - 1 ? ', ' : ''}
                     </Fragment>
                   ))}
                 </p>

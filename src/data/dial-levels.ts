@@ -22,7 +22,7 @@ export const bioDrafts: BioDrafts = {
 
   summary:
     'Hi, I’m Gin, a researcher and builder. ' +
-    'I work on decentralized training and world models at Bagel Labs, where I lead Project Paris: generative models trained through independently trained experts on distributed, heterogeneous, and consumer-grade hardware. ' +
+    'I work on decentralized training and world models at Bagel Labs, where I lead Project Paris. Our goal is to train generative models through independently trained experts on distributed, heterogeneous, and consumer-grade hardware. ' +
     'Previously, I co-founded [AFAIK.io](https://afaik.io), a personalized learning platform. ' +
     'I earned my PhD in Computer Science from the University of Waterloo. ' +
     'I’m interested in how representations shape both machine learning and human learning.',

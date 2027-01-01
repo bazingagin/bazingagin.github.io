@@ -1,7 +1,12 @@
 // DRAFT — please review.
-// The live site's "projects" page is empty (only the theme's placeholder pages),
-// so this list is seeded from what the live site already says elsewhere: the bio,
+// The old site's "projects" page was empty (only the theme's placeholder pages),
+// so this list is seeded from what the old site already said elsewhere: the bio,
 // the paper abstracts and the public GitHub repos. Edit, reorder or delete freely.
+//
+// Checked against those sources before the site was published (January 2027): every
+// statement below is in the bio or the publication list, and a project's `when` is the
+// year(s) of its papers. Things only the owner knows (when a project really started,
+// for one) were taken out then and are the owner's to add.
 
 export interface ProjectLink {
   readonly label: string;
@@ -28,13 +33,13 @@ export const projects: readonly Project[] = [
     name: 'Paris',
     tagline: 'decentralized diffusion models',
     role: 'Bagel Labs · project lead',
-    when: '2025 – now',
+    when: '2025–2026',
     description:
-      'A decentralized diffusion framework: generative models trained through independently trained experts on distributed, heterogeneous, and consumer-grade hardware. It began with text-to-image generation, expanded to text-to-video, and is now exploring action-conditioned world models for robotics and games.',
+      'Project Paris and the development of a decentralized diffusion framework. The goal is to train generative models through independently trained experts on distributed, heterogeneous, and consumer-grade hardware. It began with text-to-image generation, expanded to text-to-video, and is now exploring action-conditioned world models for robotics and games.',
     links: [
       { label: 'Paris (arXiv)', href: 'https://arxiv.org/abs/2510.03434' },
       { label: 'Paris 2.0 (arXiv)', href: 'https://arxiv.org/abs/2605.26064' },
-      { label: 'HDDM, CVPR 2026', href: 'https://arxiv.org/abs/2603.06741' },
+      { label: 'CVPR 2026 paper (arXiv)', href: 'https://arxiv.org/abs/2603.06741' },
     ],
     papers: ['jiang-2026-heterogeneous', 'rouzbayani-2026-paris2', 'jiang-2025-paris'],
   },
@@ -43,7 +48,7 @@ export const projects: readonly Project[] = [
     name: 'AFAIK.io',
     tagline: 'personalized learning platform',
     role: 'co-founder · NextAI 2024 cohort',
-    when: '2024',
+    when: '',
     description:
       'Knowledge graphs and adaptive learning tools to make systematic, reliable learning more accessible.',
     links: [{ label: 'afaik.io', href: 'https://afaik.io' }],
@@ -56,7 +61,7 @@ export const projects: readonly Project[] = [
     role: 'open source · ACL 2023',
     when: '2023',
     description:
-      'A parameter-free alternative to deep networks for text classification: a simple compressor like gzip combined with a k-nearest-neighbor classifier. I wrote about what it is (and is not) in [gzip+kNN](/blog/2023/gzip/).',
+      'A parameter-free alternative to deep networks for text classification: a simple compressor like gzip combined with a k-nearest-neighbor classifier. More in the post [gzip+kNN](/blog/2023/gzip/).',
     links: [
       { label: 'GitHub', href: 'https://github.com/bazingagin/npc_gzip' },
       { label: 'Paper', href: 'https://aclanthology.org/2023.findings-acl.426/' },

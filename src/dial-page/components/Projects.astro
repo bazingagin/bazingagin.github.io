@@ -23,7 +23,7 @@ const known = new Set(papers.map((paper) => paper.key));
             <article class="dl-entry" data-step>
               <div class="dl-entry-head" data-step-head>
                 <h3 class="dl-title"><a data-step-link>{project.name}</a> <span class="dl-tagline-inline">{project.tagline}</span></h3>
-                <p class="dl-when"><span>{project.when}</span></p>
+                {project.when && <p class="dl-when"><span>{project.when}</span></p>}
               </div>
               <Gate from={LEVEL.full} class="dl-detail">
                 <p class="dl-meta">{project.role}</p>
