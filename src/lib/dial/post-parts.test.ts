@@ -84,6 +84,23 @@ describe('splitPost', () => {
     expect(splitPost(html).sections.map((section) => section.id)).toEqual(['a']);
   });
 
+  it('cuts around blocks of raw markup with form controls, media and drawings in them', () => {
+    const card = [
+      '<div class="fw"><div class="card" id="fig5">',
+      '<button type="button" class="tab-btn">Play</button><input type="range" min="0" max="24" value="8"><select><option value="a" selected>A</option></select>',
+      '<video controls muted loop poster="/p.png"><source src="/a.webm" type="video/webm"><source src="/a.mp4" type="video/mp4">No video.</video>',
+      '<canvas width="128" height="112"></canvas><svg viewBox="0 0 10 10"><defs><marker id="m"><path d="M0 0"></path></marker></defs><rect x="1" y="1" width="2" height="2"/></svg>',
+      '<details><summary>More</summary><table><thead><tr><th>a</th></tr></thead><tbody><tr><td>b</td></tr></tbody></table></details>',
+      '</div></div>',
+    ].join('\n');
+    const html = `<p>intro</p>\n${card}\n<h2 id="one">One</h2>\n${card}\n<h3 id="sub">Sub</h3><p>x</p>\n<h2 id="two">Two</h2>\n<p>y</p>`;
+    const { opening, sections } = splitPost(html);
+    expect(sections.map((section) => section.id)).toEqual(['one', 'two']);
+    expect(opening).toContain(card);
+    expect(sections[0].body).toContain(card);
+    expect(sections[0].body).toContain('<h3 id="sub">Sub</h3>');
+  });
+
   it('does not take a third-level heading for a section', () => {
     expect(splitPost('<h3 id="a">A</h3><p>x</p>').sections).toEqual([]);
   });
@@ -207,6 +224,23 @@ describe('countEntries', () => {
 
   it('does not count a marker in the middle of a paragraph', () => {
     expect(countEntries('<p>As shown in [1] and [2].</p>')).toBe(0);
+  });
+
+  it('counts the items of a numbered list, but not the items of a list inside one of them', () => {
+    const list = '<div class="fw">\n<ol class="refs-list">\n<li id="ref-1">One.</li>\n<li id="ref-2">Two, in parts:<ul><li>a</li><li>b</li></ul></li>\n<li id="ref-3">Three.</li>\n</ol>\n</div>';
+    expect(countEntries(list)).toBe(3);
+  });
+
+  it('counts only the first numbered list', () => {
+    expect(countEntries('<ol><li>One.</li></ol>\n<p>Then:</p>\n<ol><li>a</li><li>b</li></ol>')).toBe(1);
+  });
+
+  it('does not count the items of a list that is not numbered', () => {
+    expect(countEntries('<ul><li>One.</li><li>Two.</li></ul>')).toBe(0);
+  });
+
+  it('goes by the numbered paragraphs when a section has both', () => {
+    expect(countEntries('<p>[1] One.</p>\n<ol><li>a</li><li>b</li></ol>')).toBe(1);
   });
 
   it('is zero for a section without entries', () => {

@@ -1,0 +1,12 @@
+---
+// A post is markdown, and most need nothing more. A post that brings styles or scripts
+// of its own (interactive figures) gets them here, by its file name.
+import Framewam from './framewam/Framewam.astro';
+
+interface Props {
+  /** The post's file name, e.g. "framewam". */
+  slug: string;
+}
+const { slug } = Astro.props;
+---
+{slug === 'framewam' && <Framewam />}

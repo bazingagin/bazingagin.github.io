@@ -1,0 +1,335 @@
+/* The FrameWAM post ("Lessons Learnt from Training World Action Models From Scratch in
+   Zelda") brings its own figures, callouts and interactive cards. This is the stylesheet
+   of the post's original standalone page, kept rule for rule; only the selectors are
+   changed, so that it applies inside the post's own blocks (the <div class="fw">
+   wrappers in src/content/blog/framewam.md) and nowhere else:
+
+   - an ordinary rule has ".dl-post .fw" put in front of it;
+   - the page's palette sits on the post as a whole (".dl-post"), its dark half under
+     the site's dark-theme switch;
+   - "article.d-article x" is written ".dl-post div.fw.fw x": one class and one element
+     name more than the ordinary prefix, so these rules outrank the same rules here as
+     they do in the bundle;
+   - the marks that stand in running text (.cite-ref, .fn-ref, .fig-ref) apply to the
+     whole post, because running text is outside the blocks.
+
+   Left out: the standalone page's chrome (top bar, title block, byline, contents
+   sidebar, footer), which the site provides. The post's running text is set like every
+   other post.
+
+   Generated from the bundle's index.html, like framewam-figures.css (the interactive
+   cards). framewam-site.css holds the hand-written rules that fit it into the site. To
+   take a new version of the bundle, regenerate the two generated files. */
+
+/* Authentic bazingagin.github.io (al-folio + Distill) palette & typography */
+.dl-post {
+  --global-bg-color: #ffffff;
+  --global-surface: #f9faf8;
+  --global-surface-2: #f3f5f1;
+  --global-text-color: #16181a;
+  --global-text-muted: #5f666d;
+  --global-caption: #7c8288;
+  --global-border: #e4e7e2;
+  --global-border-strong: #c8cfc4;
+  --global-theme-color: #6ab04c;
+  --global-theme-dark: #4c8c32;
+  --global-hover-color: #b3d8a4;
+  --global-theme-soft: #f0f7ec;
+  --global-accent-warm: #d95d2b;
+  --global-accent-warm-soft: #fdf0ea;
+  --global-accent-blue: #2563a6;
+  --global-accent-blue-soft: #edf4fc;
+  --global-footer-bg: #2c303b;
+  --global-footer-text: #d2d6df;
+  --sans: 'DM Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --serif: 'Roboto Slab', Georgia, serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, Monaco, Consolas, monospace;
+}
+
+:root[data-theme='dark'] .dl-post {
+  --global-bg-color: #2c303b;
+  --global-surface: #333845;
+  --global-surface-2: #252933;
+  --global-text-color: #d8dce6;
+  --global-text-muted: #a2a9b8;
+  --global-caption: #949cab;
+  --global-border: #434959;
+  --global-border-strong: #586075;
+  --global-theme-color: #e67e22;
+  --global-theme-dark: #f39c12;
+  --global-hover-color: #f3c195;
+  --global-theme-soft: rgba(230, 126, 34, 0.14);
+  --global-accent-warm: #f08a5d;
+  --global-accent-warm-soft: rgba(240, 138, 93, 0.14);
+  --global-accent-blue: #6aa9f0;
+  --global-accent-blue-soft: rgba(106, 169, 240, 0.14);
+  --global-footer-bg: #1e2129;
+  --global-footer-text: #b9c0cf;
+}
+
+.dl-post .fw,
+.dl-post .fw * {
+  box-sizing: border-box;
+}
+
+.dl-post .fw {
+  color: var(--global-text-color);
+  font-family: var(--sans);
+  font-size: 17.5px;
+  line-height: 1.76;
+  -webkit-font-smoothing: antialiased;
+}
+
+.dl-post .fw a {
+  color: var(--global-theme-color);
+  text-decoration: none;
+}
+
+.dl-post .fw a:hover {
+  color: var(--global-theme-dark);
+  text-decoration: underline;
+}
+
+/* Article Typography */
+.dl-post div.fw.fw h2 {
+  font-size: 25px;
+  line-height: 1.28;
+  font-weight: 700;
+  margin: 56px 0 14px;
+  padding-top: 18px;
+  border-top: 1px solid var(--global-border);
+  letter-spacing: -0.015em;
+  scroll-margin-top: 72px;
+}
+
+.dl-post div.fw.fw h2:first-of-type {
+  margin-top: 34px;
+}
+
+.dl-post div.fw.fw h3 {
+  font-size: 18.5px;
+  font-weight: 700;
+  margin: 30px 0 10px;
+  color: var(--global-theme-dark);
+  scroll-margin-top: 72px;
+}
+
+.dl-post div.fw.fw h4 {
+  font-size: 15.5px;
+  font-weight: 700;
+  margin: 22px 0 8px;
+  color: var(--global-text-color);
+}
+
+.dl-post div.fw.fw p {
+  margin: 0 0 16px;
+}
+
+.dl-post div.fw.fw ul,
+.dl-post div.fw.fw ol {
+  margin: 0 0 18px;
+  padding-left: 24px;
+}
+
+.dl-post div.fw.fw li {
+  margin-bottom: 9px;
+}
+
+.dl-post .fw code {
+  font-family: var(--mono);
+  font-size: 0.85em;
+  background: var(--global-surface-2);
+  padding: 2px 5px;
+  border-radius: 4px;
+  border: 1px solid var(--global-border);
+}
+
+.dl-post .cite-ref,
+.dl-post .fw .cite-ref,
+.dl-post .fn-ref,
+.dl-post .fw .fn-ref {
+  font-size: 0.76em;
+  vertical-align: super;
+  line-height: 0;
+  font-family: var(--mono);
+  margin-left: 1px;
+}
+
+.dl-post .fig-ref,
+.dl-post .fw .fig-ref {
+  border-bottom: 1px solid var(--global-hover-color);
+  font-weight: 500;
+}
+
+/* Gin-style Scope Note & Section Summary Callouts */
+.dl-post .fw .scope-note {
+  background: var(--global-surface);
+  border: 1px solid var(--global-border);
+  border-left: 3.5px solid var(--global-theme-color);
+  border-radius: 6px;
+  padding: 13px 16px;
+  font-size: 15px;
+  line-height: 1.62;
+  color: var(--global-text-muted);
+  margin: 0 0 26px;
+}
+
+.dl-post .fw .scope-note strong {
+  color: var(--global-text-color);
+}
+
+.dl-post .fw .summary-box {
+  background: var(--global-theme-soft);
+  border: 1px solid var(--global-hover-color);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 24px 0 8px;
+  font-size: 15.5px;
+}
+
+.dl-post .fw .summary-box-title {
+  font-size: 12px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--global-theme-dark);
+  margin-bottom: 6px;
+}
+
+.dl-post .fw .summary-box ul {
+  margin: 0; padding-left: 20px;
+}
+
+.dl-post .fw .summary-box li {
+  margin-bottom: 5px;
+}
+
+.dl-post .fw .summary-box li:last-child {
+  margin-bottom: 0;
+}
+
+.dl-post .fw .equation-block {
+  background: var(--global-surface);
+  border: 1px solid var(--global-border);
+  border-radius: 8px;
+  padding: 14px 18px;
+  margin: 20px 0;
+  overflow-x: auto;
+  text-align: center;
+  font-size: 16px;
+}
+
+/* Figures & Tables */
+.dl-post .fw figure {
+  margin: 26px 0;
+  scroll-margin-top: 76px;
+}
+
+.dl-post .fw figure img,
+.dl-post .fw figure video {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 8px;
+  border: 1px solid var(--global-border);
+  background: #111;
+}
+
+.dl-post .fw figure img.illus-img {
+  background: #ffffff;
+  padding: 8px;
+}
+
+.dl-post .fw figcaption {
+  margin-top: 9px;
+  font-size: 13.8px;
+  line-height: 1.54;
+  color: var(--global-caption);
+}
+
+.dl-post .fw figcaption strong {
+  color: var(--global-text-muted);
+}
+
+.dl-post .fw .video-links {
+  display: inline-block;
+  margin-left: 6px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+}
+
+.dl-post .fw .grid-2 {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+  margin: 22px 0;
+}
+
+@media (max-width: 660px) {
+  .dl-post .fw .grid-2 {
+    grid-template-columns: 1fr;
+  }
+}
+
+.dl-post .fw details {
+  margin: 18px 0 24px;
+  border: 1px solid var(--global-border);
+  border-radius: 8px;
+  background: var(--global-surface);
+  overflow: hidden;
+}
+
+.dl-post .fw summary {
+  padding: 10px 14px;
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--global-text-muted);
+  cursor: pointer;
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  background: var(--global-surface-2);
+}
+
+.dl-post .fw summary::-webkit-details-marker {
+  display: none;
+}
+
+.dl-post .fw summary::before {
+  content: "▸"; color: var(--global-theme-color); font-size: 12px;
+}
+
+.dl-post .fw details[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.dl-post .fw .details-body {
+  padding: 14px 16px; border-top: 1px solid var(--global-border); overflow-x: auto;
+}
+
+.dl-post .fw table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+  line-height: 1.45;
+}
+
+.dl-post .fw th,
+.dl-post .fw td {
+  text-align: left;
+  padding: 7px 8px;
+  border-bottom: 1px solid var(--global-border);
+  vertical-align: top;
+}
+
+.dl-post .fw th {
+  font-weight: 700;
+  color: var(--global-text-muted);
+  background: var(--global-surface-2);
+  font-size: 12px;
+}
+
+.dl-post .fw tr:last-child td {
+  border-bottom: none;
+}

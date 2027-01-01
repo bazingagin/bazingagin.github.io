@@ -1,0 +1,6 @@
+/* The FrameWAM post's styles, in the order they apply: the bundle's own rules (two
+   generated files), then the hand-written rules that fit them into the site. Framewam.astro
+   links this file on the post's page only, so no other page carries it. */
+@import './framewam-base.css';
+@import './framewam-figures.css';
+@import './framewam-site.css';

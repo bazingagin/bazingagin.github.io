@@ -76,6 +76,35 @@ export const postDrafts: Readonly<Record<string, PostDraft>> = {
         'and another direction is to optimize *information distance* directly.',
     },
   },
+  // Condensed from the post and its own words where possible: each tl;dr point follows
+  // the "Summary" box of one section, and the last is the three lessons the post ends with.
+  framewam: {
+    tldr: [
+      'Calibrate your validation metric with a visual decode ruler before trusting a 10x drop in loss: when task-critical objects occupy only ~8–16 pixels, lossless RGB patching preserves sprite detail and single-frame action responsiveness far better than a heavily compressed video VAE.',
+      'Long training runs kept diverging around step 80,000 while attention logits were silently climbing. If you use QK-Norm on long video sequences, make sure the learnable scale γ is enabled; bias-free QKV + RoPE removes routine logit blowups, and QK-Clip adds a zero-overhead safety net.',
+      'At the exact same 130M parameter budget, Flat produced noticeably sharper moving sprites, while Axial trains about 1.4x faster, runs 2.3x–3x faster at cached inference and uses half the KV cache.',
+      'When mixing unlabeled web video with exact-action data, match spatial scale (pixels per tile / action step) across sources before anything else, and test explicit Stay pauses.',
+      'The same three lessons showed up independently in robotics World Action Models: offline accuracy does not guarantee closed-loop control, never trust global reconstruction metrics on small task-critical objects, and data alignment and conditioning choices matter as much as backbone architecture.',
+    ],
+    gists: {
+      '1-how-low-is-low-enough-calibrating-error-before-choosing-a-representation':
+        'On an early 135M Zelda attempt using a pretrained temporal video VAE, validation MSE fell 10x down to 0.130, yet decoded frames were blurry and closed-loop rollouts turned into mush within a second: we were still roughly 13x short of a usable frame. ' +
+        'Link is 8x9 pixels at 128x112 and collapses into a 2x2 green smudge under an 8x spatial video VAE, so I moved directly to **raw pixels**: 8x8 patching is lossless packing, and the 58M pixel pilot trained 22x faster and rendered sharp sprites within 2.5 hours.',
+      '2-why-long-runs-died-silently-at-step-80000':
+        'At 130M parameters and 33-frame windows, long training runs kept diverging around step 80,000 while the training loss stayed nearly flat: attention logits were silently climbing from ~30 to past 3 million. ' +
+        'QK-Norm stopped every crash, yet without a learnable scale γ the generated frames turned soft. Bias-free QKV + RoPE removes routine logit blowups, QK-Clip adds a zero-overhead safety net, and under logit-normal flow schedules avoid querying exact τ = 0 at inference time.',
+      '3-flat-vs-axial-attention-the-speedsharpness-tradeoff':
+        'A 33-frame window is 7,392 visual tokens. **Flat** runs full joint self-attention across every space-time pair; **Axial** splits each block into a same-frame spatial pass followed by a same-position temporal pass. ' +
+        'At the exact same 130M parameter budget, Axial trains about 1.4x faster, runs 2.3x–3x faster at cached inference and uses half the KV cache, while Flat still produced noticeably sharper moving sprites. ' +
+        'Reinvesting Axial\'s compute savings into depth (*Deeper Axial, 215M*) boosted directional steering from 21/48 to 30/48 hits.',
+      '4-two-data-traps-when-mixing-web-video-and-exact-actions':
+        'Trap A: rebuilding the web dataset as a cleaner full-screen version shrunk each tile from 9.8 to 7.9 pixels, so pressing Right once moved Link a different pixel distance in web vs. emulator frames, and validation loss got much worse. ' +
+        'Trap B: pseudo-labeled web actions missed true pauses (only 35% recall on Stay), and a round-trip test that made it look as if the model forgot vertical terrain came from 32-frame window eviction, not directional bias.',
+      '5-inspecting-rollout-failure-modes--and-lessons-for-robotics':
+        'Figure 5 steps through pre-rendered rollouts and 5-direction counterfactual branches from the exact same starting frame, for Axial · 215M, Flat · 130M and Axial · 130M, to see where rollouts hold up versus break down. ' +
+        'It ends with what Zelda taught me about robotics World Action Models: always test on multi-step closed-loop rollouts, build a visual or behavioral ruler early before scaling compute, and data alignment and conditioning choices matter as much as backbone architecture.',
+    },
+  },
   compression: {
     tldr: [
       'Unsupervised learning can be viewed as compression: optimizing certain generative models is minimizing code length.',

@@ -1,0 +1,21 @@
+[
+  {
+    "why": "The owner took the line under the title out of the site's post (2027-01-01), after trying two rewordings of it.",
+    "remove": "<p class=\"lead\">Intuition, small derivations, and concrete failure modes from training 58M to 215M raw-pixel transformers to simulate <em>The Legend of Zelda: A Link to the Past</em>.</p>"
+  },
+  {
+    "why": "The owner wants the disclaimer right before the first picture (\"FrameWAM at a glance\"), after the overview, not at the top of the post (2027-01-01).",
+    "move": "<div class=\"scope-note\">",
+    "before": "<strong>FrameWAM at a glance:</strong>"
+  },
+  {
+    "why": "The owner's own wording for the overview's third paragraph on the site (2027-01-01): it ends on Zelda's 40th birthday instead of describing how each part is laid out.",
+    "from": "<p>\n  In this post, I'd like to share the concrete pitfalls I ran into while training a 58M to 215M pixel transformer family (<strong>FrameWAM</strong>) on <em>The Legend of Zelda: A Link to the Past</em>. For each part, I will start with the intuition and visual evidence, walk through the mechanism or math behind why it happens, and wrap up with a short summary so folks scanning for high-level takeaways can (hopefully) get something useful too.\n</p>",
+    "to": "<p>\n  In this post, I'd like to share the concrete pitfalls I ran into while training a 58M to 215M pixel transformer family (<strong>FrameWAM</strong>) on <em>The Legend of Zelda: A Link to the Past</em> earlier this year — as a way to celebrate Zelda's 40th birthday : )\n</p>"
+  },
+  {
+    "why": "The owner wants the selected 15-second demo to open the post, before the overview (2027-01-01).",
+    "move": "demo_diverse_keys_15s_poster.png",
+    "before": "Reading recent papers on"
+  }
+]

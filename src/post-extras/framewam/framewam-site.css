@@ -1,0 +1,168 @@
+/* The FrameWAM post, continued from framewam-base.css: the rules that are not the
+   bundle's own but make it sit well in this site. Written by hand. */
+
+/* ---------- colours ---------- */
+/* The bundle's page has a palette of its own, for light and for dark (both are in
+   framewam-base.css, the dark one under the site's own dark-theme switch). Its neutrals
+   are swapped for the site's here, so the post's blocks sit on the site's paper in
+   either theme. */
+.dl-post,
+:root[data-theme='dark'] .dl-post {
+  --global-bg-color: var(--win);
+  --global-surface: color-mix(in srgb, var(--win-2) 50%, var(--win));
+  --global-surface-2: var(--win-2);
+  --global-text-color: var(--ink);
+  --global-text-muted: color-mix(in srgb, var(--ink) 72%, var(--win));
+  --global-caption: var(--ink-dim);
+  --global-border: var(--line-soft);
+  --global-border-strong: color-mix(in srgb, var(--ink) 32%, transparent);
+}
+/* The bundle's main accent is the green of the owner's old site (orange on its dark
+   page). Here it is the site's orange, in both themes: as it is where it fills a button,
+   mixed towards the ink where it colours text, and towards the paper where it is a
+   border or a tint. */
+.dl-post,
+:root[data-theme='dark'] .dl-post {
+  --global-theme-color: var(--brand);
+  --global-theme-dark: color-mix(in srgb, var(--brand) 78%, var(--ink));
+  --global-hover-color: color-mix(in srgb, var(--brand) 40%, var(--win));
+  --global-theme-soft: color-mix(in srgb, var(--brand) 12%, transparent);
+}
+/* The one place the bundle writes that green out instead of naming the accent: the
+   patches a layer can reach, in Figure 3. */
+.dl-post .fw .pcell.in-rf {
+  background: var(--global-theme-color);
+}
+/* The summary box at the end of a section is plain, like the post's other boxes (the
+   equations, the drawers, the note at the top): the same surface and the same border,
+   not a tint of the accent. Its small "Summary" label keeps the accent. */
+.dl-post .fw .summary-box {
+  background: var(--global-surface);
+  border-color: var(--global-border);
+}
+/* The bundle's two other accents (warm and blue) stay: they carry meaning in the
+   figures. The light palette's tints of them are near-white, made for a white page; on
+   the site's paper they are mixed from the accent instead. (The dark palette's already are.) */
+.dl-post {
+  --global-accent-warm-soft: color-mix(in srgb, var(--global-accent-warm) 11%, transparent);
+  --global-accent-blue-soft: color-mix(in srgb, var(--global-accent-blue) 9%, transparent);
+}
+/* Links in the blocks are the colour of the links in the text around them. */
+.dl-post .fw a,
+.dl-post .fw a:hover {
+  color: var(--link);
+}
+
+/* ---------- one frame for every figure ---------- */
+/* In the bundle a plain figure is a white plate on a white page, and only the
+   interactive ones sit in a card. On the site's paper that gave three looks: a white
+   plate, a card, and a white panel inside a card. Here every figure sits in the same
+   card, and a drawing made for a white page is laid onto the card's own colour
+   ("multiply" turns its white into whatever is behind it). */
+.dl-post .fw > figure {
+  background: var(--global-surface);
+  border: 1px solid var(--global-border);
+  border-radius: 10px;
+  padding: 18px;
+  margin: 28px 0;
+}
+.dl-post .fw figure img.illus-img {
+  mix-blend-mode: multiply;
+  background: none;
+  border: 0;
+  border-radius: 0;
+  padding: 0;
+}
+.dl-post .fw #exp3SheetImg {
+  mix-blend-mode: multiply;
+}
+.dl-post .fw .arch-svg {
+  background: none;
+  border-color: transparent;
+  padding: 0;
+}
+/* On the dark page a drawing keeps its white plate: its ink is dark. */
+:root[data-theme='dark'] .dl-post .fw figure img.illus-img {
+  mix-blend-mode: normal;
+  background: #fff;
+  border: 1px solid var(--global-border);
+  border-radius: 8px;
+  padding: 8px;
+}
+:root[data-theme='dark'] .dl-post .fw #exp3SheetImg {
+  mix-blend-mode: normal;
+}
+:root[data-theme='dark'] .dl-post .fw .arch-svg {
+  background: #fff;
+  border-color: var(--global-border);
+  padding: 6px;
+}
+
+/* ---------- sizes ---------- */
+/* The selected 15-second demo is 1024x896: at the full width of the text it is taller
+   than most screens. Its card is narrower than the others and centred, so the video is
+   shown at about half its size with its caption under it. It opens the post, so it
+   leaves no gap above itself. */
+.dl-post .fw > figure:has(> video[poster$='demo_diverse_keys_15s_poster.png']) {
+  max-width: 34rem;
+  margin: 0 auto 28px;
+}
+
+/* The bundle's page has a bar fixed to its top, and leaves 76px above whatever a link
+   jumps to (a figure, a footnote, a reference). This site has no such bar; it leaves
+   what it leaves above a heading. The anchor of Figure 5 sets its gap in the markup,
+   hence the !important. */
+.dl-post .fw figure,
+.dl-post .fw .card,
+.dl-post .fw .footnotes-list li,
+.dl-post .fw .refs-list li {
+  scroll-margin-top: 1rem;
+}
+.dl-post .fw > span[id] {
+  scroll-margin-top: 1rem !important;
+}
+
+/* ---------- undoing what the site's post styles add ---------- */
+/* The site makes buttons inherit the page font; the bundle was drawn with the browser's
+   own control font and line height, and sets sizes on top of that. */
+.dl-post .fw button,
+.dl-post .fw select,
+.dl-post .fw input {
+  font: revert;
+}
+
+/* What the site's post styles set on elements the bundle leaves at the browser's
+   defaults. Each line undoes one of those, so the blocks look as they do in the bundle.
+   (Found by comparing computed styles with the bundle's own page, element by element.) */
+.dl-post .fw {
+  overflow-wrap: normal;
+}
+.dl-post .fw img {
+  border-radius: 0;
+}
+.dl-post .fw figcaption {
+  font-family: inherit;
+  overflow-wrap: inherit;
+}
+.dl-post .fw th,
+.dl-post .fw td {
+  border-top: 0;
+  border-right: 0;
+  border-left: 0;
+}
+.dl-post .fw li {
+  margin-top: 0;
+}
+
+/* ---------- when the data cannot be loaded ---------- */
+/* Shown in a figure whose data could not be loaded (src/post-extras/framewam/start.ts). */
+.dl-post .fw .fw-error {
+  margin: 0 0 12px;
+  padding: 8px 12px;
+  border: 1px solid var(--global-accent-warm);
+  border-radius: 7px;
+  background: var(--global-accent-warm-soft);
+  font-size: 13px;
+  line-height: 1.5;
+  color: var(--global-text-color);
+}

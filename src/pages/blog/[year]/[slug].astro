@@ -8,6 +8,7 @@ import { getPosts } from '../../../data/posts';
 import { site } from '../../../data/site';
 import PostSheet from '../../../dial-page/components/PostSheet.astro';
 import Shell from '../../../dial-page/components/Shell.astro';
+import PostExtras from '../../../post-extras/PostExtras.astro';
 import { POST_KEEPS } from '../../../lib/dial/levels';
 import { HOME } from '../../../lib/dial/paths';
 import { unknownKeys } from '../../../lib/dial/post-parts';
@@ -33,5 +34,8 @@ const { title } = post.entry.data;
     <a href={HOME} data-carry-level>← {site.name}</a>
   </nav>
 
+  {/* Styles and scripts a post brings of its own (interactive figures), if it has any.
+      Before the post, so its styles are there when the post is painted. */}
+  <PostExtras slug={post.slug} />
   <PostSheet post={post} />
 </Shell>

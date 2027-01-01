@@ -40,6 +40,10 @@ const HEX = 16;
 const TLDR_LABEL = /<p>\s*<(strong|b)>\s*tl;?dr:?\s*<\/\1>\s*:?\s*<\/p>\s*<(ol|ul)\b[^>]*>/i;
 /** A paragraph that opens with a numbered marker, "[3] …": one footnote or reference. */
 const NUMBERED_ENTRY = /<p>\s*\[\d+\]/g;
+/** Where a numbered list opens. */
+const NUMBERED_LIST = /<ol\b[^>]*>/i;
+/** A list, or a list item, opening or closing. */
+const LIST_MARK = /<(\/?)(ol|ul|li)\b[^>]*>/gi;
 /** Headings of the parts that come after the text proper. */
 const APPARATUS = /^(references?|footnotes?|notes|bibliography|acknowledge?ments?)$/i;
 
@@ -156,7 +160,26 @@ export function unknownKeys(notes: Readonly<Record<string, unknown>>, sections: 
   return Object.keys(notes).filter((key) => !ids.has(key));
 }
 
-/** How many numbered entries ("[1] …") a references or footnotes section holds. */
+/** How many items the first numbered list in `body` holds. The items of a list inside an item are part of that item. */
+function numberedListItems(body: string): number {
+  const open = NUMBERED_LIST.exec(body);
+  if (!open) return 0;
+  const marks = new RegExp(LIST_MARK.source, LIST_MARK.flags);
+  marks.lastIndex = open.index + open[0].length;
+  let depth = 1;
+  let items = 0;
+  for (let mark = marks.exec(body); mark && depth > 0; mark = marks.exec(body)) {
+    const closing = mark[1] === '/';
+    if (mark[2].toLowerCase() !== 'li') depth += closing ? -1 : 1;
+    else if (!closing && depth === 1) items += 1;
+  }
+  return items;
+}
+
+/**
+ * How many numbered entries a references or footnotes section holds: its paragraphs
+ * that open with a marker ("[1] …") or, when it has none, the items of its numbered list.
+ */
 export function countEntries(body: string): number {
-  return body.match(NUMBERED_ENTRY)?.length ?? 0;
+  return body.match(NUMBERED_ENTRY)?.length ?? numberedListItems(body);
 }

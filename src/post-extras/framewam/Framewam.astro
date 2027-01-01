@@ -1,0 +1,16 @@
+---
+// What the FrameWAM post ("Lessons Learnt from Training World Action Models From
+// Scratch in Zelda", src/content/blog/framewam.md) brings with it: the styles of its
+// figures and cards, and the script that makes its figures interactive. The post's
+// media and data are static files under public/assets/framewam/.
+//
+// The stylesheet is linked, not imported: an imported stylesheet would be bundled into
+// every post's page, and this one is only for this post. The link has to come before
+// the post in the page, so the figures are never painted without their styles.
+import stylesUrl from './framewam.css?url';
+---
+<link rel="stylesheet" href={stylesUrl} />
+<script>
+  import { wireFramewam } from './start';
+  wireFramewam();
+</script>
