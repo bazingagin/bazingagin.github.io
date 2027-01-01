@@ -218,6 +218,20 @@ author: "Gin"
   Once I scaled FrameWAM to 130M parameters and 33-frame windows, a strange failure appeared. Long training runs kept diverging around step 80,000 — well <em>after</em> peak learning rate, when cosine decay had already pulled the step size way down. Even weirder, the training loss stayed nearly flat while gradient norms doubled every ~150 steps until every update clipped to zero.
 </p>
 
+<div class="fw">
+<figure>
+  <img class="illus-img" src="/assets/framewam/site/stability_full_run_2k_90k.svg" alt="Two-panel chart over training steps 2k to 90k: gradient norm on a log scale and training loss, for the run with no protection and the run with bias-free RoPE and QK-Clip" />
+  <figcaption><strong>Silent late-training instability (full run, steps 2k–90k):</strong> the same 130M Flat model with no protection (biased QKV; crashed at 83.7k) and with bias-free RoPE + QK-Clip (0 clips, 0 skips). (Left) Gradient norm on a log scale: a ~75× surge after the learning rate had already decayed 77%. (Right) Training loss over the same steps: it looks flat right up to the crash.</figcaption>
+</figure>
+</div>
+
+<div class="fw">
+<figure>
+  <img class="illus-img" src="/assets/framewam/site/stability_crash_zoom_78k_84k.svg" alt="Two-panel chart zoomed to training steps 78k to 84k: gradient norm on a log scale and training loss, for the run with no protection and the run with bias-free RoPE and QK-Clip" />
+  <figcaption><strong>Crash zoom (steps 78k–84k):</strong> (Left) The gradient norm doubles every ~150 steps; guard skips start at 83.5k and the run hard-stops at 83.7k with 200/200 updates skipped. (Right) The training loss barely ticks up (0.017 → 0.025) during the entire 75× gradient surge.</figcaption>
+</figure>
+</div>
+
 <p>
   Probing the raw attention logits inside those unprotected runs solved two mysteries at once. First, attention logits were silently climbing from ~30 into the hundreds of thousands — and past 3 million — right before the crash. Second, a late checkpoint that had briefly fooled us by looking unusually crisp on one test frame wasn't healthier at all: it was a lucky snapshot inside a dying run, where saturated near-argmax attention acted like brittle pixel copying right before hitting infinity (and broke completely on other scenes).
 </p>

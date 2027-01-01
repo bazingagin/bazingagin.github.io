@@ -1,0 +1,103 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 980 360" width="980" height="360" font-family="DM Sans, -apple-system, BlinkMacSystemFont, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <rect id="background" x="0" y="0" width="980" height="360" fill="#ffffff" />
+  <g id="header">
+    <text x="72" y="30" font-size="16" font-weight="700" fill="#1a1917">Silent Late-Training Instability (Full Run: Steps 2k–90k)</text>
+    <g id="legend" transform="translate(72, 48)">
+      <line x1="0" y1="0" x2="18" y2="0" stroke="#d95d2b" stroke-width="2.6" stroke-linecap="round" />
+      <text x="24" y="4" font-size="12" font-weight="600" fill="#1a1917">No protection (biased QKV, 130M · crashed 83.7k)</text>
+      <line x1="390" y1="0" x2="408" y2="0" stroke="#1f7a53" stroke-width="2.6" stroke-linecap="round" />
+      <text x="414" y="4" font-size="12" font-weight="600" fill="#1a1917">Bias-free RoPE + QK-Clip (130M · 0 clips, 0 skips)</text>
+    </g>
+  </g>
+  <g id="panel-grad-full">
+    <text x="72.0" y="74.0" font-size="13.5" font-weight="700" fill="#1a1917">A · Gradient norm (log scale)</text>
+    <text x="460.0" y="74.0" text-anchor="end" font-size="11.5" fill="#4a4741">~75× surge after LR decay</text>
+    <g id="axes-grad-full">
+      <line x1="72.0" y1="293.0" x2="460.0" y2="293.0" stroke="#e7e3da" stroke-width="1" />
+      <text x="64.0" y="297.0" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0.01</text>
+      <line x1="72.0" y1="253.5" x2="460.0" y2="253.5" stroke="#e7e3da" stroke-width="1" />
+      <text x="64.0" y="257.5" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0.03</text>
+      <line x1="72.0" y1="210.2" x2="460.0" y2="210.2" stroke="#e7e3da" stroke-width="1" />
+      <text x="64.0" y="214.2" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0.1</text>
+      <line x1="72.0" y1="170.7" x2="460.0" y2="170.7" stroke="#e7e3da" stroke-width="1" />
+      <text x="64.0" y="174.7" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0.3</text>
+      <line x1="72.0" y1="127.5" x2="460.0" y2="127.5" stroke="#e7e3da" stroke-width="1" />
+      <text x="64.0" y="131.5" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">1</text>
+      <line x1="72.0" y1="102.6" x2="460.0" y2="102.6" stroke="#e7e3da" stroke-width="1" />
+      <text x="64.0" y="106.6" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">2</text>
+      <line x1="72.0" y1="96.0" x2="72.0" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="72.0" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0k</text>
+      <line x1="158.2" y1="96.0" x2="158.2" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="158.2" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">20k</text>
+      <line x1="244.4" y1="96.0" x2="244.4" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="244.4" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">40k</text>
+      <line x1="330.7" y1="96.0" x2="330.7" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="330.7" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">60k</text>
+      <line x1="416.9" y1="96.0" x2="416.9" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="416.9" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">80k</text>
+      <line x1="460.0" y1="96.0" x2="460.0" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="460.0" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">90k</text>
+      <line x1="72.0" y1="301.0" x2="460.0" y2="301.0" stroke="#ded8cc" stroke-width="1.2" />
+      <line x1="72.0" y1="96.0" x2="72.0" y2="301.0" stroke="#ded8cc" stroke-width="1.2" />
+      <text x="266.0" y="337.0" text-anchor="middle" font-size="11.5" fill="#4a4741">Training step</text>
+      <text x="20.0" y="198.5" text-anchor="middle" font-size="11.5" fill="#4a4741" transform="rotate(-90 20.0 198.5)">Global gradient L2 norm</text>
+    </g>
+    <g id="annotations-grad-full">
+      <line x1="72.0" y1="268.1" x2="460.0" y2="268.1" stroke="#4a4741" stroke-width="1" stroke-dasharray="3 4" opacity="0.5" />
+      <text x="424.0" y="117.6" text-anchor="end" font-size="11.5" font-weight="700" fill="#d95d2b">Hard stop · 83.7k (200 skips)</text>
+      <text x="424.0" y="132.6" text-anchor="end" font-size="11" fill="#4a4741">LR already decayed 77% (2.3e-5)</text>
+    </g>
+    <g id="series-protected-grad-full">
+      <path d="M84.9,212.9 L93.5,231.8 L102.1,241.2 L110.8,248.7 L119.4,252.1 L128.0,253.9 L136.6,253.3 L145.2,258.3 L153.9,259.3 L162.5,261.1 L171.1,261.7 L179.7,264.1 L188.4,263.6 L197.0,264.3 L205.6,266.0 L214.2,265.3 L222.8,268.1 L231.5,269.5 L240.1,269.7 L248.7,269.1 L257.3,269.9 L266.0,270.7 L274.6,271.7 L283.2,272.4 L291.8,273.5 L300.4,275.1 L309.1,274.4 L317.7,275.4 L326.3,275.2 L334.9,277.7 L343.6,279.1 L352.2,278.8 L360.8,279.1 L369.4,278.9 L378.0,281.4 L386.7,281.2 L395.3,282.8 L403.9,282.2 L412.5,282.8 L417.4,286.0 L418.5,281.4 L419.6,284.4 L420.6,285.4 L421.7,286.0 L422.8,287.7 L423.9,286.4 L425.0,282.8 L426.0,286.2 L427.1,282.3 L428.2,280.9 L429.3,286.5 L430.3,283.2 L431.4,287.1 L432.5,286.2 L433.6,282.4 L434.7,281.8 L435.7,282.6 L436.8,283.2 L437.9,286.3 L439.0,284.2 L440.0,285.4 L441.1,285.8 L442.2,286.1 L443.3,287.4 L444.4,287.7 L445.4,283.4 L446.5,281.9 L447.6,286.5 L448.7,283.9 L449.7,283.3 L450.8,279.1 L451.9,281.7 L453.0,282.7 L454.1,280.4 L455.1,284.1 L456.2,284.5 L457.0,284.8 L457.2,278.8" fill="none" stroke="#1f7a53" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="457.2" cy="278.8" r="3.6" fill="#1f7a53" />
+    </g>
+    <g id="series-unprotected-grad-full">
+      <path d="M84.9,186.9 L93.5,210.8 L102.1,222.5 L110.8,231.3 L119.4,234.9 L128.0,240.3 L136.6,242.7 L145.2,242.8 L153.9,248.5 L162.5,246.6 L171.1,250.6 L179.7,251.1 L188.4,253.2 L197.0,251.9 L205.6,254.6 L214.2,254.0 L222.8,257.8 L231.5,258.3 L240.1,259.3 L248.7,259.9 L257.3,261.1 L266.0,261.4 L274.6,261.4 L283.2,263.0 L291.8,264.3 L300.4,265.5 L309.1,264.4 L317.7,267.5 L326.3,267.7 L334.9,267.1 L343.6,267.7 L352.2,268.6 L360.8,269.5 L369.4,270.6 L378.0,270.3 L386.7,271.4 L395.3,271.9 L403.9,271.1 L412.5,269.1 L417.4,268.6 L418.5,266.3 L419.6,264.7 L420.6,272.9 L421.7,267.5 L422.8,263.5 L423.9,261.7 L425.0,233.2 L426.0,260.5 L427.1,255.0 L428.2,250.7 L429.3,228.8 L430.3,214.5 L431.4,176.5 L432.5,119.2 L433.0,113.6" fill="none" stroke="#d95d2b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="433.0" cy="113.6" r="4.3" fill="#d95d2b" />
+    </g>
+  </g>
+  <g id="panel-loss-full">
+    <text x="564.0" y="74.0" font-size="13.5" font-weight="700" fill="#1a1917">B · Training loss (same steps)</text>
+    <text x="952.0" y="74.0" text-anchor="end" font-size="11.5" fill="#4a4741">Looks flat right up to the crash</text>
+    <g id="axes-loss-full">
+      <line x1="564.0" y1="294.9" x2="952.0" y2="294.9" stroke="#e7e3da" stroke-width="1" />
+      <text x="556.0" y="298.9" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0.01</text>
+      <line x1="564.0" y1="264.3" x2="952.0" y2="264.3" stroke="#e7e3da" stroke-width="1" />
+      <text x="556.0" y="268.3" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0.02</text>
+      <line x1="564.0" y1="203.1" x2="952.0" y2="203.1" stroke="#e7e3da" stroke-width="1" />
+      <text x="556.0" y="207.1" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0.04</text>
+      <line x1="564.0" y1="141.9" x2="952.0" y2="141.9" stroke="#e7e3da" stroke-width="1" />
+      <text x="556.0" y="145.9" text-anchor="end" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0.06</text>
+      <line x1="564.0" y1="96.0" x2="564.0" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="564.0" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">0k</text>
+      <line x1="650.2" y1="96.0" x2="650.2" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="650.2" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">20k</text>
+      <line x1="736.4" y1="96.0" x2="736.4" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="736.4" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">40k</text>
+      <line x1="822.7" y1="96.0" x2="822.7" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="822.7" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">60k</text>
+      <line x1="908.9" y1="96.0" x2="908.9" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="908.9" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">80k</text>
+      <line x1="952.0" y1="96.0" x2="952.0" y2="301.0" stroke="#e7e3da" stroke-width="1" opacity="0.6" />
+      <text x="952.0" y="319.0" text-anchor="middle" font-size="11.5" font-family="ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace" fill="#4a4741">90k</text>
+      <line x1="564.0" y1="301.0" x2="952.0" y2="301.0" stroke="#ded8cc" stroke-width="1.2" />
+      <line x1="564.0" y1="96.0" x2="564.0" y2="301.0" stroke="#ded8cc" stroke-width="1.2" />
+      <text x="758.0" y="337.0" text-anchor="middle" font-size="11.5" fill="#4a4741">Training step</text>
+      <text x="512.0" y="198.5" text-anchor="middle" font-size="11.5" fill="#4a4741" transform="rotate(-90 512.0 198.5)">Training MSE loss</text>
+    </g>
+    <g id="annotations-loss-full">
+      <line x1="925.0" y1="96.0" x2="925.0" y2="301.0" stroke="#d95d2b" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.65" />
+      <text x="917.0" y="116.0" text-anchor="end" font-size="11.5" font-weight="600" fill="#d95d2b">Crash at 83.7k</text>
+      <text x="917.0" y="131.0" text-anchor="end" font-size="11" fill="#4a4741">Loss still looks normal</text>
+    </g>
+    <g id="series-protected-loss-full">
+      <path d="M576.9,214.0 L585.5,236.6 L594.1,245.7 L602.8,251.2 L611.4,255.3 L620.0,259.0 L628.6,261.8 L637.2,263.6 L645.9,265.5 L654.5,266.3 L663.1,267.6 L671.7,269.8 L680.4,271.0 L689.0,271.9 L697.6,273.2 L706.2,273.6 L714.8,274.3 L723.5,274.9 L732.1,275.7 L740.7,276.2 L749.3,276.2 L758.0,278.3 L766.6,278.6 L775.2,278.2 L783.8,279.6 L792.4,279.4 L801.1,279.5 L809.7,279.2 L818.3,280.3 L826.9,281.2 L835.6,281.7 L844.2,282.1 L852.8,282.2 L861.4,281.1 L870.0,282.3 L878.7,282.0 L887.3,282.4 L895.9,282.2 L904.5,282.6 L909.4,283.7 L910.5,283.4 L911.6,282.7 L912.6,283.8 L913.7,282.7 L914.8,282.5 L915.9,283.6 L917.0,284.1 L918.0,283.6 L919.1,284.4 L920.2,284.8 L921.3,282.5 L922.3,282.4 L923.4,283.8 L924.5,282.0 L925.6,282.5 L926.7,283.9 L927.7,282.9 L928.8,280.7 L929.9,283.3 L931.0,282.4 L932.0,283.5 L933.1,281.8 L934.2,283.3 L935.3,283.7 L936.4,282.4 L937.4,282.4 L938.5,281.4 L939.6,284.0 L940.7,283.3 L941.7,280.0 L942.8,282.3 L943.9,283.7 L945.0,282.6 L946.1,283.1 L947.1,283.3 L948.2,282.2 L949.0,281.1 L949.2,281.2" fill="none" stroke="#1f7a53" stroke-width="2.3" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="949.2" cy="281.2" r="3.6" fill="#1f7a53" />
+    </g>
+    <g id="series-unprotected-loss-full">
+      <path d="M576.9,113.1 L585.5,181.2 L594.1,209.0 L602.8,224.4 L611.4,232.6 L620.0,239.4 L628.6,243.4 L637.2,247.4 L645.9,251.6 L654.5,252.9 L663.1,253.8 L671.7,256.0 L680.4,258.3 L689.0,259.6 L697.6,260.5 L706.2,261.7 L714.8,263.1 L723.5,263.2 L732.1,264.3 L740.7,265.6 L749.3,265.3 L758.0,267.0 L766.6,267.2 L775.2,267.6 L783.8,268.1 L792.4,268.2 L801.1,268.1 L809.7,269.4 L818.3,270.5 L826.9,269.6 L835.6,270.4 L844.2,270.5 L852.8,271.4 L861.4,271.7 L870.0,272.2 L878.7,272.3 L887.3,273.1 L895.9,273.2 L904.5,273.6 L909.4,272.7 L910.5,274.4 L911.6,274.2 L912.6,272.6 L913.7,273.8 L914.8,272.3 L915.9,270.8 L917.0,274.1 L918.0,271.1 L919.1,270.5 L920.2,270.0 L921.3,267.2 L922.3,268.6 L923.4,266.8 L924.5,251.9 L925.0,253.9" fill="none" stroke="#d95d2b" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round" />
+      <circle cx="925.0" cy="253.9" r="4.3" fill="#d95d2b" />
+    </g>
+  </g>
+</svg>

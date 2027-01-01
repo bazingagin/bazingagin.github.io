@@ -20,6 +20,8 @@ file), the difference is put back after the conversion. An entry is one of
   {"remove": a block of the bundle}                         left out
   {"move": text, "before": text}                            the one block holding the first
                                                             text goes before the one holding the second
+  {"insert": a block, "before": text}                       a block the bundle does not have goes
+                                                            before the one holding the text
 each with a "why". An entry that no longer finds its block stops the import: the author
 has changed that passage, and someone has to choose.
 
@@ -59,7 +61,7 @@ RELATIVE_MEDIA = re.compile(r"""["'(,]\s*(?:\./)?media/""")
 DROPPED = []  # (what, why), reported at the end
 SITE_EDITS = os.path.join(os.path.dirname(os.path.abspath(__file__)), "site-edits.json")
 # What an entry of site-edits.json may hold besides its "why".
-EDIT_KINDS = {("from", "to"), ("remove",), ("before", "move")}
+EDIT_KINDS = {("from", "to"), ("remove",), ("before", "move"), ("before", "insert")}
 
 
 class TopLevel(HTMLParser):
@@ -291,8 +293,8 @@ def site_edits():
     for edit in edits:
         keys = tuple(sorted(key for key in edit if key != "why"))
         if keys not in EDIT_KINDS or not all(isinstance(edit.get(key), str) and edit[key].strip() for key in keys + ("why",)):
-            raise SystemExit(f"{SITE_EDITS}: an entry is 'from' and 'to', or 'remove', or 'move' and 'before', each with a 'why'")
-        if "\n\n" in edit.get("to", ""):
+            raise SystemExit(f"{SITE_EDITS}: an entry is 'from' and 'to', or 'remove', or 'move' or 'insert' with 'before', each with a 'why'")
+        if "\n\n" in edit.get("to", "") + edit.get("insert", ""):
             raise SystemExit(f"{SITE_EDITS}: a block cannot have a blank line in it")
     return edits
 
@@ -314,6 +316,9 @@ def with_site_edit(blocks, edit):
     if "remove" in edit:
         at = one_block(blocks, edit["remove"], whole=True)
         return blocks[:at] + blocks[at + 1:]
+    if "insert" in edit:
+        to = one_block(blocks, edit["before"], whole=False)
+        return blocks[:to] + [edit["insert"]] + blocks[to:]
     at = one_block(blocks, edit["move"], whole=False)
     others = blocks[:at] + blocks[at + 1:]
     to = one_block(others, edit["before"], whole=False)
@@ -325,6 +330,8 @@ def describe(edit):
         return f"reworded: {plain(edit['to'])[:60]} …"
     if "remove" in edit:
         return f"left out: {plain(edit['remove'])[:60]} …"
+    if "insert" in edit:
+        return f"added: {plain(edit['insert'])[:60]} …"
     return f"moved: the block with {edit['move']!r} now stands before the one with {edit['before']!r}"
 
 
