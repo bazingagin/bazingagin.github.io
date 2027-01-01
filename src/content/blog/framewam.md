@@ -315,7 +315,7 @@ author: "Gin"
 </p>
 
 <p>
-  When I compared both architectures cleanly at the exact same 130M parameter budget (matched per-frame conditioning, fast attention kernels, and exact context KV caching), the engineering tradeoff became crisp: Axial trains about <strong>1.4x faster</strong>, runs <strong>2.3x–3x faster</strong> at cached inference, and uses <strong>half the KV cache</strong> (252 vs. 504 MiB), at roughly the same training memory.
+  When I compared both architectures cleanly at the exact same 130M parameter budget (matched per-frame conditioning, fast attention kernels, and exact context KV caching), the engineering tradeoff became crisp: Axial trains about <strong>1.4x faster</strong>, runs <strong>2.3x–3x faster</strong> at cached inference, and uses <strong>half the KV cache</strong> (252 vs. 504 MiB), at roughly the same training memory. Cached 130M Axial inference takes only <strong>1.56 GiB</strong> of allocated VRAM, and training fits in <strong>~14–17 GiB per GPU</strong>.
 </p>
 
 <p>
@@ -597,7 +597,7 @@ author: "Gin"
 ## 5. Inspecting Rollout Failure Modes — and Lessons for Robotics
 
 <p>
-  Hosting live GPU inference for every reader is expensive, so I pre-rendered both 72-frame rollouts and 5-direction counterfactual branches from the exact same starting frame in one scene across our three models (<strong>Axial · 215M</strong>, <strong>Flat · 130M</strong>, and <strong>Axial · 130M</strong>). Use <a class="fig-ref" href="#fig5">Figure 5</a> below to step through where rollouts hold up versus break down — for example, in 5-Direction mode, pressing <strong>Up</strong> follows the open dirt corridor cleanly, while holding <strong>Left</strong> into the impassable cliff wall forces the 130M models to phase through the cliff and hallucinate a new room.
+  Hosting a public GPU server for every concurrent reader is expensive, so I pre-rendered both 72-frame rollouts and 5-direction counterfactual branches from the exact same starting frame in one scene across our three models (<strong>Axial · 215M</strong>, <strong>Flat · 130M</strong>, and <strong>Axial · 130M</strong>). Use <a class="fig-ref" href="#fig5">Figure 5</a> below to step through where rollouts hold up versus break down — for example, in 5-Direction mode, pressing <strong>Up</strong> follows the open dirt corridor cleanly, while holding <strong>Left</strong> into the impassable cliff wall forces the 130M models to phase through the cliff and hallucinate a new room.
 </p>
 
 <div class="fw">
